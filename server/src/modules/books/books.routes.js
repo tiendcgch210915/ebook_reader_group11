@@ -1,9 +1,11 @@
 import { Router } from 'express'
+import { validate } from '../../core/validate.js'
+import * as controller from './books.controller.js'
+import { bookParamsSchema, booksQuerySchema } from './books.schemas.js'
 
 const router = Router()
 
-// Dung: khai báo route của module này ở đây (xem Phụ lục A, đường dẫn đầy đủ sau /api).
-// Cấu trúc: books.routes.js → books.controller.js → books.service.js (xem module health).
-// Gắn requireAuth / optionalAuth / requireRole / validate ngay trên từng route.
+router.get('/books', validate(booksQuerySchema, 'query'), controller.listBooks)
+router.get('/books/:id', validate(bookParamsSchema, 'params'), controller.getBook)
 
 export default router
