@@ -33,12 +33,12 @@ export default function App() {
           }
         />{' '}
         {/* Dung */}
+        <Route path="books/:id" element={<BookDetailPage />} /> {/* Dung */}
         <Route path="settings" element={<SettingsPage />} />
         <Route path="login" element={<LoginPage />} /> {/* Huy */}
         <Route path="register" element={<RegisterPage />} /> {/* Huy */}
         {/* Cần đăng nhập */}
         <Route element={<RequireAuth />}>
-          <Route path="books/:id" element={<BookDetailPage />} /> {/* Dung */}
           <Route path="read/:bookId/:chapterNo" element={<ReaderPage />} /> {/* Huy */}
           <Route path="shelf" element={<ShelfPage />} /> {/* Huy */}
           <Route path="notes" element={<NotesPage />} /> {/* Huy */}
