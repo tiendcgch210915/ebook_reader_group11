@@ -1,0 +1,54 @@
+{
+  "title": "Ebook catalog",
+  "filters": {
+    "search": "Search books",
+    "searchPlaceholder": "Title or author",
+    "genres": "Genres",
+    "all": "All",
+    "sort": "Sort by",
+    "clear": "Clear",
+    "clearSearch": "Clear search",
+    "clearAll": "Clear filters"
+  },
+  "sort": {
+    "newest": "Newest",
+    "oldest": "Oldest",
+    "title_asc": "Title (A–Z)",
+    "title_desc": "Title (Z–A)",
+    "author_asc": "Author (A–Z)"
+  },
+  "results": {
+    "summary": "Showing {{first}}–{{last}} of {{total}}",
+    "updating": "Updating…"
+  },
+  "empty": {
+    "noBooks": "No books yet",
+    "noBooksDescription": "Books will appear here when they are added.",
+    "noMatch": "No books found",
+    "noMatchDescription": "Try a different search or clear your filters."
+  },
+  "pagination": {
+    "label": "Catalog pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{n}}"
+  },
+  "detail": {
+    "notFound": "Book not found",
+    "language": "Language",
+    "read": "Read",
+    "chapters": "Chapters",
+    "noChapters": "This book has no chapters yet."
+  },
+  "chapterCount_one": "{{n}} chapter",
+  "chapterCount_other": "{{n}} chapters",
+  "chapterLabel": "Chapter {{n}} — {{title}}",
+  "validation": {
+    "search": "Enter up to 100 characters.",
+    "genre": "Enter a valid genre slug.",
+    "sort": "Choose a valid sort order.",
+    "page": "Enter a positive whole page number.",
+    "limit": "Enter a whole number from 1 to 50.",
+    "id": "Enter a valid whole book ID."
+  }
+}

@@ -12,3 +12,6 @@ as its namespace. Keep the same nested keys and interpolation variables in both 
   Keep codes unique across namespaces. Use `ErrorBox` or `getErrorMessage(error)` for API failures.
 - Read the active locale with `useLanguage()`. Format dates and numbers with
   `Intl.DateTimeFormat(language)` and `Intl.NumberFormat(language)`.
+- Use `chapterLabel` in the chapter UI's namespace. Set it to `Chapter {{n}} — {{title}}` in
+  English and `Chương {{n}} — {{title}}` in Vietnamese. Pass the chapter number as `n` and
+  the stored title as `title`. Stored titles do not include a chapter-number prefix.
