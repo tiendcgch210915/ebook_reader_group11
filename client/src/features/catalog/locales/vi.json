@@ -1,0 +1,54 @@
+{
+  "title": "Danh mục sách",
+  "filters": {
+    "search": "Tìm sách",
+    "searchPlaceholder": "Tên sách hoặc tác giả",
+    "genres": "Thể loại",
+    "all": "Tất cả",
+    "sort": "Sắp xếp",
+    "clear": "Xóa",
+    "clearSearch": "Xóa từ khóa tìm kiếm",
+    "clearAll": "Xóa bộ lọc"
+  },
+  "sort": {
+    "newest": "Mới nhất",
+    "oldest": "Cũ nhất",
+    "title_asc": "Tên sách (A–Z)",
+    "title_desc": "Tên sách (Z–A)",
+    "author_asc": "Tác giả (A–Z)"
+  },
+  "results": {
+    "summary": "Hiển thị {{first}}–{{last}} trong số {{total}}",
+    "updating": "Đang cập nhật…"
+  },
+  "empty": {
+    "noBooks": "Chưa có sách",
+    "noBooksDescription": "Sách mới được thêm sẽ xuất hiện tại đây.",
+    "noMatch": "Không tìm thấy sách",
+    "noMatchDescription": "Hãy thử từ khóa khác hoặc xóa bộ lọc."
+  },
+  "pagination": {
+    "label": "Các trang danh mục",
+    "previous": "Trang trước",
+    "next": "Trang sau",
+    "page": "Trang {{n}}"
+  },
+  "detail": {
+    "notFound": "Không tìm thấy sách",
+    "language": "Ngôn ngữ",
+    "read": "Đọc sách",
+    "chapters": "Danh sách chương",
+    "noChapters": "Sách này chưa có chương nào."
+  },
+  "chapterCount_one": "{{n}} chương",
+  "chapterCount_other": "{{n}} chương",
+  "chapterLabel": "Chương {{n}} — {{title}}",
+  "validation": {
+    "search": "Nhập tối đa 100 ký tự.",
+    "genre": "Nhập mã thể loại hợp lệ.",
+    "sort": "Chọn thứ tự sắp xếp hợp lệ.",
+    "page": "Nhập số trang là số nguyên dương.",
+    "limit": "Nhập số nguyên từ 1 đến 50.",
+    "id": "Nhập mã sách là số nguyên hợp lệ."
+  }
+}

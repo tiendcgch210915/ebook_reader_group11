@@ -12,12 +12,12 @@ Cần: Node 24 (`nvm use`), tài khoản Neon (mỗi người một database dev
 4. `npm run db:seed --prefix server` — nạp dữ liệu mẫu
 5. `npm run dev` — web: http://localhost:5173 · API: http://localhost:3000/api/health
 
-Tài khoản demo (sau khi seed): `admin@demo.local` và `user@demo.local`, mật khẩu `Demo@12345`.
+Tài khoản demo (sau khi seed): ADMIN admin1@demo.local, admin2@demo.local, admin3@demo.local; USER user01@demo.local … user10@demo.local. Mật khẩu chung: 123123.
 
 Token thử để gọi API cần đăng nhập mà không chờ F1 xong:
 
 ```bash
-npm run -s token --prefix server -- admin    # hoặc: user
+npm run -s token --prefix server -- admin    # admin (= admin1) | user (= user01) | email đầy đủ
 ```
 
 Dán token vào trình duyệt (F12 → Console): `localStorage.setItem('token', '<token>')` rồi tải lại trang.

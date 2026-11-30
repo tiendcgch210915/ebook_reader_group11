@@ -51,12 +51,19 @@ export function Layout() {
           <NavLink to="/settings" className={linkClass}>
             {t('nav.settings')}
           </NavLink>
-          <div className="ml-auto flex max-w-full flex-wrap items-center gap-2">
+          <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center gap-2">
             {user ? (
               <>
                 {me.isPending && <Spinner size="sm" />}
                 {me.isError && <ErrorBox error={me.error} onRetry={() => me.refetch()} />}
-                {me.data && <span className="break-all text-sm font-medium">{me.data.name}</span>}
+                {me.data && (
+                  <span
+                    title={me.data.name}
+                    className="min-w-0 max-w-28 truncate text-sm font-medium sm:max-w-48"
+                  >
+                    {me.data.name}
+                  </span>
+                )}
                 <span className="rounded-full bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700">
                   {t(`roles.${role}`)}
                 </span>
