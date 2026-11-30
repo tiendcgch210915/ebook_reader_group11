@@ -1,0 +1,11 @@
+Hỏi AI sao cho hiệu quả
+
+Chất lượng câu trả lời của AI phụ thuộc rất nhiều vào cách ta đặt câu hỏi. Câu lệnh gửi cho AI thường được gọi là prompt. Một prompt tốt không cần dài, nhưng cần rõ.
+
+Hãy so sánh hai yêu cầu. Yêu cầu mơ hồ: "Viết về biến đổi khí hậu." Yêu cầu rõ ràng: "Viết một đoạn khoảng 150 từ giải thích biến đổi khí hậu cho học sinh lớp chín, dùng một ví dụ gần gũi và giọng văn thân thiện." Cách thứ hai nói cho AI biết mục tiêu, đối tượng, độ dài và phong cách, nên kết quả hầu như luôn tốt hơn.
+
+Có năm thói quen đáng rèn luyện. Một là nêu mục tiêu cụ thể: bạn muốn tóm tắt, so sánh, giải thích hay soạn thảo. Hai là cung cấp bối cảnh: bạn là ai, đọc cho ai, đã biết gì. Ba là nói rõ định dạng mong muốn: đoạn văn, bảng, danh sách ba ý. Bốn là chia việc lớn thành bước nhỏ, vì AI làm tốt hơn khi xử lý từng phần. Năm là dùng ví dụ mẫu: dán một đoạn văn bạn thích và nhờ AI viết theo phong cách đó.
+
+Đừng ngại trò chuyện nhiều lượt. Nếu câu trả lời chưa ưng ý, hãy nói rõ chỗ chưa ổn: "ngắn gọn hơn", "bỏ thuật ngữ", "đưa thêm ví dụ ở đoạn hai". Việc tinh chỉnh dần như vậy hiệu quả hơn là viết một câu lệnh thật dài ngay từ đầu.
+
+Khi cần độ chính xác, hãy yêu cầu AI nêu rõ những giả định và những điểm nó không chắc chắn, sau đó tự mình đối chiếu với nguồn đáng tin cậy. Với các số liệu, tên riêng, ngày tháng, trích dẫn, luôn kiểm tra lại. AI là một cộng sự nhanh và siêu chăm chỉ, nhưng không phải người có thẩm quyền cuối cùng.

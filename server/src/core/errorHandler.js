@@ -2,32 +2,27 @@ import { Prisma } from '../../generated/prisma/client.ts'
 import { AppError } from './errors.js'
 
 // /api/... không có route nào khớp
-export function notFound(req, res) {
-  res.status(404).json({ message: `Không tìm thấy: ${req.method} ${req.originalUrl}` })
+export function notFound(req, res, next) {
+  next(new AppError(404, `Không tìm thấy: ${req.method} ${req.originalUrl}`))
 }
 
-// Mọi lỗi đi qua đây → luôn trả { message, errors? } kèm đúng mã HTTP
+function asAppError(err) {
+  if (err instanceof AppError) return err
+  if (err instanceof Prisma.PrismaClientKnownRequestError) {
+    if (err.code === 'P2002') return new AppError(409, 'Dữ liệu đã tồn tại')
+    if (err.code === 'P2025') return new AppError(404, 'Không tìm thấy dữ liệu')
+    if (err.code === 'P2003') return new AppError(409, 'Dữ liệu liên quan không hợp lệ')
+  }
+
+  if (err.type === 'entity.parse.failed') return new AppError(400, 'JSON không hợp lệ')
+  if (err.type === 'entity.too.large') return new AppError(413, 'Dữ liệu quá lớn')
+
+  console.error('Unhandled request error', err.name)
+  return new AppError(500, 'Lỗi máy chủ')
+}
+
 export function errorHandler(err, req, res, next) {
   if (res.headersSent) return next(err)
-
-  if (err instanceof AppError) {
-    return res.status(err.status).json({
-      message: err.message,
-      ...(err.errors && { errors: err.errors }),
-    })
-  }
-
-  if (err instanceof Prisma.PrismaClientKnownRequestError) {
-    if (err.code === 'P2002') return res.status(409).json({ message: 'Dữ liệu đã tồn tại' })
-    if (err.code === 'P2025') return res.status(404).json({ message: 'Không tìm thấy dữ liệu' })
-    if (err.code === 'P2003')
-      return res.status(409).json({ message: 'Dữ liệu liên quan không hợp lệ' })
-  }
-
-  if (err.type === 'entity.parse.failed')
-    return res.status(400).json({ message: 'JSON không hợp lệ' })
-  if (err.type === 'entity.too.large') return res.status(413).json({ message: 'Dữ liệu quá lớn' })
-
-  console.error(err)
-  res.status(500).json({ message: 'Lỗi máy chủ' })
+  const { status, message, code, errors } = asAppError(err)
+  res.status(status).json({ message, code, errors })
 }

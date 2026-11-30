@@ -1,0 +1,45 @@
+{
+  "brand": "Ebook AI",
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "shelf": "Shelf",
+    "notes": "Notes",
+    "books": "Manage books",
+    "genres": "Genres",
+    "audio": "Audio",
+    "import": "Import EPUB",
+    "settings": "Settings",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  },
+  "roles": { "USER": "User", "ADMIN": "Admin" },
+  "ui": {
+    "loading": "Loading…",
+    "empty": "No data yet",
+    "retry": "Retry",
+    "home": "Back to home",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "pages": {
+    "forbidden": "403 — Access denied",
+    "forbiddenDescription": "This page is available to administrators only.",
+    "notFound": "404 — Page not found",
+    "notFoundDescription": "There is no page at this address."
+  },
+  "errors": {
+    "BAD_REQUEST": "The request could not be processed.",
+    "UNAUTHORIZED": "Please log in to continue.",
+    "FORBIDDEN": "You do not have permission to do this.",
+    "NOT_FOUND": "The requested item could not be found.",
+    "CONFLICT": "This change conflicts with existing data.",
+    "PAYLOAD_TOO_LARGE": "The submitted data is too large.",
+    "VALIDATION_ERROR": "Check the information you entered.",
+    "RATE_LIMITED": "Too many attempts. Please try again later.",
+    "INTERNAL_ERROR": "The server encountered a problem. Please try again later.",
+    "NETWORK_ERROR": "Unable to connect. Check your connection and try again.",
+    "UNKNOWN": "Something went wrong. Please try again."
+  }
+}

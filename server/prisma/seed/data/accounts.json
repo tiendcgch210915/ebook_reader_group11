@@ -1,0 +1,80 @@
+[
+  {
+    "email": "admin1@demo.local",
+    "name": "Nguyễn Minh Khôi",
+    "role": "ADMIN",
+    "joinedAt": "2026-08-17T08:30:00+07:00"
+  },
+  {
+    "email": "admin2@demo.local",
+    "name": "Trần Thu Hà",
+    "role": "ADMIN",
+    "joinedAt": "2026-08-17T08:45:00+07:00"
+  },
+  {
+    "email": "admin3@demo.local",
+    "name": "Lê Hoàng Phúc",
+    "role": "ADMIN",
+    "joinedAt": "2026-08-18T09:10:00+07:00"
+  },
+  {
+    "email": "user01@demo.local",
+    "name": "Phạm Ngọc Anh",
+    "role": "USER",
+    "joinedAt": "2026-09-03T19:20:00+07:00"
+  },
+  {
+    "email": "user02@demo.local",
+    "name": "Võ Thanh Bình",
+    "role": "USER",
+    "joinedAt": "2026-09-09T21:05:00+07:00"
+  },
+  {
+    "email": "user03@demo.local",
+    "name": "Đỗ Khánh Linh",
+    "role": "USER",
+    "joinedAt": "2026-09-15T07:40:00+07:00"
+  },
+  {
+    "email": "user04@demo.local",
+    "name": "Hoàng Gia Huy",
+    "role": "USER",
+    "joinedAt": "2026-09-28T20:15:00+07:00"
+  },
+  {
+    "email": "user05@demo.local",
+    "name": "Bùi Thị Thu Trang",
+    "role": "USER",
+    "joinedAt": "2026-10-04T12:30:00+07:00"
+  },
+  {
+    "email": "user06@demo.local",
+    "name": "Đinh Quốc Việt",
+    "role": "USER",
+    "joinedAt": "2026-10-11T22:10:00+07:00"
+  },
+  {
+    "email": "user07@demo.local",
+    "name": "Ngô Phương Thảo",
+    "role": "USER",
+    "joinedAt": "2026-10-19T18:45:00+07:00"
+  },
+  {
+    "email": "user08@demo.local",
+    "name": "Dương Tuấn Kiệt",
+    "role": "USER",
+    "joinedAt": "2026-10-27T08:20:00+07:00"
+  },
+  {
+    "email": "user09@demo.local",
+    "name": "Lý Bảo Châu",
+    "role": "USER",
+    "joinedAt": "2026-11-08T16:00:00+07:00"
+  },
+  {
+    "email": "user10@demo.local",
+    "name": "Huỳnh Mỹ Duyên",
+    "role": "USER",
+    "joinedAt": "2026-11-22T20:30:00+07:00"
+  }
+]

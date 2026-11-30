@@ -1,0 +1,15 @@
+Dùng AI an toàn và có trách nhiệm
+
+Công cụ càng mạnh thì càng cần dùng cẩn thận. Có năm nguyên tắc đơn giản giúp bạn yên tâm hơn khi dùng AI.
+
+Một, bảo vệ thông tin cá nhân. Đừng dán mật khẩu, số căn cước, số thẻ ngân hàng, hồ sơ bệnh án hay tài liệu mật của công ty vào các công cụ AI công khai. Hãy xem mọi thứ bạn gõ vào như có thể bị lưu lại, trừ khi dịch vụ cam kết rõ ràng điều ngược lại.
+
+Hai, kiểm tra trước khi tin. Vì mô hình có thể tạo ra thông tin nghe rất thuyết phục nhưng sai, hãy đối chiếu những điều quan trọng, như số liệu, trích dẫn, thông tin y tế, pháp lý, tài chính, với nguồn chính thức. Với các quyết định lớn, hãy hỏi chuyên gia thật.
+
+Ba, ý thức về thiên lệch. Mô hình học từ dữ liệu do con người tạo ra nên có thể mang theo định kiến có sẵn trong dữ liệu ấy. Hãy thận trọng khi dùng AI để đánh giá con người, ví dụ sàng lọc hồ sơ xin việc, và luôn có người xem xét lại kết quả.
+
+Bốn, tôn trọng bản quyền và sự trung thực. Nếu dùng AI hỗ trợ bài viết, bài tập hay báo cáo, hãy tuân theo quy định của trường, của nơi làm việc, và ghi rõ nguồn khi cần. Nội dung do AI soạn vẫn cần bạn đọc lại, sửa lại và chịu trách nhiệm.
+
+Năm, cảnh giác với hàng giả. AI có thể tạo ảnh, giọng nói, video giả rất giống thật. Khi nhận tin nhắn đòi chuyển tiền gấp, dù giọng nói nghe như người thân, hãy gọi lại bằng số quen thuộc để xác minh.
+
+Hiểu rõ AI không phải để sợ nó, mà để làm chủ nó. Khi biết nó giỏi ở đâu, yếu ở đâu, bạn sẽ khai thác được sức mạnh của nó mà vẫn giữ quyền quyết định cho chính mình.

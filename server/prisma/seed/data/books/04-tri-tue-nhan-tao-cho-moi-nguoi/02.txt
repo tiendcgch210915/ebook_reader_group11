@@ -1,0 +1,11 @@
+Máy học: học từ dữ liệu
+
+Hãy tưởng tượng bạn muốn máy tính phân biệt thư rác với thư bình thường. Cách cũ là liệt kê quy tắc: thư có từ "trúng thưởng" thì là rác, thư có quá nhiều dấu chấm than thì là rác. Cách này nhanh chóng bất lực, vì kẻ gửi thư rác luôn đổi cách viết.
+
+Máy học đi theo hướng khác. Ta đưa cho máy hàng chục nghìn bức thư đã được gắn nhãn "rác" hoặc "không rác", rồi để thuật toán tự tìm ra những dấu hiệu phân biệt. Khi có thư mới, nó dựa trên những dấu hiệu đã học để đưa ra dự đoán.
+
+Có ba kiểu học chính. Thứ nhất là học có giám sát: dữ liệu có sẵn đáp án, như ví dụ thư rác ở trên hoặc việc dự đoán giá nhà từ diện tích và vị trí. Thứ hai là học không giám sát: dữ liệu không có nhãn, máy tự gom những thứ giống nhau thành nhóm, chẳng hạn chia khách hàng thành vài nhóm có thói quen mua sắm tương tự. Thứ ba là học tăng cường: máy thử nhiều hành động, nhận phần thưởng khi làm tốt, bị trừ điểm khi làm sai, như cách ta dạy một chú chó hoặc huấn luyện một robot đi bộ.
+
+Một nguyên tắc quan trọng là phải chia dữ liệu ra hai phần. Phần lớn dùng để huấn luyện, phần còn lại giữ kín để kiểm tra. Nếu mô hình chỉ giỏi trên dữ liệu đã thấy mà kém trên dữ liệu mới, ta gọi đó là học vẹt, tên chuyên môn là quá khớp. Giống như một học sinh thuộc lòng đáp án đề cũ nhưng gặp đề mới thì không làm được.
+
+Cuối cùng, chất lượng dữ liệu quyết định chất lượng mô hình. Dữ liệu thiếu, lệch hoặc sai thì kết quả cũng sai theo, như câu nói quen thuộc của giới công nghệ: rác vào thì rác ra. Vì vậy, người làm AI giỏi thường dành phần lớn thời gian để chuẩn bị và làm sạch dữ liệu, thay vì chỉ chọn thuật toán.

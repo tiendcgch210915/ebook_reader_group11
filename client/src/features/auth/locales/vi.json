@@ -1,0 +1,25 @@
+{
+  "login": "Đăng nhập",
+  "register": "Đăng ký",
+  "name": "Họ tên",
+  "email": "Email",
+  "password": "Mật khẩu",
+  "confirmPassword": "Xác nhận mật khẩu",
+  "needAccount": "Bạn chưa có tài khoản?",
+  "haveAccount": "Bạn đã có tài khoản?",
+  "validation": {
+    "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+    "emailTooLong": "Địa chỉ email chỉ được dài tối đa 254 ký tự.",
+    "nameRequired": "Vui lòng nhập họ tên.",
+    "nameTooLong": "Họ tên chỉ được dài tối đa 80 ký tự.",
+    "passwordRequired": "Vui lòng nhập mật khẩu.",
+    "passwordTooShort": "Mật khẩu cần có ít nhất 8 ký tự.",
+    "passwordTooLong": "Mật khẩu chỉ được dài tối đa 72 ký tự.",
+    "confirmRequired": "Vui lòng nhập lại mật khẩu.",
+    "passwordMismatch": "Mật khẩu xác nhận không khớp."
+  },
+  "errors": {
+    "EMAIL_TAKEN": "Địa chỉ email này đã được đăng ký.",
+    "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng."
+  }
+}

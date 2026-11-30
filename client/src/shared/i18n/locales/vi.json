@@ -1,0 +1,45 @@
+{
+  "brand": "Ebook AI",
+  "nav": {
+    "label": "Điều hướng chính",
+    "home": "Trang chủ",
+    "shelf": "Tủ sách",
+    "notes": "Ghi chú",
+    "books": "Quản lý sách",
+    "genres": "Thể loại",
+    "audio": "Âm thanh",
+    "import": "Nhập EPUB",
+    "settings": "Cài đặt",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "logout": "Đăng xuất"
+  },
+  "roles": { "USER": "Người dùng", "ADMIN": "Quản trị viên" },
+  "ui": {
+    "loading": "Đang tải…",
+    "empty": "Chưa có dữ liệu",
+    "retry": "Thử lại",
+    "home": "Về trang chủ",
+    "showPassword": "Hiện mật khẩu",
+    "hidePassword": "Ẩn mật khẩu"
+  },
+  "pages": {
+    "forbidden": "403 — Truy cập bị từ chối",
+    "forbiddenDescription": "Chỉ quản trị viên mới có quyền truy cập trang này.",
+    "notFound": "404 — Không tìm thấy trang",
+    "notFoundDescription": "Không có trang nào tại địa chỉ này."
+  },
+  "errors": {
+    "BAD_REQUEST": "Không thể xử lý yêu cầu.",
+    "UNAUTHORIZED": "Vui lòng đăng nhập để tiếp tục.",
+    "FORBIDDEN": "Bạn không có quyền thực hiện thao tác này.",
+    "NOT_FOUND": "Không tìm thấy dữ liệu bạn yêu cầu.",
+    "CONFLICT": "Thay đổi này xung đột với dữ liệu hiện có.",
+    "PAYLOAD_TOO_LARGE": "Dữ liệu gửi lên quá lớn.",
+    "VALIDATION_ERROR": "Vui lòng kiểm tra lại thông tin đã nhập.",
+    "RATE_LIMITED": "Bạn đã thử quá nhiều lần. Vui lòng thử lại sau.",
+    "INTERNAL_ERROR": "Máy chủ gặp sự cố. Vui lòng thử lại sau.",
+    "NETWORK_ERROR": "Không thể kết nối. Vui lòng kiểm tra kết nối mạng và thử lại.",
+    "UNKNOWN": "Đã xảy ra lỗi. Vui lòng thử lại."
+  }
+}
