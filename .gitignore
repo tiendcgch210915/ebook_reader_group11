@@ -1,0 +1,18 @@
+# PRIVATE
+.env
+.env.*
+!.env.example
+server/secrets/
+*-credentials.json
+gcp-key.json
+
+# Cài đặt / build
+node_modules/
+client/dist/
+server/generated/
+*.log
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+.idea/
