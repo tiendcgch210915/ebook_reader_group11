@@ -6,3 +6,160 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  USER
+  ADMIN
+
+  @@map("user_role")
+}
+
+enum ShelfStatus {
+  WANT
+  READING
+  DONE
+
+  @@map("shelf_status")
+}
+
+enum AudioStatus {
+  PENDING
+  READY
+  FAILED
+
+  @@map("audio_status")
+}
+
+model User {
+  id           Int               @id @default(autoincrement())
+  email        String            @unique
+  passwordHash String            @map("password_hash")
+  name         String
+  role         Role              @default(USER)
+  createdAt    DateTime          @default(now()) @map("created_at")
+  progress     ReadingProgress[]
+  shelfItems   ShelfItem[]
+  notes        Note[]
+
+  @@map("users")
+}
+
+model ReadingProgress {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  bookId    Int      @map("book_id")
+  chapterNo Int      @map("chapter_no")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@map("reading_progress")
+}
+
+model ShelfItem {
+  id      Int         @id @default(autoincrement())
+  userId  Int         @map("user_id")
+  bookId  Int         @map("book_id")
+  status  ShelfStatus @default(WANT)
+  addedAt DateTime    @default(now()) @map("added_at")
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  book    Book        @relation(fields: [bookId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, bookId])
+  @@map("shelf_items")
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  chapterId Int      @map("chapter_id")
+  quote     String
+  content   String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@index([userId, chapterId])
+  @@map("notes")
+}
+
+model Genre {
+  id    Int         @id @default(autoincrement())
+  name  String      @unique
+  slug  String      @unique
+  books BookGenre[]
+
+  @@map("genres")
+}
+
+model Book {
+  id          Int               @id @default(autoincrement())
+  title       String
+  author      String
+  description String?
+  coverUrl    String?           @map("cover_url")
+  language    String            @default("vi")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+  genres      BookGenre[]
+  chapters    Chapter[]
+  progress    ReadingProgress[]
+  shelfItems  ShelfItem[]
+
+  @@map("books")
+}
+
+model BookGenre {
+  bookId  Int   @map("book_id")
+  genreId Int   @map("genre_id")
+  book    Book  @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, genreId])
+  @@index([genreId])
+  @@map("book_genres")
+}
+
+model Chapter {
+  id        Int             @id @default(autoincrement())
+  bookId    Int             @map("book_id")
+  chapterNo Int             @map("chapter_no")
+  title     String
+  content   String
+  createdAt DateTime        @default(now()) @map("created_at")
+  book      Book            @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  notes     Note[]
+  audio     AudioTrack?
+  summary   ChapterSummary?
+
+  @@unique([bookId, chapterNo])
+  @@map("chapters")
+}
+
+model AudioTrack {
+  id          Int         @id @default(autoincrement())
+  chapterId   Int         @unique @map("chapter_id")
+  url         String?
+  voice       String
+  durationSec Int?        @map("duration_sec")
+  chars       Int
+  status      AudioStatus @default(PENDING)
+  textHash    String      @map("text_hash")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  chapter     Chapter     @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@map("audio_tracks")
+}
+
+model ChapterSummary {
+  id        Int      @id @default(autoincrement())
+  chapterId Int      @unique @map("chapter_id")
+  summary   String
+  model     String
+  createdAt DateTime @default(now()) @map("created_at")
+  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+
+  @@map("chapter_summaries")
+}
