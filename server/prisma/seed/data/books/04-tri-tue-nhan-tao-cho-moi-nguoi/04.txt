@@ -1,0 +1,11 @@
+Mô hình ngôn ngữ lớn
+
+Khi bạn trò chuyện với một trợ lý AI, thứ đứng sau là một mô hình ngôn ngữ lớn. Nghe thì phức tạp, nhưng ý tưởng cốt lõi lại khá đơn giản: nhìn một đoạn văn bản, dự đoán phần tiếp theo có khả năng xuất hiện nhất.
+
+Trước hết, văn bản được cắt thành các mảnh nhỏ gọi là token. Một token có thể là một từ, một phần của từ, hay một dấu câu. Mô hình đọc chuỗi token đầu vào, tính xác suất của token tiếp theo, chọn một token, rồi lặp lại, cho đến khi hoàn thành câu trả lời. Mỗi chữ bạn thấy hiện ra là kết quả của một lượt dự đoán như vậy.
+
+Để làm được điều đó, mô hình được huấn luyện trên lượng văn bản khổng lồ: sách, bài báo, trang web, mã nguồn. Kiến trúc thường dùng có tên là Transformer, được giới thiệu năm 2017. Điểm then chốt của nó là cơ chế chú ý, cho phép mô hình xác định những từ nào trong câu có liên quan chặt chẽ nhau, kể cả khi chúng cách xa nhau.
+
+Sau giai đoạn huấn luyện ban đầu, mô hình thường được tinh chỉnh thêm bằng ví dụ do con người chọn lọc và phản hồi của người đánh giá, để trả lời hữu ích, lịch sự và an toàn hơn.
+
+Có hai điều cần nhớ. Thứ nhất, mô hình không tra cứu một cơ sở dữ liệu sự thật; nó tạo ra câu trả lời có vẻ hợp lý dựa trên những gì đã học. Vì vậy đôi khi nó nói rất tự tin những điều sai, hiện tượng này gọi là ảo giác. Thứ hai, kiến thức của mô hình dừng ở thời điểm huấn luyện. Muốn biết thông tin mới, mô hình cần được nối với công cụ tìm kiếm hoặc tài liệu mà bạn cung cấp.

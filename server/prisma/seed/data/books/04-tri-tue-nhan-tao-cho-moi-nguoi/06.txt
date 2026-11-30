@@ -1,0 +1,9 @@
+AI trong đời sống và công việc
+
+AI đang hiện diện trong nhiều lĩnh vực quen thuộc. Trong giáo dục, nó giúp giải thích bài khó theo nhiều cách, tạo câu hỏi ôn tập và gợi ý lộ trình học phù hợp với từng người. Trong y tế, các hệ thống nhận dạng hình ảnh hỗ trợ bác sĩ xem phim chụp, nhưng quyết định chẩn đoán vẫn thuộc về con người. Trong nông nghiệp, ảnh từ máy bay không người lái giúp phát hiện sâu bệnh sớm và dự báo năng suất. Trong giao thông, AI tối ưu đèn tín hiệu và gợi ý lộ trình tránh tắc đường.
+
+Ngôn ngữ cũng là mảnh đất màu mỡ. Dịch máy giúp đọc tài liệu nước ngoài trong vài giây. Công nghệ chuyển văn bản thành giọng nói cho phép biến một cuốn sách thành sách nói, để ta nghe khi đi bộ, nấu ăn hay chạy xe. Công nghệ nhận dạng giọng nói giúp người khiếm thị và người lớn tuổi dùng điện thoại dễ dàng hơn.
+
+Với người đọc sách, AI có thể trở thành một người bạn đồng hành. Gặp một từ khó, bạn nhờ giải nghĩa ngay trong ngữ cảnh. Đọc xong một chương dài, bạn nhờ tóm tắt để ôn lại ý chính. Muốn hiểu bối cảnh lịch sử của một câu chuyện, bạn đặt câu hỏi và nhận lời giải thích tức thì.
+
+Còn công việc thì sao? AI chưa lấy đi "nghề" một cách trọn vẹn, nhưng nó thay đổi nhiều nhiệm vụ trong mỗi nghề. Những việc lặp đi lặp lại, như soạn bản nháp, nhập liệu, phân loại thư, thường được tự động hóa trước. Phần việc đòi hỏi phán đoán, đồng cảm, sáng tạo và trách nhiệm vẫn cần con người. Vì vậy kỹ năng đáng đầu tư nhất lúc này là biết đặt câu hỏi hay, biết kiểm chứng, và biết kết hợp AI với chuyên môn của chính mình.

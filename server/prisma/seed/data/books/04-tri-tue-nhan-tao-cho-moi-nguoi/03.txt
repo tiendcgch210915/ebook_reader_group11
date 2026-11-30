@@ -1,0 +1,11 @@
+Mạng nơ-ron và học sâu
+
+Bộ não người có hàng chục tỉ tế bào thần kinh nối với nhau. Mạng nơ-ron nhân tạo lấy cảm hứng, chứ không sao chép, từ cấu trúc ấy. Nó gồm nhiều "nơ-ron" đơn giản, mỗi nơ-ron nhận vài con số, nhân chúng với các trọng số, cộng lại rồi cho ra một con số mới.
+
+Các nơ-ron được xếp thành tầng. Tầng đầu nhận dữ liệu thô, ví dụ các điểm ảnh của một bức hình. Các tầng giữa dần trích ra đặc điểm: tầng đầu thấy đường nét, tầng sau thấy hình tròn hay góc cạnh, tầng sau nữa thấy mắt, tai, mũi. Tầng cuối đưa ra kết luận: đây có thể là con mèo, với độ tin cậy chín mươi lăm phần trăm.
+
+Học sâu nghĩa là dùng mạng nơ-ron có rất nhiều tầng. Chữ "sâu" nói về số tầng chứ không nói về chiều sâu hiểu biết.
+
+Vậy mạng học như thế nào? Lúc đầu, các trọng số được đặt ngẫu nhiên nên dự đoán rất tệ. Với mỗi ví dụ, ta so kết quả máy đưa ra với đáp án thật để tính độ sai. Sau đó, thuật toán tính xem nên tăng hay giảm từng trọng số một chút để lần sau sai ít hơn. Quá trình này lặp đi lặp lại hàng triệu lần, và các trọng số dần dần được điều chỉnh để cho kết quả đúng.
+
+Nhờ bộ xử lý đồ họa, vốn rất giỏi tính toán song song, cùng với lượng dữ liệu khổng lồ trên mạng, học sâu bùng nổ từ khoảng thập niên 2010. Năm 2016, chương trình AlphaGo đã thắng kỳ thủ cờ vây Lee Sedol với tỉ số 4 trên 1, một cột mốc khiến nhiều người nhận ra AI có thể làm được những việc từng được xem là chỉ con người mới làm nổi. Từ đó, nhận dạng giọng nói, dịch máy và nhận diện hình ảnh đều tiến bộ vượt bậc.

@@ -1,0 +1,25 @@
+{
+  "login": "Login",
+  "register": "Register",
+  "name": "Name",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "needAccount": "New here?",
+  "haveAccount": "Already have an account?",
+  "validation": {
+    "emailInvalid": "Enter a valid email address.",
+    "emailTooLong": "Use an email address with 254 characters or fewer.",
+    "nameRequired": "Enter your name.",
+    "nameTooLong": "Use 80 characters or fewer for your name.",
+    "passwordRequired": "Enter your password.",
+    "passwordTooShort": "Use at least 8 characters for your password.",
+    "passwordTooLong": "Use 72 characters or fewer for your password.",
+    "confirmRequired": "Enter your password again.",
+    "passwordMismatch": "The passwords do not match."
+  },
+  "errors": {
+    "EMAIL_TAKEN": "An account with this email already exists.",
+    "INVALID_CREDENTIALS": "The email or password is incorrect."
+  }
+}
