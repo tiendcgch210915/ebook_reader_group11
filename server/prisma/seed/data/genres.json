@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Tiểu thuyết",
+    "slug": "tieu-thuyet"
+  },
+  {
+    "name": "Truyện ngắn",
+    "slug": "truyen-ngan"
+  },
+  {
+    "name": "Cổ tích & Dân gian",
+    "slug": "co-tich-dan-gian"
+  },
+  {
+    "name": "Khoa học & Công nghệ",
+    "slug": "khoa-hoc-cong-nghe"
+  },
+  {
+    "name": "Kỹ năng sống",
+    "slug": "ky-nang-song"
+  },
+  {
+    "name": "Văn hóa & Lịch sử",
+    "slug": "van-hoa-lich-su"
+  },
+  {
+    "name": "Thiếu nhi",
+    "slug": "thieu-nhi"
+  },
+  {
+    "name": "Trinh thám & Phiêu lưu",
+    "slug": "trinh-tham-phieu-luu"
+  }
+]

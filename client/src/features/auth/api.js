@@ -1,0 +1,33 @@
+import { useMutation } from '@tanstack/react-query'
+import { useLocation, useNavigate } from 'react-router'
+import { apiFetch } from '../../shared/api/apiFetch.js'
+import { homePathFor, safeReturnTo } from '../../shared/auth/paths.js'
+import { useAuth } from '../../shared/auth/useAuth.js'
+
+export function loginAccount({ email, password }) {
+  return apiFetch('/auth/login', { method: 'POST', body: { email, password } })
+}
+
+export function registerAccount({ email, password, name }) {
+  return apiFetch('/auth/register', { method: 'POST', body: { email, password, name } })
+}
+
+export function useAccountMutation(action, onError) {
+  const { user, login } = useAuth()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const returnTo = safeReturnTo(location.state?.from)
+  const mutation = useMutation({
+    mutationFn: action,
+    onError,
+    onSuccess: ({ token, user }) => {
+      login(token)
+      navigate(returnTo ?? homePathFor(user.role), { replace: true })
+    },
+  })
+  return {
+    mutation,
+    state: location.state,
+    redirectTo: user && (returnTo ?? homePathFor(user.role)),
+  }
+}

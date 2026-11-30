@@ -11,8 +11,10 @@ import { HomePage } from './features/catalog/pages/HomePage.jsx'
 import { NotesPage } from './features/library/pages/NotesPage.jsx'
 import { ShelfPage } from './features/library/pages/ShelfPage.jsx'
 import { ReaderPage } from './features/reader/pages/ReaderPage.jsx'
+import { SettingsPage } from './features/settings/pages/SettingsPage.jsx'
 import { RequireAdmin } from './shared/auth/RequireAdmin.jsx'
 import { RequireAuth } from './shared/auth/RequireAuth.jsx'
+import { RoleHome } from './shared/auth/RoleHome.jsx'
 import { Layout } from './shared/layout/Layout.jsx'
 import { NotFoundPage } from './shared/pages/NotFoundPage.jsx'
 
@@ -22,13 +24,22 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         {/* Công khai */}
-        <Route index element={<HomePage />} /> {/* Dung */}
-        <Route path="books/:id" element={<BookDetailPage />} /> {/* Dung */}
+        <Route
+          index
+          element={
+            <RoleHome>
+              <HomePage />
+            </RoleHome>
+          }
+        />{' '}
+        {/* Dung */}
+        <Route path="settings" element={<SettingsPage />} />
         <Route path="login" element={<LoginPage />} /> {/* Huy */}
         <Route path="register" element={<RegisterPage />} /> {/* Huy */}
-        <Route path="read/:bookId/:chapterNo" element={<ReaderPage />} /> {/* Huy */}
         {/* Cần đăng nhập */}
         <Route element={<RequireAuth />}>
+          <Route path="books/:id" element={<BookDetailPage />} /> {/* Dung */}
+          <Route path="read/:bookId/:chapterNo" element={<ReaderPage />} /> {/* Huy */}
           <Route path="shelf" element={<ShelfPage />} /> {/* Huy */}
           <Route path="notes" element={<NotesPage />} /> {/* Huy */}
         </Route>

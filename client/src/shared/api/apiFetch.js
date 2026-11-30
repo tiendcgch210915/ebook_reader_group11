@@ -1,12 +1,18 @@
 export const TOKEN_KEY = 'token'
 
 export class ApiError extends Error {
-  constructor(status, message, errors) {
+  constructor(status, message, errors, code) {
     super(message)
     this.name = 'ApiError'
     this.status = status
+    this.code = code
     this.errors = errors // { tênTrường: ['thông báo'] } từ server, dùng cho setError của form
   }
+}
+
+function networkFailure(error) {
+  if (error.name === 'AbortError') throw error
+  throw new ApiError(0, 'Network error', undefined, 'NETWORK_ERROR')
 }
 
 // Mọi lời gọi API đều đi qua hàm này (không dùng axios). path tính từ /api, ví dụ apiFetch('/books?page=1').
@@ -24,13 +30,21 @@ export async function apiFetch(path, { method = 'GET', body, headers, ...rest } 
     },
     body: body && !isForm ? JSON.stringify(body) : body,
     ...rest,
-  })
+  }).catch(networkFailure)
 
-  const data = res.status === 204 ? null : await res.json().catch(() => null)
+  const data =
+    res.status === 204
+      ? null
+      : await res.json().catch((error) => {
+          if (error.name === 'SyntaxError') return null
+          return networkFailure(error)
+        })
 
   if (!res.ok) {
-    if (res.status === 401 && token) window.dispatchEvent(new Event('auth:expired'))
-    throw new ApiError(res.status, data?.message ?? 'Có lỗi xảy ra, vui lòng thử lại', data?.errors)
+    if (res.status === 401 && token && token === localStorage.getItem(TOKEN_KEY)) {
+      window.dispatchEvent(new Event('auth:expired'))
+    }
+    throw new ApiError(res.status, data?.message ?? 'Request failed', data?.errors, data?.code)
   }
   return data
 }

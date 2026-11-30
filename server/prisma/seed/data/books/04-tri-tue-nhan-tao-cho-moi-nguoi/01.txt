@@ -1,0 +1,11 @@
+AI là gì?
+
+Trí tuệ nhân tạo, viết tắt là AI, là tên gọi chung cho những hệ thống máy tính có thể làm các việc thường đòi hỏi trí thông minh của con người: nhận ra khuôn mặt trong ảnh, hiểu một câu nói, dịch văn bản, gợi ý bộ phim phù hợp hay lái xe qua một ngã tư. Cụm từ "artificial intelligence" được đặt ra từ năm 1956, tại một hội thảo ở Đại học Dartmouth (Hoa Kỳ), khi các nhà nghiên cứu đầu tiên tin rằng máy móc có thể được dạy để học và suy luận.
+
+Điều đáng chú ý là AI không phải một cỗ máy duy nhất, mà là một lĩnh vực rộng. Phần lớn những gì ta dùng hằng ngày thuộc về AI hẹp: mỗi hệ thống chỉ giỏi một việc. Phần mềm lọc thư rác không biết dịch tiếng Anh, ứng dụng chỉ đường không biết chẩn đoán bệnh. Còn "AI tổng quát", một cỗ máy giỏi mọi việc như con người, hiện vẫn chỉ là mục tiêu nghiên cứu, chưa phải thứ có thể mua ngoài cửa hàng.
+
+Vậy AI khác gì một chương trình máy tính thông thường? Với chương trình thông thường, lập trình viên viết ra từng quy tắc: nếu gặp điều này thì làm điều kia. Với AI hiện đại, đặc biệt là máy học, ta không viết sẵn quy tắc. Ta cho máy xem thật nhiều ví dụ, và máy tự rút ra quy luật từ chúng.
+
+Bạn có thể gặp AI ở nhiều nơi mà không để ý. Điện thoại mở khóa bằng khuôn mặt. Ứng dụng ngân hàng cảnh báo giao dịch bất thường. Trình duyệt tự sửa lỗi chính tả. Nền tảng nghe nhạc gợi ý bài hát bạn chưa nghe nhưng có thể thích.
+
+Ở các chương sau, chúng ta sẽ đi từ nền tảng đến ứng dụng. Trước hết là máy học, cách một chiếc máy học từ dữ liệu. Sau đó là mạng nơ-ron và học sâu, nền tảng của các hệ thống như mô hình ngôn ngữ lớn. Cuối cùng là những lời khuyên thực tế để dùng AI hiệu quả và an toàn, vì hiểu AI không chỉ giúp ta dùng tốt hơn, mà còn giúp ta không bị đánh lừa.

@@ -13,7 +13,7 @@ export const validate =
         const key = issue.path.join('.') || '_'
         errors[key] = [...(errors[key] ?? []), issue.message]
       }
-      return next(new AppError(400, 'Dữ liệu không hợp lệ', errors))
+      return next(new AppError(400, 'Dữ liệu không hợp lệ', errors, 'VALIDATION_ERROR'))
     }
     req.valid = { ...req.valid, [source]: result.data }
     next()
