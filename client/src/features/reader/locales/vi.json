@@ -1,0 +1,30 @@
+{
+  "chapterLabel": "Chương {{n}} — {{title}}",
+  "continueReading": "Đọc tiếp",
+  "continue": "Đọc tiếp",
+  "previous": "Chương trước",
+  "next": "Chương sau",
+  "chapterNavigation": "Điều hướng chương",
+  "backToBook": "Về trang sách",
+  "endOfBook": "Hết sách",
+  "bookNotFound": "Không tìm thấy sách",
+  "chapterNotFound": "Không tìm thấy chương",
+  "noChapters": "Sách này chưa có chương",
+  "emptyChapter": "Chương này chưa có nội dung",
+  "toolbar": "Công cụ đọc",
+  "chooseChapter": "Chọn chương",
+  "fontSize": "Cỡ chữ",
+  "smaller": "Giảm cỡ chữ",
+  "larger": "Tăng cỡ chữ",
+  "decreaseGlyph": "A−",
+  "increaseGlyph": "A+",
+  "pixels": "{{n}} px",
+  "reset": "Đặt lại cỡ chữ",
+  "darkMode": "Chế độ tối",
+  "validation": {
+    "bookId": "Mã sách phải là số nguyên dương.",
+    "chapterNo": "Số chương phải là số nguyên dương.",
+    "position": "Vị trí đọc phải từ 0 đến 100.000.",
+    "limit": "Chọn từ 1 đến 20 cuốn sách."
+  }
+}

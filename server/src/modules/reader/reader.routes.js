@@ -1,9 +1,28 @@
 import { Router } from 'express'
+import { requireAuth } from '../../core/auth.js'
+import { validate } from '../../core/validate.js'
+import * as controller from './reader.controller.js'
+import { bookParams, chapterParams, listQuery, progressBody } from './reader.schemas.js'
 
 const router = Router()
-
-// Huy: khai báo route của module này ở đây (xem Phụ lục A, đường dẫn đầy đủ sau /api).
-// Cấu trúc: reader.routes.js → reader.controller.js → reader.service.js (xem module health).
-// Gắn requireAuth / optionalAuth / requireRole / validate ngay trên từng route.
-
+router.get(
+  '/read/:bookId/:chapterNo',
+  requireAuth,
+  validate(chapterParams, 'params'),
+  controller.readChapter,
+)
+router.get('/me/progress', requireAuth, validate(listQuery, 'query'), controller.listProgress)
+router.get(
+  '/me/progress/:bookId',
+  requireAuth,
+  validate(bookParams, 'params'),
+  controller.getProgress,
+)
+router.put(
+  '/me/progress/:bookId',
+  requireAuth,
+  validate(bookParams, 'params'),
+  validate(progressBody),
+  controller.saveProgress,
+)
 export default router

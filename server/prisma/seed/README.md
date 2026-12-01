@@ -6,7 +6,7 @@ Chạy (cần `server/.env` có `DATABASE_URL` trỏ tới Neon — đã làm �
 npm run db:seed --prefix server
 ```
 
-Chạy lại bao nhiêu lần cũng được: seed dùng upsert theo `email`, `(title, author)` và `(bookId, chapterNo)`, không nhân đôi dữ liệu.
+**Mỗi lần chạy sẽ xóa toàn bộ dữ liệu ứng dụng** trong database mà `DATABASE_URL` trỏ tới, kể cả tài khoản tự đăng ký, sách tự thêm, tiến độ đọc, tủ sách và ghi chú. Sau đó seed nạp lại dữ liệu demo. Nếu có lỗi, giao dịch được hoàn tác và dữ liệu trước khi chạy được giữ nguyên.
 
 ## Tài khoản — mật khẩu chung: `123123`
 
@@ -14,9 +14,9 @@ Chạy lại bao nhiêu lần cũng được: seed dùng upsert theo `email`, `(
 
 | Vai trò | Email               | Tên               |
 | ------- | ------------------- | ----------------- |
-| ADMIN   | `admin1@demo.local` | Nguyễn Minh Khôi  |
-| ADMIN   | `admin2@demo.local` | Trần Thu Hà       |
-| ADMIN   | `admin3@demo.local` | Lê Hoàng Phúc     |
+| ADMIN   | `admin1@demo.local` | Đặng Công Tiến    |
+| ADMIN   | `admin2@demo.local` | Phùng Quang Huy   |
+| ADMIN   | `admin3@demo.local` | Nguyễn Tấn Dũng   |
 | USER    | `user01@demo.local` | Phạm Ngọc Anh     |
 | USER    | `user02@demo.local` | Võ Thanh Bình     |
 | USER    | `user03@demo.local` | Đỗ Khánh Linh     |
@@ -57,9 +57,4 @@ Nội dung do nhóm biên soạn riêng cho bản demo; tên tác giả là hư 
 1. Thể loại mới: thêm vào `data/genres.json` (`name`, `slug`).
 2. Tạo `data/books/09-ten-sach/` với `book.json` (`title`, `author`, `description`, `language`, `coverUrl`, `genres` là danh sách slug, `publishedAt`) và các chương `.txt`.
 3. Ảnh bìa đặt ở `client/public/covers/<slug>.jpg` và `coverUrl` là `/covers/<slug>.jpg`.
-4. Chạy lại seed. Seed chỉ thêm và cập nhật; nó không xóa chương thừa hay sách đã bỏ khỏi `data/`.
-
-## Lưu ý
-
-- Seed dọn dữ liệu mẫu cũ của bản starter: tài khoản `admin@demo.local`, `user@demo.local` và sách "Sách mẫu".
-- `seed.library.js` và `seed.audio.js` chưa đụng tới; Huy và Tien tự bổ sung phần của mình.
+4. Chạy lại seed để thay toàn bộ dữ liệu hiện có bằng bộ dữ liệu demo mới.
