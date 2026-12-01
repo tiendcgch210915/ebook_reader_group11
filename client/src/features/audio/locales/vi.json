@@ -1,0 +1,168 @@
+{
+  "chapterLabel": "Chương {{n}} — {{title}}",
+  "player": {
+    "label": "Trình phát âm thanh",
+    "loading": "Đang tải âm thanh…",
+    "loadingVoices": "Đang tải giọng đọc của thiết bị…",
+    "listen": "Nghe",
+    "listenHint": "Lần nghe đầu tiên của mỗi chương cần vài giây để chuẩn bị.",
+    "preparing": "Đang chuẩn bị âm thanh…",
+    "elapsed": "{{n}} giây",
+    "play": "Phát",
+    "pause": "Tạm dừng",
+    "back15": "Lùi 15 giây",
+    "forward15": "Tới 15 giây",
+    "seek": "Vị trí đang phát",
+    "speed": "Tốc độ phát",
+    "speedValue": "{{n}}×",
+    "follow": "Theo dõi chữ",
+    "deviceVoice": "Đang đọc bằng giọng của thiết bị.",
+    "previousParagraph": "Đoạn trước",
+    "nextParagraph": "Đoạn sau",
+    "paragraphOf": "Đoạn {{n}}/{{total}}",
+    "noDeviceVoice": "Thiết bị không có giọng đọc cho ngôn ngữ này",
+    "noSpeech": "Trình duyệt này không đọc thành tiếng được.",
+    "nothingToRead": "Chương này chưa có nội dung để đọc."
+  },
+  "fallback": {
+    "NOT_CONFIGURED": "Âm thanh tạo sẵn đang tắt.",
+    "LANGUAGE_UNSUPPORTED": "Âm thanh tạo sẵn chỉ có cho sách tiếng Việt.",
+    "UNAVAILABLE": "Chương này không có âm thanh tạo sẵn.",
+    "FAILED": "Không tạo được âm thanh.",
+    "TIMEOUT": "Chuẩn bị âm thanh quá lâu.",
+    "PLAYBACK": "Không phát được tệp âm thanh."
+  },
+  "admin": {
+    "heading": "Âm thanh",
+    "intro": "Mỗi chương có âm thanh khi có người nghe lần đầu. Tại đây bạn có thể tạo trước, chọn giọng HD hoặc xóa tệp.",
+    "service": {
+      "configured": "Google Text-to-Speech đã được thiết lập.",
+      "notConfigured": "Âm thanh tạo sẵn đang tắt. Còn thiếu: {{items}}.",
+      "missing": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "GOOGLE_APPLICATION_CREDENTIALS",
+        "KEY_FILE": "tệp khóa mà GOOGLE_APPLICATION_CREDENTIALS trỏ tới",
+        "GCS_BUCKET": "GCS_BUCKET"
+      },
+      "defaultVoice": "Giọng mặc định",
+      "hdVoice": "Giọng HD",
+      "notSet": "chưa đặt"
+    },
+    "usage": {
+      "label": "Đã dùng hôm nay",
+      "value": "{{used}} / {{limit}} ký tự",
+      "selection": "Phần đã chọn thêm {{chars}}.",
+      "resets": "Số đếm bắt đầu lại lúc nửa đêm theo giờ Việt Nam."
+    },
+    "filters": {
+      "book": "Sách",
+      "allBooks": "Tất cả sách",
+      "status": "Trạng thái",
+      "allStatuses": "Mọi trạng thái",
+      "voice": "Giọng cho âm thanh mới",
+      "clear": "Xóa bộ lọc"
+    },
+    "status": {
+      "none": "Chưa có",
+      "pending": "Đang tạo",
+      "ready": "Sẵn sàng",
+      "failed": "Lỗi",
+      "outdated": "Lỗi thời"
+    },
+    "statusHint": {
+      "outdated": "Nội dung đã đổi sau khi tạo âm thanh này."
+    },
+    "columns": {
+      "select": "Chọn",
+      "book": "Sách",
+      "chapter": "Chương",
+      "chars": "Ký tự",
+      "status": "Trạng thái",
+      "voice": "Giọng",
+      "duration": "Thời lượng",
+      "created": "Tạo lúc",
+      "actions": "Thao tác"
+    },
+    "voiceOption": {
+      "default": "Mặc định ({{name}})",
+      "hd": "HD ({{name}})"
+    },
+    "actions": {
+      "preview": "Nghe thử",
+      "hidePreview": "Ẩn nghe thử",
+      "generate": "Tạo",
+      "regenerate": "Tạo lại",
+      "delete": "Xóa",
+      "generateSelected": "Tạo các chương đã chọn",
+      "clearSelection": "Bỏ chọn",
+      "selectAll": "Chọn mọi chương trên trang này",
+      "select": "Chọn {{label}}"
+    },
+    "selection_one": "Đã chọn {{count}} chương, {{chars}} ký tự",
+    "selection_other": "Đã chọn {{count}} chương, {{chars}} ký tự",
+    "blocked": {
+      "language": "Chỉ cho sách tiếng Việt",
+      "tooLong": "Dài hơn {{max}} ký tự",
+      "notConfigured": "Âm thanh tạo sẵn đang tắt"
+    },
+    "dialog": {
+      "generateTitle_one": "Tạo âm thanh cho {{count}} chương?",
+      "generateTitle_other": "Tạo âm thanh cho {{count}} chương?",
+      "chars": "Số ký tự",
+      "voice": "Giọng",
+      "cost": "Chi phí ước tính",
+      "costValue": "{{cost}} với giá {{price}} cho mỗi triệu ký tự",
+      "freeTier": "Hạn mức miễn phí hằng tháng của Google được trừ trước, nên có thể không mất phí.",
+      "after": "Đã dùng hôm nay sau khi tạo",
+      "skipped_one": "{{count}} chương đã chọn đã có âm thanh mới nhất nên được bỏ qua.",
+      "skipped_other": "{{count}} chương đã chọn đã có âm thanh mới nhất nên được bỏ qua.",
+      "overLimit": "Lượt này sẽ vượt giới hạn hôm nay {{over}} ký tự. Hãy chọn ít chương hơn hoặc làm tiếp vào ngày mai.",
+      "nothing": "Mọi chương đã chọn đều đã có âm thanh mới nhất.",
+      "confirm_one": "Tạo {{count}} chương",
+      "confirm_other": "Tạo {{count}} chương",
+      "cancel": "Hủy",
+      "sending": "Đang gửi {{done}}/{{count}}…",
+      "deleteTitle": "Xóa âm thanh của {{label}}?",
+      "deleteBody": "Tệp MP3 sẽ bị xóa. Lần nghe tiếp theo sẽ tạo lại và tính vào giới hạn hôm nay.",
+      "deleteConfirm": "Xóa âm thanh"
+    },
+    "notice": {
+      "started_one": "Đang tạo âm thanh cho {{count}} chương.",
+      "started_other": "Đang tạo âm thanh cho {{count}} chương.",
+      "failed_one": "{{count}} chương không bắt đầu được. Xem trong bảng.",
+      "failed_other": "{{count}} chương không bắt đầu được. Xem trong bảng.",
+      "ready": "Âm thanh đã là bản mới nhất.",
+      "deleted": "Đã xóa âm thanh."
+    },
+    "empty": {
+      "title": "Không có chương nào khớp bộ lọc",
+      "noChapters": "Chưa có chương nào",
+      "noChaptersHint": "Chương thêm ở Quản lý sách sẽ hiện ở đây."
+    }
+  },
+  "errors": {
+    "AUDIO_NOT_FOUND": "Chương này chưa có âm thanh.",
+    "AUDIO_NOT_CONFIGURED": "Máy chủ đang tắt âm thanh tạo sẵn.",
+    "AUDIO_LANGUAGE_UNSUPPORTED": "Âm thanh tạo sẵn chỉ có cho sách tiếng Việt.",
+    "AUDIO_EMPTY_CHAPTER": "Chương này chưa có nội dung để đọc.",
+    "AUDIO_TOO_LONG": "Chương dài hơn 50.000 ký tự, quá dài để tạo âm thanh.",
+    "AUDIO_DAILY_LIMIT": "Đã hết giới hạn chuyển văn bản thành giọng nói hôm nay. Hãy thử lại vào ngày mai.",
+    "AUDIO_BUSY": "Âm thanh của chương này đang được tạo. Hãy thử lại khi tạo xong.",
+    "AUDIO_HD_NOT_CONFIGURED": "Máy chủ chưa thiết lập giọng HD.",
+    "AUDIO_PROVIDER_DENIED": "Google từ chối yêu cầu. Hãy kiểm tra Text-to-Speech API, thanh toán và quyền của service account.",
+    "AUDIO_PROVIDER_QUOTA": "Đã hết hạn mức Text-to-Speech của Google. Hãy thử lại sau.",
+    "AUDIO_PROVIDER_INVALID": "Google không chấp nhận yêu cầu. Hãy kiểm tra tên giọng đọc.",
+    "AUDIO_PROVIDER_ERROR": "Google Text-to-Speech bị lỗi. Hãy thử lại.",
+    "AUDIO_STORAGE_ERROR": "Không lưu hoặc xóa được tệp âm thanh trên kho lưu trữ.",
+    "AUDIO_INTERRUPTED": "Việc tạo bị dừng vì máy chủ khởi động lại. Hãy thử lại.",
+    "AUDIO_GENERATION_FAILED": "Không tạo được âm thanh. Hãy thử lại."
+  },
+  "validation": {
+    "id": "Mã chương phải là số nguyên dương.",
+    "bookId": "Mã sách phải là số nguyên dương.",
+    "status": "Chọn none, pending, ready, failed hoặc outdated.",
+    "page": "Số trang phải là số nguyên dương.",
+    "limit": "Chọn từ 1 đến 50 dòng.",
+    "voice": "Chọn giọng mặc định hoặc giọng HD.",
+    "force": "Dùng true hoặc false."
+  }
+}
