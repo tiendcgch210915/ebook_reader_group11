@@ -49,6 +49,8 @@ model ReadingProgress {
   userId    Int      @map("user_id")
   bookId    Int      @map("book_id")
   chapterNo Int      @map("chapter_no")
+  /// reading offset inside the chapter = index of the paragraph at the reading line + fraction (0 to <1) of that paragraph already passed
+  position  Float    @default(0)
   updatedAt DateTime @updatedAt @map("updated_at")
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   book      Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)

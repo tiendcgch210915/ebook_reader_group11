@@ -1,0 +1,30 @@
+{
+  "chapterLabel": "Chapter {{n}} — {{title}}",
+  "continueReading": "Continue reading",
+  "continue": "Continue",
+  "previous": "Previous chapter",
+  "next": "Next chapter",
+  "chapterNavigation": "Chapter navigation",
+  "backToBook": "Back to book",
+  "endOfBook": "End of book",
+  "bookNotFound": "Book not found",
+  "chapterNotFound": "Chapter not found",
+  "noChapters": "This book has no chapters yet",
+  "emptyChapter": "This chapter has no text yet",
+  "toolbar": "Reader controls",
+  "chooseChapter": "Choose chapter",
+  "fontSize": "Font size",
+  "smaller": "Decrease font size",
+  "larger": "Increase font size",
+  "decreaseGlyph": "A−",
+  "increaseGlyph": "A+",
+  "pixels": "{{n}} px",
+  "reset": "Reset size",
+  "darkMode": "Dark mode",
+  "validation": {
+    "bookId": "Enter a positive book number.",
+    "chapterNo": "Enter a positive chapter number.",
+    "position": "Enter a reading position from 0 to 100,000.",
+    "limit": "Choose between 1 and 20 books."
+  }
+}

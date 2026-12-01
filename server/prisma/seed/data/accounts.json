@@ -1,19 +1,19 @@
 [
   {
     "email": "admin1@demo.local",
-    "name": "Nguyễn Minh Khôi",
+    "name": "Đặng Công Tiến",
     "role": "ADMIN",
     "joinedAt": "2026-08-17T08:30:00+07:00"
   },
   {
     "email": "admin2@demo.local",
-    "name": "Trần Thu Hà",
+    "name": "Phùng Quang Huy",
     "role": "ADMIN",
     "joinedAt": "2026-08-17T08:45:00+07:00"
   },
   {
     "email": "admin3@demo.local",
-    "name": "Lê Hoàng Phúc",
+    "name": "Nguyễn Tấn Dũng",
     "role": "ADMIN",
     "joinedAt": "2026-08-18T09:10:00+07:00"
   },
