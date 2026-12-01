@@ -1,9 +1,24 @@
 import { Router } from 'express'
+import { requireRole } from '../../core/auth.js'
+import { validate } from '../../core/validate.js'
+import { idParams } from '../books/books.admin.schemas.js'
+import * as controller from './chapters.controller.js'
+import { bookParams, chapterSchema } from './chapters.schemas.js'
 
 const router = Router()
+const admin = requireRole('ADMIN')
+const id = validate(idParams, 'params')
+const body = validate(chapterSchema, 'body')
 
-// Dung: khai báo route của module này ở đây (xem Phụ lục A, đường dẫn đầy đủ sau /api).
-// Cấu trúc: chapters.routes.js → chapters.controller.js → chapters.service.js (xem module health).
-// Gắn requireAuth / optionalAuth / requireRole / validate ngay trên từng route.
+router.post(
+  '/admin/books/:bookId/chapters',
+  admin,
+  validate(bookParams, 'params'),
+  body,
+  controller.createChapter,
+)
+router.get('/admin/chapters/:id', admin, id, controller.getChapter)
+router.put('/admin/chapters/:id', admin, id, body, controller.updateChapter)
+router.delete('/admin/chapters/:id', admin, id, controller.deleteChapter)
 
 export default router

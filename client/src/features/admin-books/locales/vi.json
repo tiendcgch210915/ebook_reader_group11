@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "edit": "Sửa",
+    "rename": "Đổi tên",
+    "view": "Xem"
+  },
+  "fields": {
+    "title": "Tiêu đề",
+    "author": "Tác giả",
+    "genres": "Thể loại",
+    "chapters": "Chương",
+    "updated": "Cập nhật lần cuối",
+    "actions": "Thao tác",
+    "description": "Mô tả",
+    "coverUrl": "Ảnh bìa",
+    "language": "Ngôn ngữ",
+    "chapterNo": "Số chương",
+    "content": "Nội dung",
+    "name": "Tên thể loại",
+    "slug": "Đường dẫn rút gọn",
+    "books": "Số sách"
+  },
+  "books": {
+    "heading": "Quản lý sách",
+    "add": "Thêm sách",
+    "edit": "Sửa sách",
+    "back": "Quay lại danh sách sách",
+    "noGenres": "Chưa có thể loại",
+    "coverHelp": "URL ảnh (https://…) hoặc đường dẫn trên trang, ví dụ /covers/name.jpg"
+  },
+  "languages": {
+    "vi": "Tiếng Việt",
+    "en": "Tiếng Anh"
+  },
+  "chapters": {
+    "add": "Thêm chương",
+    "edit": "Sửa chương",
+    "empty": "Chưa có chương",
+    "titleHelp": "Chỉ nhập tiêu đề — hệ thống tự thêm “Chương N”.",
+    "contentHelp": "Nhập văn bản thuần. Cách các đoạn bằng một dòng trống. Bắt đầu lời thoại bằng dấu —. Không dùng HTML.",
+    "characters": "{{n}} ký tự"
+  },
+  "chapterLabel": "Chương {{n}} — {{title}}",
+  "genres": {
+    "heading": "Quản lý thể loại",
+    "add": "Thêm thể loại",
+    "empty": "Chưa có thể loại"
+  },
+  "confirm": {
+    "bookTitle": "Xóa sách “{{name}}”?",
+    "bookEffect": "Các chương, tiến độ đọc, mục trên kệ sách và ghi chú của cuốn sách này cũng sẽ bị xóa.",
+    "genreTitle": "Xóa thể loại “{{name}}”?",
+    "genreEffect_one": "{{n}} cuốn sách sẽ mất thể loại này.",
+    "genreEffect_other": "{{n}} cuốn sách sẽ mất thể loại này.",
+    "chapterTitle": "Xóa chương?",
+    "chapterEffect": "Chương “{{name}}” sẽ bị xóa. Các chương còn lại giữ nguyên số."
+  },
+  "notice": {
+    "bookCreated": "Đã thêm sách",
+    "bookSaved": "Đã lưu sách",
+    "bookDeleted": "Đã xóa sách",
+    "chapterSaved": "Đã lưu chương",
+    "chapterDeleted": "Đã xóa chương",
+    "genreAdded": "Đã thêm thể loại",
+    "genreSaved": "Đã đổi tên thể loại",
+    "genreDeleted": "Đã xóa thể loại"
+  },
+  "validation": {
+    "invalid": "Kiểm tra lại trường này.",
+    "title": "Nhập tiêu đề từ 1 đến 200 ký tự.",
+    "author": "Nhập tên tác giả từ 1 đến 120 ký tự.",
+    "description": "Nhập tối đa 5.000 ký tự.",
+    "coverUrl": "Nhập URL HTTP(S) hoặc đường dẫn trên trang, tối đa 500 ký tự. Đường dẫn phải bắt đầu bằng một dấu /, không chứa khoảng trắng hoặc “..”.",
+    "language": "Nhập mã ngôn ngữ gồm 2 đến 5 chữ cái.",
+    "genres": "Chọn tối đa 10 thể loại khác nhau.",
+    "genreName": "Nhập từ 1 đến 50 ký tự, có chữ cái hoặc chữ số để tạo đường dẫn.",
+    "chapterTitle": "Nhập tiêu đề từ 1 đến 200 ký tự, bỏ phần số chương ở đầu.",
+    "content": "Nhập từ 1 đến 200.000 ký tự văn bản thuần. Bỏ định dạng HTML hoặc Markdown.",
+    "chapterNo": "Nhập số chương là số nguyên từ 1 đến 2.147.483.647."
+  },
+  "errors": {
+    "GENRE_NOT_FOUND": "Một thể loại đã chọn không còn tồn tại.",
+    "GENRE_EXISTS": "Tên hoặc đường dẫn của thể loại này đã tồn tại.",
+    "CHAPTER_NO_EXISTS": "Sách đã có chương mang số này."
+  }
+}

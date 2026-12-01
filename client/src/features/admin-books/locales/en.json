@@ -1,0 +1,89 @@
+{
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "rename": "Rename",
+    "view": "View"
+  },
+  "fields": {
+    "title": "Title",
+    "author": "Author",
+    "genres": "Genres",
+    "chapters": "Chapters",
+    "updated": "Last updated",
+    "actions": "Actions",
+    "description": "Description",
+    "coverUrl": "Cover image",
+    "language": "Language",
+    "chapterNo": "Chapter number",
+    "content": "Content",
+    "name": "Genre name",
+    "slug": "Slug",
+    "books": "Books"
+  },
+  "books": {
+    "heading": "Manage books",
+    "add": "Add book",
+    "edit": "Edit book",
+    "back": "Back to books",
+    "noGenres": "No genres",
+    "coverHelp": "Image URL (https://…) or a site path such as /covers/name.jpg"
+  },
+  "languages": {
+    "vi": "Vietnamese",
+    "en": "English"
+  },
+  "chapters": {
+    "add": "Add chapter",
+    "edit": "Edit chapter",
+    "empty": "No chapters yet",
+    "titleHelp": "Title only — 'Chapter N' is added automatically",
+    "contentHelp": "Plain text. Separate paragraphs with one blank line; start dialogue lines with —. No HTML.",
+    "characters": "{{n}} characters"
+  },
+  "chapterLabel": "Chapter {{n}} — {{title}}",
+  "genres": {
+    "heading": "Manage genres",
+    "add": "Add genre",
+    "empty": "No genres yet"
+  },
+  "confirm": {
+    "bookTitle": "Delete “{{name}}”?",
+    "bookEffect": "Its chapters, reading progress, shelf items and notes are deleted too.",
+    "genreTitle": "Delete “{{name}}”?",
+    "genreEffect_one": "{{n}} book loses this genre.",
+    "genreEffect_other": "{{n}} books lose this genre.",
+    "chapterTitle": "Delete chapter?",
+    "chapterEffect": "“{{name}}” will be deleted. Other chapter numbers stay the same."
+  },
+  "notice": {
+    "bookCreated": "Book added",
+    "bookSaved": "Book saved",
+    "bookDeleted": "Book deleted",
+    "chapterSaved": "Chapter saved",
+    "chapterDeleted": "Chapter deleted",
+    "genreAdded": "Genre added",
+    "genreSaved": "Genre renamed",
+    "genreDeleted": "Genre deleted"
+  },
+  "validation": {
+    "invalid": "Check this field.",
+    "title": "Enter a title between 1 and 200 characters.",
+    "author": "Enter an author between 1 and 120 characters.",
+    "description": "Use up to 5,000 characters.",
+    "coverUrl": "Enter an HTTP(S) URL or a site path up to 500 characters. Site paths must start with a single slash and cannot contain spaces or “..”.",
+    "language": "Enter a language code of 2 to 5 letters.",
+    "genres": "Select up to 10 different genres.",
+    "genreName": "Enter 1 to 50 characters, including a letter or number for the slug.",
+    "chapterTitle": "Enter a title of 1 to 200 characters without a chapter-number prefix.",
+    "content": "Enter 1 to 200,000 characters of plain text. Remove HTML or Markdown formatting.",
+    "chapterNo": "Enter a whole chapter number from 1 to 2,147,483,647."
+  },
+  "errors": {
+    "GENRE_NOT_FOUND": "A selected genre no longer exists.",
+    "GENRE_EXISTS": "A genre with this name or slug already exists.",
+    "CHAPTER_NO_EXISTS": "This book already has a chapter with that number."
+  }
+}
