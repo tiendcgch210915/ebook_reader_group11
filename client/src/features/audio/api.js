@@ -21,19 +21,19 @@ const adminPath = (chapterId) => `/admin/chapters/${encodeURIComponent(chapterId
 const pendingSince = new Map()
 export const pendingStartedAt = (chapterId) => pendingSince.get(String(chapterId))
 
-// "No audio yet" is a normal answer: a 404 AUDIO_NOT_FOUND becomes data.
-// apiFetch keeps only message/code/errors, so the server repeats reason etc. inside errors.
+// "No audio yet" is a normal answer: a 404 AUDIO_NOT_FOUND becomes data,
+// built from the reason, canGenerate and language fields of its body.
 async function fetchChapterAudio(chapterId, signal) {
   try {
     return await apiFetch(chapterPath(chapterId), { signal })
   } catch (error) {
     if (error.status !== 404 || error.code !== 'AUDIO_NOT_FOUND') throw error
-    const detail = (name) => error.errors?.[name]?.[0]
+    const { reason, canGenerate, language } = error.body
     return {
       status: 'UNAVAILABLE',
-      reason: detail('reason') ?? 'NONE',
-      canGenerate: detail('canGenerate') === 'true',
-      language: detail('language') ?? null,
+      reason: reason ?? 'NONE',
+      canGenerate: canGenerate === true,
+      language: language ?? null,
     }
   }
 }

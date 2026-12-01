@@ -13,8 +13,6 @@ export async function getChapterAudio(req, res) {
     reason,
     canGenerate,
     language,
-    // apiFetch keeps only message/code/errors of an error body, so the details ride here too.
-    errors: { reason: [reason], canGenerate: [String(canGenerate)], language: [language] },
   })
 }
 

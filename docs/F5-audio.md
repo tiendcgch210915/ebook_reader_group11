@@ -155,7 +155,7 @@ sequenceDiagram
 | POST | `/admin/chapters/:id/audio`, body `{ voice?, force? }` | ADMIN | 202 PENDING, 200 READY | như POST trên, thêm 400 `AUDIO_HD_NOT_CONFIGURED` |
 | DELETE (mới) | `/admin/chapters/:id/audio` | ADMIN | 204 | 401, 403, 404, 409 `AUDIO_BUSY`, 502 `AUDIO_STORAGE_ERROR` |
 
-GET luôn có `Cache-Control: no-store`. Thân lỗi giữ dạng `{ message, code, errors? }` của F1. Vì `apiFetch` chỉ giữ `message`, `code`, `errors` của thân lỗi, phản hồi 404 lặp lại `reason`, `canGenerate`, `language` bên trong `errors` để client đọc được. Mã lỗi của job (hiện ở trang admin): `AUDIO_PROVIDER_DENIED`, `AUDIO_PROVIDER_QUOTA`, `AUDIO_PROVIDER_INVALID`, `AUDIO_PROVIDER_ERROR`, `AUDIO_STORAGE_ERROR`, `AUDIO_INTERRUPTED`, `AUDIO_GENERATION_FAILED`.
+GET luôn có `Cache-Control: no-store`. Thân lỗi giữ dạng `{ message, code, errors? }` của F1. Client đọc `reason`, `canGenerate`, `language` của phản hồi 404 từ `error.body` (`apiFetch` giữ cả thân lỗi JSON trên `ApiError`). Mã lỗi của job (hiện ở trang admin): `AUDIO_PROVIDER_DENIED`, `AUDIO_PROVIDER_QUOTA`, `AUDIO_PROVIDER_INVALID`, `AUDIO_PROVIDER_ERROR`, `AUDIO_STORAGE_ERROR`, `AUDIO_INTERRUPTED`, `AUDIO_GENERATION_FAILED`.
 
 | Biến | Bắt buộc | Ý nghĩa |
 | --- | --- | --- |
