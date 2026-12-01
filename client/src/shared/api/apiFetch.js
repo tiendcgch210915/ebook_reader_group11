@@ -1,12 +1,13 @@
 export const TOKEN_KEY = 'token'
 
 export class ApiError extends Error {
-  constructor(status, message, errors, code) {
+  constructor(status, message, errors, code, body) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.code = code
     this.errors = errors // { tênTrường: ['thông báo'] } từ server, dùng cho setError của form
+    this.body = body // cả thân lỗi JSON (null nếu không phải JSON), cho API trả thêm trường riêng
   }
 }
 
@@ -44,7 +45,13 @@ export async function apiFetch(path, { method = 'GET', body, headers, ...rest } 
     if (res.status === 401 && token && token === localStorage.getItem(TOKEN_KEY)) {
       window.dispatchEvent(new Event('auth:expired'))
     }
-    throw new ApiError(res.status, data?.message ?? 'Request failed', data?.errors, data?.code)
+    throw new ApiError(
+      res.status,
+      data?.message ?? 'Request failed',
+      data?.errors,
+      data?.code,
+      data,
+    )
   }
   return data
 }
