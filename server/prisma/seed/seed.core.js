@@ -9,19 +9,12 @@ const DEFAULT_PASSWORD = '123123'
 const PASSWORD = process.env.SEED_PASSWORD || DEFAULT_PASSWORD
 const SALT_ROUNDS = 10
 
-// Dữ liệu mẫu của bản starter cũ — dọn đi để DB chỉ còn đúng 13 tài khoản và 8 sách thật.
-const LEGACY_EMAILS = ['admin@demo.local', 'user@demo.local']
-const LEGACY_BOOK = { title: 'Sách mẫu', author: 'Nhóm dự án' }
-
 export default async function seedCore(prisma) {
   if (process.env.NODE_ENV === 'production' && PASSWORD === DEFAULT_PASSWORD) {
     console.warn(
       '  ⚠ NODE_ENV=production nhưng vẫn dùng mật khẩu mặc định — nên đặt SEED_PASSWORD.',
     )
   }
-
-  const legacyUsers = await prisma.user.deleteMany({ where: { email: { in: LEGACY_EMAILS } } })
-  const legacyBooks = await prisma.book.deleteMany({ where: LEGACY_BOOK })
 
   let created = 0
   let updated = 0
@@ -55,9 +48,4 @@ export default async function seedCore(prisma) {
       `${created} tạo mới, ${updated} đồng bộ · mật khẩu chung: ` +
       (process.env.SEED_PASSWORD ? 'lấy từ SEED_PASSWORD' : DEFAULT_PASSWORD),
   )
-  if (legacyUsers.count || legacyBooks.count) {
-    console.log(
-      `  đã dọn dữ liệu mẫu cũ: ${legacyUsers.count} tài khoản, ${legacyBooks.count} sách`,
-    )
-  }
 }

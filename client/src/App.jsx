@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import { AdminBookFormPage } from './features/admin-books/pages/AdminBookFormPage.jsx'
 import { AdminBooksPage } from './features/admin-books/pages/AdminBooksPage.jsx'
@@ -10,6 +11,7 @@ import { BookDetailPage } from './features/catalog/pages/BookDetailPage.jsx'
 import { HomePage } from './features/catalog/pages/HomePage.jsx'
 import { NotesPage } from './features/library/pages/NotesPage.jsx'
 import { ShelfPage } from './features/library/pages/ShelfPage.jsx'
+import { ReaderSkeleton } from './features/reader/components/ReaderSkeleton.jsx'
 import { ReaderPage } from './features/reader/pages/ReaderPage.jsx'
 import { SettingsPage } from './features/settings/pages/SettingsPage.jsx'
 import { RequireAdmin } from './shared/auth/RequireAdmin.jsx'
@@ -17,6 +19,8 @@ import { RequireAuth } from './shared/auth/RequireAuth.jsx'
 import { RoleHome } from './shared/auth/RoleHome.jsx'
 import { Layout } from './shared/layout/Layout.jsx'
 import { NotFoundPage } from './shared/pages/NotFoundPage.jsx'
+
+const ReadEntryPage = lazy(() => import('./features/reader/pages/ReadEntryPage.jsx'))
 
 // FILE CỦA TIEN — mọi route đã khai báo sẵn; Huy/Dung chỉ sửa nội dung trang trong thư mục features/ của mình.
 export default function App() {
@@ -39,6 +43,14 @@ export default function App() {
         <Route path="register" element={<RegisterPage />} /> {/* Huy */}
         {/* Cần đăng nhập */}
         <Route element={<RequireAuth />}>
+          <Route
+            path="read/:bookId"
+            element={
+              <Suspense fallback={<ReaderSkeleton />}>
+                <ReadEntryPage />
+              </Suspense>
+            }
+          />
           <Route path="read/:bookId/:chapterNo" element={<ReaderPage />} /> {/* Huy */}
           <Route path="shelf" element={<ShelfPage />} /> {/* Huy */}
           <Route path="notes" element={<NotesPage />} /> {/* Huy */}
