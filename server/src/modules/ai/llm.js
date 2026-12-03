@@ -47,6 +47,8 @@ export function createLlm({
   }
 
   // Logged: route, userId, provider, model, ms, tokens, status, fallbackUsed. Never keys or text.
+  // Each failed provider also gets its own line (code, HTTP status, redacted provider message) as
+  // soon as it fails, so a fallback that then succeeds still shows why the primary failed.
   const write = (fields) => log(`[ai] ${JSON.stringify(fields)}`)
 
   // generate({ system, user, schema?, schemaName?, maxOutputTokens?, validate?, meta?, beforeFirstCall? })
@@ -83,6 +85,17 @@ export function createLlm({
       usage.input += more?.input ?? 0
       usage.output += more?.output ?? 0
     }
+    const fail = (provider, error) => {
+      failures.push({ provider, error })
+      write({
+        ...base,
+        provider: provider.name,
+        model: provider.model,
+        failed: error.code,
+        httpStatus: error.httpStatus,
+        detail: error.detail,
+      })
+    }
 
     // One provider, retried once only when its output is empty or invalid.
     async function attempt(provider) {
@@ -117,10 +130,10 @@ export function createLlm({
       if (index > 0 && (failures.at(-1)?.error.code === 'AI_BLOCKED' || signal.aborted)) break
       if (provider.name === 'anthropic' && claudeCallsToday() >= fallbackMaxPerDay) {
         if (index === 0)
-          failures.push({
+          fail(
             provider,
-            error: aiError('AI_QUOTA_EXCEEDED', { provider: 'anthropic', detail: 'daily Claude cap' }),
-          })
+            aiError('AI_QUOTA_EXCEEDED', { provider: 'anthropic', detail: 'daily Claude cap' }),
+          )
         else write({ ...base, provider: 'anthropic', skipped: 'daily Claude cap reached' })
         break
       }
@@ -144,19 +157,10 @@ export function createLlm({
         return { ...result, provider: provider.name, usage: { ...usage }, fallbackUsed: index > 0 }
       } catch (error) {
         if (!isAiError(error)) throw error
-        failures.push({ provider, error })
+        fail(provider, error)
       }
     }
 
-    for (const { provider, error } of failures)
-      write({
-        ...base,
-        provider: provider.name,
-        model: provider.model,
-        failed: error.code,
-        httpStatus: error.httpStatus,
-        detail: error.detail,
-      })
     const last = failures.at(-1).error
     write({
       ...base,

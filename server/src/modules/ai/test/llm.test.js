@@ -87,7 +87,12 @@ describe('createLlm().generate', () => {
     assert.equal(count(OPENAI_URL), 1)
     assert.equal(count(ANTHROPIC_URL), 1)
     assert.equal(llm.claudeCallsToday(), 1)
-    const last = JSON.parse(lines.at(-1).slice(5))
+    const [primary, last] = lines.map((line) => JSON.parse(line.slice(5)))
+    assert.equal(lines.length, 2)
+    assert.deepEqual(
+      [primary.provider, primary.failed, primary.httpStatus],
+      ['openai', 'AI_KEY_INVALID', 401],
+    )
     assert.equal(last.fallbackUsed, true)
     assert.deepEqual(last.calls, { openai: 1, anthropic: 1 })
     for (const line of lines) {
