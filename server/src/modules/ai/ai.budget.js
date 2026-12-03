@@ -1,4 +1,4 @@
-import { AppError } from '../../core/errors.js'
+import { aiError } from './ai.errors.js'
 
 // F7 per-user hourly budget: an in-memory sliding window (Map<userId, timestamps[]>), so it
 // assumes one API process and starts empty after a restart.
@@ -31,16 +31,8 @@ export function createBudget({ limit, windowMs = 60 * 60_000, now = Date.now }) 
     const time = now()
     if (hits.size > 10_000) for (const id of [...hits.keys()]) recent(id, time)
     const list = recent(userId, time)
-    if (list.length >= limit) {
-      const error = new AppError(
-        429,
-        'AI request limit reached. Please try again later.',
-        undefined,
-        'AI_RATE_LIMITED',
-      )
-      error.retryAfterSec = secondsUntil(time, list[list.length - limit])
-      throw error
-    }
+    if (list.length >= limit)
+      throw aiError('AI_RATE_LIMITED', { retryAfterSec: secondsUntil(time, list[list.length - limit]) })
     list.push(time)
     hits.set(userId, list)
     return peek(userId)
