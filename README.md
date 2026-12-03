@@ -22,6 +22,19 @@ npm run -s token --prefix server -- admin    # admin (= admin1) | user (= user01
 
 Dán token vào trình duyệt (F12 → Console): `localStorage.setItem('token', '<token>')` rồi tải lại trang.
 
+## Audio (F5)
+
+Nghe sách trong trang đọc: lần bấm **Nghe** đầu tiên của một chương tạo MP3 bằng Google Cloud Text-to-Speech, lưu vào Google Cloud Storage, các lần sau dùng lại; thiếu cấu hình thì trình phát đọc bằng giọng của thiết bị. Admin quản lý ở `/admin/audio`. Biến môi trường trong `server/.env` (giá trị thật không commit):
+
+| Biến | Ý nghĩa |
+| --- | --- |
+| `GOOGLE_APPLICATION_CREDENTIALS` | Đường dẫn file khóa service account (tương đối tính từ `server/`) |
+| `GCS_BUCKET` | Bucket riêng tư chứa MP3 |
+| `TTS_VOICE`, `TTS_VOICE_HD` | Giọng mặc định; giọng HD tùy chọn cho admin |
+| `TTS_MAX_CHARS_PER_DAY` | Giới hạn ký tự gửi Google mỗi ngày (giờ Việt Nam) |
+
+Lệnh: `npm run test:audio --prefix server`, `npm run audio:prune --prefix server [-- --yes]`, `npm run audio:backup --prefix server`. Chi tiết: [docs/F5-audio.md](docs/F5-audio.md).
+
 ## Quy ước làm việc
 
 - Mỗi người một vùng thư mục, bảng dữ liệu, API riêng — xem mục 4 của Tài liệu dự án.

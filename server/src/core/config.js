@@ -1,5 +1,14 @@
 import 'dotenv/config'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
+
+const optionalText = z
+  .string()
+  .trim()
+  .optional()
+  .transform((value) => value || undefined)
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
@@ -8,9 +17,10 @@ const schema = z.object({
   JWT_SECRET: z.string().min(16, 'JWT_SECRET phải dài ≥ 16 ký tự'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   // Phần của Tien — để trống thì tính năng tương ứng tự tắt
-  GOOGLE_APPLICATION_CREDENTIALS: z.string().optional(),
-  GCS_BUCKET: z.string().optional(),
-  TTS_VOICE: z.string().default('vi-VN-Wavenet-A'),
+  GOOGLE_APPLICATION_CREDENTIALS: optionalText,
+  GCS_BUCKET: optionalText,
+  TTS_VOICE: optionalText.transform((value) => value ?? 'vi-VN-Wavenet-A'),
+  TTS_VOICE_HD: optionalText,
   TTS_MAX_CHARS_PER_DAY: z.coerce.number().int().positive().default(100000),
   GEMINI_API_KEY: z.string().optional(),
   AI_MAX_REQUESTS_PER_HOUR: z.coerce.number().int().positive().default(30),
@@ -24,3 +34,46 @@ if (!parsed.success) {
 }
 
 export const config = parsed.data
+
+// Audio (F5). Google clients read GOOGLE_APPLICATION_CREDENTIALS themselves, so a relative
+// path is resolved against server/ and written back before any client is created.
+const serverDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const keyFile = config.GOOGLE_APPLICATION_CREDENTIALS
+  ? path.resolve(serverDir, config.GOOGLE_APPLICATION_CREDENTIALS)
+  : undefined
+if (keyFile)
+  process.env.GOOGLE_APPLICATION_CREDENTIALS = config.GOOGLE_APPLICATION_CREDENTIALS = keyFile
+
+function isFile(file) {
+  try {
+    return fs.statSync(file).isFile()
+  } catch {
+    return false
+  }
+}
+
+// Names of what is missing, never values: GOOGLE_APPLICATION_CREDENTIALS | KEY_FILE | GCS_BUCKET
+export const audioMissing = Object.freeze(
+  [
+    !keyFile && 'GOOGLE_APPLICATION_CREDENTIALS',
+    keyFile && !isFile(keyFile) && 'KEY_FILE',
+    !config.GCS_BUCKET && 'GCS_BUCKET',
+  ].filter(Boolean),
+)
+export const audioReady = audioMissing.length === 0
+
+const missingText = {
+  GOOGLE_APPLICATION_CREDENTIALS: 'GOOGLE_APPLICATION_CREDENTIALS is empty',
+  KEY_FILE: 'key file not found',
+  GCS_BUCKET: 'GCS_BUCKET is empty',
+}
+
+// Called once by the audio module when the API starts (not on import, so scripts such as
+// `npm run -s token` keep a clean stdout).
+export function logAudioStatus() {
+  console.log(
+    audioReady
+      ? 'Audio: enabled'
+      : `Audio: disabled (${audioMissing.map((item) => missingText[item]).join(', ')})`,
+  )
+}

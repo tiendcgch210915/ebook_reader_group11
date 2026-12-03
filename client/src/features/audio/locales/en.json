@@ -1,0 +1,171 @@
+{
+  "chapterLabel": "Chapter {{n}} — {{title}}",
+  "player": {
+    "label": "Audio player",
+    "loading": "Loading audio…",
+    "loadingVoices": "Loading device voices…",
+    "listen": "Listen",
+    "listenHint": "The first listen to a chapter takes a few seconds to prepare.",
+    "preparing": "Preparing audio…",
+    "queued": "Waiting in line…",
+    "almostReady": "Almost ready…",
+    "play": "Play",
+    "pause": "Pause",
+    "back15": "Back 15 seconds",
+    "forward15": "Forward 15 seconds",
+    "seek": "Playback position",
+    "speed": "Playback speed",
+    "speedValue": "{{n}}×",
+    "follow": "Follow text",
+    "deviceVoice": "Reading with your device voice.",
+    "previousParagraph": "Previous paragraph",
+    "nextParagraph": "Next paragraph",
+    "paragraphOf": "Paragraph {{n}} of {{total}}",
+    "noDeviceVoice": "No device voice for this language",
+    "noSpeech": "This browser can't read text aloud.",
+    "nothingToRead": "This chapter has no text to read."
+  },
+  "fallback": {
+    "NOT_CONFIGURED": "Generated audio is turned off.",
+    "LANGUAGE_UNSUPPORTED": "Generated audio is only made for Vietnamese books.",
+    "UNAVAILABLE": "Generated audio isn't available for this chapter.",
+    "FAILED": "The audio couldn't be generated.",
+    "TIMEOUT": "Preparing the audio took too long.",
+    "PLAYBACK": "The audio file couldn't be played."
+  },
+  "admin": {
+    "heading": "Audio",
+    "intro": "Chapters get their audio the first time someone listens. Generate it here in advance, choose the HD voice, or remove a file.",
+    "service": {
+      "configured": "Google Text-to-Speech is set up.",
+      "notConfigured": "Generated audio is off. Missing: {{items}}.",
+      "missing": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "GOOGLE_APPLICATION_CREDENTIALS",
+        "KEY_FILE": "the key file that GOOGLE_APPLICATION_CREDENTIALS points to",
+        "GCS_BUCKET": "GCS_BUCKET"
+      },
+      "defaultVoice": "Default voice",
+      "hdVoice": "HD voice",
+      "notSet": "not set"
+    },
+    "usage": {
+      "label": "Used today",
+      "value": "{{used}} / {{limit}} characters",
+      "selection": "The selection adds {{chars}}.",
+      "resets": "The count restarts at midnight, Vietnam time."
+    },
+    "filters": {
+      "book": "Book",
+      "allBooks": "All books",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "voice": "Voice for new audio",
+      "clear": "Clear filters"
+    },
+    "status": {
+      "none": "No audio",
+      "pending": "Generating",
+      "pendingProgress": "Generating {{percent}}",
+      "queued": "Waiting",
+      "ready": "Ready",
+      "failed": "Failed",
+      "outdated": "Outdated"
+    },
+    "statusHint": {
+      "outdated": "The text changed after this audio was made."
+    },
+    "columns": {
+      "select": "Select",
+      "book": "Book",
+      "chapter": "Chapter",
+      "chars": "Characters",
+      "status": "Status",
+      "voice": "Voice",
+      "duration": "Duration",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "voiceOption": {
+      "default": "Default ({{name}})",
+      "hd": "HD ({{name}})"
+    },
+    "actions": {
+      "preview": "Preview",
+      "hidePreview": "Hide preview",
+      "generate": "Generate",
+      "regenerate": "Regenerate",
+      "delete": "Delete",
+      "generateSelected": "Generate selected",
+      "clearSelection": "Clear selection",
+      "selectAll": "Select every chapter on this page",
+      "select": "Select {{label}}"
+    },
+    "selection_one": "{{count}} chapter selected, {{chars}} characters",
+    "selection_other": "{{count}} chapters selected, {{chars}} characters",
+    "blocked": {
+      "language": "Vietnamese books only",
+      "tooLong": "Longer than {{max}} characters",
+      "notConfigured": "Generated audio is off"
+    },
+    "dialog": {
+      "generateTitle_one": "Generate audio for {{count}} chapter?",
+      "generateTitle_other": "Generate audio for {{count}} chapters?",
+      "chars": "Characters",
+      "voice": "Voice",
+      "cost": "Estimated cost",
+      "costValue": "{{cost}} at {{price}} per million characters",
+      "freeTier": "Google's monthly free tier is used first, so this may cost nothing.",
+      "after": "Used today afterwards",
+      "skipped_one": "{{count}} selected chapter already has current audio and is skipped.",
+      "skipped_other": "{{count}} selected chapters already have current audio and are skipped.",
+      "overLimit": "This would pass today's limit by {{over}} characters. Select fewer chapters or continue tomorrow.",
+      "nothing": "Every selected chapter already has current audio.",
+      "confirm_one": "Generate {{count}} chapter",
+      "confirm_other": "Generate {{count}} chapters",
+      "cancel": "Cancel",
+      "sending": "Starting {{done}} of {{count}}…",
+      "deleteTitle": "Delete the audio for {{label}}?",
+      "deleteBody": "The MP3 file is removed. The next listen generates it again and counts toward today's limit.",
+      "deleteConfirm": "Delete audio"
+    },
+    "notice": {
+      "started_one": "Generating audio for {{count}} chapter.",
+      "started_other": "Generating audio for {{count}} chapters.",
+      "failed_one": "{{count}} chapter could not start. See the table.",
+      "failed_other": "{{count}} chapters could not start. See the table.",
+      "ready": "The audio is already current.",
+      "deleted": "Audio deleted."
+    },
+    "empty": {
+      "title": "No chapters match these filters",
+      "noChapters": "No chapters yet",
+      "noChaptersHint": "Chapters added in Manage books appear here."
+    }
+  },
+  "errors": {
+    "AUDIO_NOT_FOUND": "This chapter has no audio yet.",
+    "AUDIO_NOT_CONFIGURED": "Generated audio is turned off on this server.",
+    "AUDIO_LANGUAGE_UNSUPPORTED": "Generated audio is only made for Vietnamese books.",
+    "AUDIO_EMPTY_CHAPTER": "This chapter has no text to read.",
+    "AUDIO_TOO_LONG": "This chapter is longer than 50,000 characters, too long for generated audio.",
+    "AUDIO_DAILY_LIMIT": "Today's text-to-speech limit has been reached. Try again tomorrow.",
+    "AUDIO_BUSY": "This chapter's audio is being generated. Try again when it is done.",
+    "AUDIO_HD_NOT_CONFIGURED": "The HD voice is not set up on this server.",
+    "AUDIO_PROVIDER_DENIED": "Google refused the request. Check that the Text-to-Speech API, billing and the service account role are enabled.",
+    "AUDIO_PROVIDER_QUOTA": "Google's text-to-speech quota is used up. Try again later.",
+    "AUDIO_PROVIDER_INVALID": "Google rejected the request. Check the voice name.",
+    "AUDIO_PROVIDER_ERROR": "Google Text-to-Speech failed. Try again.",
+    "AUDIO_STORAGE_ERROR": "The audio file could not be saved or removed in storage.",
+    "AUDIO_INTERRUPTED": "Generation stopped because the server restarted. Try again.",
+    "AUDIO_GENERATION_FAILED": "The audio could not be generated. Try again."
+  },
+  "validation": {
+    "id": "Enter a positive chapter number.",
+    "bookId": "Enter a positive book number.",
+    "status": "Choose none, pending, ready, failed or outdated.",
+    "page": "Enter a positive page number.",
+    "limit": "Choose between 1 and 50 rows.",
+    "voice": "Choose the default or the HD voice.",
+    "force": "Use true or false."
+  }
+}
