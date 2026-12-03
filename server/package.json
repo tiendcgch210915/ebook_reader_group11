@@ -14,6 +14,9 @@
     "db:seed": "node prisma/seed/index.js",
     "db:studio": "prisma studio",
     "token": "node scripts/token.js",
+    "audio:prune": "node scripts/audio-tools.js prune",
+    "audio:backup": "node scripts/audio-tools.js backup",
+    "test:audio": "node --test \"src/modules/audio/test/*.test.js\"",
     "lint": "eslint ."
   },
   "keywords": [],

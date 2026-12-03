@@ -5,6 +5,7 @@
 server/secrets/
 *-credentials.json
 gcp-key.json
+server/backups/
 
 # Build
 node_modules/
@@ -19,3 +20,4 @@ Thumbs.db
 
 # Data, Draf, Documents
 docs/
+.claude
