@@ -2,8 +2,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiFetch } from '../../shared/api/apiFetch.js'
 
 const READY_FRESH_MS = 30 * 60_000
-const PENDING_POLL_MS = 2000
-export const PENDING_GIVE_UP_MS = 3 * 60_000
+const PENDING_POLL_MS = 1000
+// The player gives up on generated audio once its progress has not moved for this long.
+export const PENDING_STALL_MS = 2 * 60_000
 const ADMIN_POLL_MS = 3000
 
 export const audioKeys = {
@@ -17,9 +18,9 @@ export const audioKeys = {
 const chapterPath = (chapterId) => `/chapters/${encodeURIComponent(chapterId)}/audio`
 const adminPath = (chapterId) => `/admin/chapters/${encodeURIComponent(chapterId)}/audio`
 
-// When polling for a chapter started (shared by every player that shows it).
-const pendingSince = new Map()
-export const pendingStartedAt = (chapterId) => pendingSince.get(String(chapterId))
+// When each chapter's preparing progress last moved (shared by every player that shows it).
+const lastMove = new Map() // chapterId → { mark, at }
+export const pendingMovedAt = (chapterId) => lastMove.get(String(chapterId))?.at
 
 // "No audio yet" is a normal answer: a 404 AUDIO_NOT_FOUND becomes data,
 // built from the reason, canGenerate and language fields of its body.
@@ -44,15 +45,18 @@ export function chapterAudioQuery(chapterId) {
     queryFn: ({ signal }) => fetchChapterAudio(chapterId, signal),
     // A READY answer holds a signed URL valid for hours: keep it for 30 minutes.
     staleTime: (query) => (query.state.data?.status === 'READY' ? READY_FRESH_MS : 0),
-    // Poll every 2 s while PENDING; give up after 3 minutes (the player then treats it as failed).
+    // Poll every second while PENDING (the answer carries the progress); stop once the progress
+    // has not moved for 2 minutes (the player then reads with the device voice).
     refetchInterval: (query) => {
       const key = String(chapterId)
-      if (query.state.data?.status !== 'PENDING') {
-        pendingSince.delete(key)
+      const data = query.state.data
+      if (data?.status !== 'PENDING') {
+        lastMove.delete(key)
         return false
       }
-      if (!pendingSince.has(key)) pendingSince.set(key, Date.now())
-      return Date.now() - pendingSince.get(key) < PENDING_GIVE_UP_MS ? PENDING_POLL_MS : false
+      const mark = `${data.queued}:${data.progress}`
+      if (lastMove.get(key)?.mark !== mark) lastMove.set(key, { mark, at: Date.now() })
+      return Date.now() - lastMove.get(key).at < PENDING_STALL_MS ? PENDING_POLL_MS : false
     },
   }
 }

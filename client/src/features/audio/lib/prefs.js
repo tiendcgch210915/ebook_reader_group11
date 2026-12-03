@@ -68,6 +68,10 @@ export function formatTime(value) {
   return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}` : `${minutes}:${seconds}`
 }
 
+// 62 → "62%", written the way the interface language writes it.
+export const formatPercent = (value, language) =>
+  new Intl.NumberFormat(language, { style: 'percent' }).format(value / 100)
+
 // Last paragraph whose estimated start is at or before the current second (-1 = the heading).
 export function paragraphAt(starts, seconds) {
   let index = -1

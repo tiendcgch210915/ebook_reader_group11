@@ -274,6 +274,38 @@ article [data-p][data-audio-active='true'] {
   }
 }
 
+/* Preparing with a known share of the work done: the same rule, filled from the left. */
+.audio-progress {
+  height: 4px;
+  margin-block: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--audio-rule);
+}
+
+.audio-progress > span {
+  display: block;
+  width: var(--audio-progress, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--audio-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .audio-progress > span {
+    transition: width 1s linear; /* glides between the once-a-second updates */
+  }
+}
+
+/* The one figure that matters while waiting: larger, with digits of equal width so it never
+   shifts as it counts. */
+.audio-percent {
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
 /* Device voice: one segment per paragraph. */
 .audio-segments {
   display: flex;

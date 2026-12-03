@@ -44,12 +44,12 @@ sequenceDiagram
     P->>API: POST /api/chapters/:id/audio
     API->>DB: upsert audio_tracks: PENDING, voice, chars, textHash, createdAt
     API->>Q: enqueue(chapterId)
-    API-->>P: 202 PENDING
-    loop mỗi 2 giây, tối đa 3 phút
+    API-->>P: 202 PENDING, progress 0
+    loop mỗi giây, đến khi tiến độ đứng yên 2 phút
         P->>API: GET /api/chapters/:id/audio
-        API-->>P: 200 PENDING
+        API-->>P: 200 PENDING, progress 0–99
     end
-    Q->>TTS: synthesizeSpeech cho từng chunk, theo thứ tự
+    Q->>TTS: synthesizeSpeech cho từng chunk, theo thứ tự (mỗi chunk xong là một mốc tiến độ)
     TTS-->>Q: MP3 của từng chunk
     Q->>Q: mergeMp3 và mp3DurationSec
     Q->>GCS: lưu audio/id-hash12.mp3
@@ -102,7 +102,7 @@ stateDiagram-v2
 flowchart TD
     A["GET /chapters/:id/audio"] --> B{"Kết quả"}
     B -- "200 READY" --> MP3["Phát MP3"]
-    B -- "200 PENDING" --> PREP["Đang chuẩn bị, hỏi lại mỗi 2 giây"]
+    B -- "200 PENDING" --> PREP["Thanh tiến độ có phần trăm, hỏi lại mỗi giây"]
     B -- "404, canGenerate true" --> IDLE["Nút Nghe"]
     B -- "404, canGenerate false" --> DEV["Giọng thiết bị kèm lý do"]
     B -- "lỗi mạng" --> ERR["ErrorBox và Thử lại"]
@@ -110,7 +110,7 @@ flowchart TD
     POST -- "202 hoặc 200" --> PREP
     POST -- "413, 422, 429, 503" --> DEV
     PREP -- "READY" --> MP3
-    PREP -- "FAILED hoặc quá 3 phút" --> DEV
+    PREP -- "FAILED hoặc tiến độ đứng yên 2 phút" --> DEV
     MP3 -- "lỗi audio sau một lần lấy lại URL" --> DEV
     DEV --> V{"Có giọng cho ngôn ngữ của sách?"}
     V -- "có" --> SPEAK["Đọc từng đoạn data-p"]
@@ -149,13 +149,13 @@ sequenceDiagram
 
 | Phương thức | Đường dẫn (sau `/api`) | Quyền | Thành công | Lỗi |
 | --- | --- | --- | --- | --- |
-| GET | `/chapters/:id/audio` | đăng nhập | 200 READY, 200 PENDING, 404 `AUDIO_NOT_FOUND` kèm `reason`, `canGenerate`, `language` | 400 `VALIDATION_ERROR`, 401, 404 `NOT_FOUND` |
+| GET | `/chapters/:id/audio` | đăng nhập | 200 READY, 200 PENDING kèm `progress`, `queued`, 404 `AUDIO_NOT_FOUND` kèm `reason`, `canGenerate`, `language` | 400 `VALIDATION_ERROR`, 401, 404 `NOT_FOUND` |
 | POST (mới) | `/chapters/:id/audio` | đăng nhập, 20 lần/giờ/người | 202 PENDING, 200 READY | 400, 401, 404, 413 `AUDIO_TOO_LONG`, 422 `AUDIO_LANGUAGE_UNSUPPORTED` hoặc `AUDIO_EMPTY_CHAPTER`, 429 `AUDIO_DAILY_LIMIT` hoặc `RATE_LIMITED`, 503 `AUDIO_NOT_CONFIGURED` |
 | GET | `/admin/audio?bookId&status&page&limit` | ADMIN | 200 `{ items, page, limit, total, meta }` | 400, 401, 403 |
 | POST | `/admin/chapters/:id/audio`, body `{ voice?, force? }` | ADMIN | 202 PENDING, 200 READY | như POST trên, thêm 400 `AUDIO_HD_NOT_CONFIGURED` |
 | DELETE (mới) | `/admin/chapters/:id/audio` | ADMIN | 204 | 401, 403, 404, 409 `AUDIO_BUSY`, 502 `AUDIO_STORAGE_ERROR` |
 
-GET luôn có `Cache-Control: no-store`. Thân lỗi giữ dạng `{ message, code, errors? }` của F1. Client đọc `reason`, `canGenerate`, `language` của phản hồi 404 từ `error.body` (`apiFetch` giữ cả thân lỗi JSON trên `ApiError`). Mã lỗi của job (hiện ở trang admin): `AUDIO_PROVIDER_DENIED`, `AUDIO_PROVIDER_QUOTA`, `AUDIO_PROVIDER_INVALID`, `AUDIO_PROVIDER_ERROR`, `AUDIO_STORAGE_ERROR`, `AUDIO_INTERRUPTED`, `AUDIO_GENERATION_FAILED`.
+GET luôn có `Cache-Control: no-store`. Khi PENDING, GET và POST trả thêm `progress` (0–99, ước lượng; `null` nếu tiến trình này không chạy job đó) và `queued` (`true` khi job còn chờ vì đã có 2 job chạy); danh sách admin có hai trường này ở các dòng đang tạo. Thân lỗi giữ dạng `{ message, code, errors? }` của F1. Client đọc `reason`, `canGenerate`, `language` của phản hồi 404 từ `error.body` (`apiFetch` giữ cả thân lỗi JSON trên `ApiError`). Mã lỗi của job (hiện ở trang admin): `AUDIO_PROVIDER_DENIED`, `AUDIO_PROVIDER_QUOTA`, `AUDIO_PROVIDER_INVALID`, `AUDIO_PROVIDER_ERROR`, `AUDIO_STORAGE_ERROR`, `AUDIO_INTERRUPTED`, `AUDIO_GENERATION_FAILED`.
 
 | Biến | Bắt buộc | Ý nghĩa |
 | --- | --- | --- |
@@ -289,7 +289,9 @@ async function usedToday() {
 }
 ```
 
-**C2 — máy trạng thái của trình phát** (`lib/view.js`). Giao diện là hàm thuần của truy vấn GET và mutation POST, không có state tự đồng bộ: READY → MP3; đang POST hoặc PENDING → "Đang chuẩn bị"; `canGenerate: false` → giọng thiết bị; job của chính trình phát này thất bại → giọng thiết bị. POST trả 413/422/429/503 cũng chuyển sang giọng thiết bị (xử lý ở đầu hàm).
+**S6 — tiến độ** (`audio.progress.js`). Job là chuỗi bước: mỗi chunk một yêu cầu TTS, cuối cùng là lưu file. Mỗi bước nặng bằng thời gian dự kiến của nó, tính từ tốc độ đo được (mặc định 4,5 ms mỗi ký tự, học dần theo từng giọng). Bước đã xong tính đủ, đó là các mốc thật. Bước đang chạy tính theo đồng hồ nhưng chậm dần sau 80% thời gian dự kiến, nên thanh không bao giờ vượt qua phần việc chưa làm. Kết quả từ 0 đến 99 và không bao giờ lùi; 100% chỉ có khi READY. Trình phát hỏi lại mỗi giây và chỉ bỏ cuộc (chuyển sang giọng thiết bị) khi tiến độ đứng yên 2 phút, nên chương dài vài phút vẫn chờ được.
+
+**C2 — máy trạng thái của trình phát** (`lib/view.js`). Giao diện là hàm thuần của truy vấn GET và mutation POST, không có state tự đồng bộ: READY → MP3; đang POST hoặc PENDING → thanh tiến độ có phần trăm ("Đang chờ tới lượt…" khi job còn xếp hàng, "Sắp xong…" từ 90%); `canGenerate: false` → giọng thiết bị; job của chính trình phát này thất bại → giọng thiết bị. POST trả 413/422/429/503 cũng chuyển sang giọng thiết bị (xử lý ở đầu hàm).
 
 ```js
   const { data } = query
@@ -366,7 +368,7 @@ async function usedToday() {
 
 - Google tính tiền theo ký tự gửi đi, kể cả khoảng trắng và dòng "Chương N. Tiêu đề." Trang admin ước tính `ký tự ÷ 1.000.000 × giá`, với giá cấu hình sẵn: 4 USD/triệu ký tự cho giọng mặc định, 30 USD/triệu cho giọng HD. Google trừ hạn mức miễn phí hằng tháng (theo loại giọng, xem trang giá Text-to-Speech) trước khi tính tiền; ứng dụng không theo dõi hạn mức đó.
 - Toàn bộ dữ liệu mẫu khoảng 78.000 ký tự: khoảng 0,31 USD với giọng mặc định, 2,34 USD với giọng HD, mỗi chương chỉ tạo một lần.
-- `TTS_MAX_CHARS_PER_DAY` áp dụng chung cho người dùng và admin; chương dài hơn 50.000 ký tự không bao giờ được gửi đi (413). Một người dùng tối đa 20 POST mỗi giờ. Khi kiểm thử, chương khoảng 1.900 ký tự tạo trong 5–10 giây, chương 12.200 ký tự (4 chunk) khoảng 53 giây.
+- `TTS_MAX_CHARS_PER_DAY` áp dụng chung cho người dùng và admin; chương dài hơn 50.000 ký tự không bao giờ được gửi đi (413). Một người dùng tối đa 20 POST mỗi giờ. Khi kiểm thử, chương khoảng 1.900 ký tự tạo trong 5–17 giây, chương 12.200 ký tự (4 chunk) khoảng 53 giây.
 
 ### Xử lý sự cố
 
@@ -390,6 +392,7 @@ async function usedToday() {
 ### Hạn chế và hướng phát triển
 
 - **Tô sáng là ước lượng** theo số ký tự, không phải đồng bộ thật. Đo trên Chuyến Tàu Đêm chương 1 (15 đoạn, so với mốc SSML do Google trả về): sai lệch đầu đoạn lớn nhất 1,3 giây, ở 4 điểm kiểm tra đoạn tô sáng đúng đoạn đang đọc. Đồng bộ chính xác: gửi SSML có `<mark>` đầu mỗi đoạn và bật `enableTimePointing` (API v1beta1) để lưu mốc thời gian thật.
+- **Phần trăm là ước lượng** giữa các mốc thật (mỗi yêu cầu TTS xong, file đã lưu). Google lúc nhanh lúc chậm với cùng độ dài, nên thanh có thể chậm lại gần một mốc rồi nhảy lên khi yêu cầu xong.
 - **Chương rất dài**: trên 50.000 ký tự thì dùng giọng thiết bị; hướng mở rộng là Long Audio Synthesis (ghi thẳng vào GCS, chạy nền).
 - **Phân phối**: URL ký tải thẳng từ GCS; khi đông người nghe có thể đặt Cloud CDN (signed URL/cookie) phía trước.
 - **Hàng đợi trong tiến trình**: chỉ đúng với một instance; nhiều instance cần khóa/hàng đợi chung.

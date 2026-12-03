@@ -457,6 +457,8 @@ export function AdminAudioPage() {
                         status={row.status}
                         errorCode={row.errorCode}
                         error={rowErrors[row.chapterId]}
+                        progress={row.progress}
+                        queued={row.queued}
                       />
                     </td>
                     <td className="p-3 text-xs whitespace-nowrap text-slate-700">
@@ -498,6 +500,8 @@ export function AdminAudioPage() {
                   status={row.status}
                   errorCode={row.errorCode}
                   error={rowErrors[row.chapterId]}
+                  progress={row.progress}
+                  queued={row.queued}
                 />
               </div>
               <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm">

@@ -21,8 +21,9 @@ const getClient = () => (client ??= new TextToSpeechClient())
 // vi-VN-Wavenet-A → vi-VN
 export const languageCodeOf = (voiceName) => voiceName.split('-').slice(0, 2).join('-')
 
-// One request per chunk, in order. Logs ids, sizes and timing only: never credentials or text.
-export async function synthesize(chunks, voiceName, { chapterId } = {}) {
+// One request per chunk, in order; onChunk(chars) runs after each one (job progress).
+// Logs ids, sizes and timing only: never credentials or text.
+export async function synthesize(chunks, voiceName, { chapterId, onChunk } = {}) {
   const started = Date.now()
   const chars = chunks.reduce((total, chunk) => total + chunk.length, 0)
   const log = (outcome) =>
@@ -38,6 +39,7 @@ export async function synthesize(chunks, voiceName, { chapterId } = {}) {
         { timeout: TIMEOUT_MS },
       )
       buffers.push(Buffer.from(response.audioContent))
+      onChunk?.(text.length)
     }
   } catch (error) {
     const code = CODES[error?.code] ?? 'AUDIO_PROVIDER_ERROR'

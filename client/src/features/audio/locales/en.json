@@ -7,7 +7,8 @@
     "listen": "Listen",
     "listenHint": "The first listen to a chapter takes a few seconds to prepare.",
     "preparing": "Preparing audio…",
-    "elapsed": "{{n}} s",
+    "queued": "Waiting in line…",
+    "almostReady": "Almost ready…",
     "play": "Play",
     "pause": "Pause",
     "back15": "Back 15 seconds",
@@ -64,6 +65,8 @@
     "status": {
       "none": "No audio",
       "pending": "Generating",
+      "pendingProgress": "Generating {{percent}}",
+      "queued": "Waiting",
       "ready": "Ready",
       "failed": "Failed",
       "outdated": "Outdated"

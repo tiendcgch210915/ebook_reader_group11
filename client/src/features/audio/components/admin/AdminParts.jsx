@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { getErrorMessage } from '../../../../shared/i18n/getErrorMessage.js'
 import { Button, ErrorBox, Spinner } from '../../../../shared/ui/index.js'
 import { chapterAudioQuery } from '../../api.js'
+import { formatPercent } from '../../lib/prefs.js'
 
 const badge = {
   none: 'bg-slate-100 text-slate-700 ring-slate-300',
@@ -13,8 +14,17 @@ const badge = {
   outdated: 'bg-orange-50 text-orange-800 ring-orange-300',
 }
 
-export function StatusBadge({ status, errorCode, error }) {
-  const { t } = useTranslation('audio')
+// "Waiting" behind other jobs (a bulk run queues most chapters), "Generating 45%" while its job
+// runs, plain "Generating" when this server has no job for the row.
+function pendingLabel(t, { progress, queued }, language) {
+  if (queued) return t('admin.status.queued')
+  return Number.isFinite(progress)
+    ? t('admin.status.pendingProgress', { percent: formatPercent(progress, language) })
+    : t('admin.status.pending')
+}
+
+export function StatusBadge({ status, errorCode, error, progress, queued }) {
+  const { t, i18n } = useTranslation('audio')
   const problem = error ? getErrorMessage(error) : errorCode && t(`errors.${errorCode}`)
   // Admins troubleshoot by code (see docs/F5-audio.md), so show it next to the message.
   const code = error ? error.code : errorCode
@@ -24,7 +34,11 @@ export function StatusBadge({ status, errorCode, error }) {
         className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ring-1 ring-inset ${badge[status]}`}
       >
         {status === 'pending' && <Spinner size="sm" label={t('admin.status.pending')} />}
-        {t(`admin.status.${status}`)}
+        <span className="tabular-nums">
+          {status === 'pending'
+            ? pendingLabel(t, { progress, queued }, i18n.language)
+            : t(`admin.status.${status}`)}
+        </span>
       </span>
       {status === 'outdated' && !problem && (
         <p className="max-w-56 text-xs text-slate-600">{t('admin.statusHint.outdated')}</p>
@@ -89,18 +103,19 @@ export function UsageMeter({ used, limit, extra = 0, language }) {
 
 // Inline player with the signed URL from GET /chapters/:id/audio.
 export function AudioPreview({ chapterId }) {
-  const { t } = useTranslation('audio')
+  const { t, i18n } = useTranslation('audio')
   const audio = useQuery(chapterAudioQuery(chapterId))
   if (audio.isPending) return <Spinner size="sm" />
   if (audio.isError) return <ErrorBox error={audio.error} onRetry={audio.refetch} />
-  if (audio.data.status !== 'READY')
+  const { status, reason } = audio.data
+  if (status !== 'READY')
     return (
-      <p className="text-sm text-slate-600">
-        {audio.data.status === 'PENDING'
-          ? t('admin.status.pending')
-          : ['NOT_CONFIGURED', 'LANGUAGE_UNSUPPORTED'].includes(audio.data.reason)
-            ? t(`fallback.${audio.data.reason}`)
-            : t(`admin.status.${audio.data.reason.toLowerCase()}`)}
+      <p className="text-sm text-slate-600 tabular-nums">
+        {status === 'PENDING'
+          ? pendingLabel(t, audio.data, i18n.language)
+          : ['NOT_CONFIGURED', 'LANGUAGE_UNSUPPORTED'].includes(reason)
+            ? t(`fallback.${reason}`)
+            : t(`admin.status.${reason.toLowerCase()}`)}
       </p>
     )
   return (
