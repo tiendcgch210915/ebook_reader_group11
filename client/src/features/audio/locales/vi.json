@@ -7,7 +7,8 @@
     "listen": "Nghe",
     "listenHint": "Lần nghe đầu tiên của mỗi chương cần vài giây để chuẩn bị.",
     "preparing": "Đang chuẩn bị âm thanh…",
-    "elapsed": "{{n}} giây",
+    "queued": "Đang chờ tới lượt…",
+    "almostReady": "Sắp xong…",
     "play": "Phát",
     "pause": "Tạm dừng",
     "back15": "Lùi 15 giây",
@@ -64,6 +65,8 @@
     "status": {
       "none": "Chưa có",
       "pending": "Đang tạo",
+      "pendingProgress": "Đang tạo {{percent}}",
+      "queued": "Đang chờ lượt",
       "ready": "Sẵn sàng",
       "failed": "Lỗi",
       "outdated": "Lỗi thời"

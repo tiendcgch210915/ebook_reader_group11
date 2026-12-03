@@ -1,5 +1,5 @@
 // What the player shows, derived from the chapter query and the generate mutation:
-//   loading → skeleton · error → ErrorBox + retry · idle → "Listen" · preparing → elapsed time
+//   loading → skeleton · error → ErrorBox + retry · idle → "Listen" · preparing → percent done
 //   mp3 → MP3 controls · device → Web Speech API with a one-line reason
 // The POST answers 413/422/429/503 when generated audio is impossible right now.
 const DEVICE_STATUSES = new Set([413, 422, 429, 503])

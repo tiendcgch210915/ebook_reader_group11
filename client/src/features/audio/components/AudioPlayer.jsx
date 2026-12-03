@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getErrorMessage } from '../../../shared/i18n/getErrorMessage.js'
 import { ErrorBox } from '../../../shared/ui/index.js'
-import { PENDING_GIVE_UP_MS, pendingStartedAt, useChapterAudio, useGenerateAudio } from '../api.js'
+import { PENDING_STALL_MS, pendingMovedAt, useChapterAudio, useGenerateAudio } from '../api.js'
 import '../audio.css'
 import { useDockedBar } from '../hooks/useDockedBar.js'
 import {
@@ -17,22 +17,22 @@ import { resolveView } from '../lib/view.js'
 import { DevicePlayer } from './DevicePlayer.jsx'
 import { Mp3Player } from './Mp3Player.jsx'
 import { Icon } from './PlayerControls.jsx'
+import { PreparingStatus } from './PreparingStatus.jsx'
 
-// Seconds since this chapter's audio started preparing (shared with the polling clock).
-function usePreparingSeconds(active, chapterId) {
-  const [seconds, setSeconds] = useState(0)
+// True once the preparing progress has not moved for PENDING_STALL_MS (the polling clock records
+// each move); the player then reads with the device voice. Checks once a second.
+function usePreparingStalled(active, chapterId) {
+  const [stalled, setStalled] = useState(false)
   useEffect(() => {
     if (!active) return
-    const start = pendingStartedAt(chapterId) ?? now()
-    const tick = () => setSeconds(Math.floor((now() - start) / 1000))
-    const first = setTimeout(tick, 0)
-    const timer = setInterval(tick, 1000)
-    return () => {
-      clearTimeout(first)
-      clearInterval(timer)
-    }
+    const start = now()
+    const timer = setInterval(
+      () => setStalled(now() - (pendingMovedAt(chapterId) ?? start) >= PENDING_STALL_MS),
+      1000,
+    )
+    return () => clearInterval(timer)
   }, [active, chapterId])
-  return active ? seconds : 0
+  return active && stalled
 }
 
 // Bottom bar of the reader. <AudioPlayer chapterId onEnded /> — onEnded opens the next chapter.
@@ -58,14 +58,10 @@ function ChapterAudio({ chapterId, onEnded }) {
     if (autoplay) clearAutoplay()
   }, [autoplay])
 
-  const preparing = generate.isPending || query.data?.status === 'PENDING'
-  const elapsed = usePreparingSeconds(preparing, chapterId)
-  const view = resolveView({
-    query,
-    generate,
-    broken,
-    timedOut: elapsed * 1000 >= PENDING_GIVE_UP_MS,
-  })
+  const pending = query.data?.status === 'PENDING' ? query.data : null
+  const preparing = generate.isPending || Boolean(pending)
+  const stalled = usePreparingStalled(preparing, chapterId)
+  const view = resolveView({ query, generate, broken, timedOut: stalled })
 
   // Autoplay into a chapter without audio: generate it first.
   useEffect(() => {
@@ -119,19 +115,7 @@ function ChapterAudio({ chapterId, onEnded }) {
       </div>
     )
   } else if (view.kind === 'preparing') {
-    content = (
-      <div>
-        <div className="audio-working" aria-hidden="true" />
-        <p className="text-sm">
-          <span role="status" className="font-medium">
-            {t('player.preparing')}
-          </span>{' '}
-          <span className="audio-muted tabular-nums" aria-hidden="true">
-            {t('player.elapsed', { n: elapsed })}
-          </span>
-        </p>
-      </div>
-    )
+    content = <PreparingStatus progress={pending?.progress} queued={pending?.queued === true} />
   } else if (view.kind === 'mp3') {
     content = (
       <Mp3Player

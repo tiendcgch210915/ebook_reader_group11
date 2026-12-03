@@ -2,6 +2,13 @@ import { audioMissing, audioReady, config, logAudioStatus } from '../../core/con
 import { AppError } from '../../core/errors.js'
 import { prisma } from '../../core/prisma.js'
 import { splitChunks } from './audio.chunks.js'
+import {
+  createProgress,
+  finishStep,
+  learnSpeed,
+  planSteps,
+  progressPercent,
+} from './audio.progress.js'
 import * as storage from './audio.storage.js'
 import { buildSpeech, paragraphStarts } from './audio.text.js'
 import { mergeMp3, mp3DurationSec } from './mp3.js'
@@ -64,7 +71,7 @@ export async function getAudio(chapterId) {
   if (!isVietnamese(chapter.book)) return unavailable('LANGUAGE_UNSUPPORTED')
   const speech = buildSpeech(chapter)
   const state = trackState(chapter.audio, speech)
-  if (state === 'pending') return { status: 'PENDING' }
+  if (state === 'pending') return pendingView(chapterId)
   if (state === 'ready') return readyView(chapter, speech)
   const canGenerate = speech.paragraphs.length > 0 && speech.chars <= MAX_CHARS_PER_CHAPTER
   return unavailable(state.toUpperCase(), canGenerate) // NONE | FAILED | OUTDATED
@@ -100,7 +107,7 @@ function exclusive(task) {
   return run
 }
 
-const jobs = new Map() // chapterId → promise of the queued or running job (at most one each)
+const jobs = new Map() // chapterId → { queued, progress } of its queued or running job (one each)
 const failures = new Map() // chapterId → { code, at } of the last failure, for the admin page
 const waiting = []
 let running = 0
@@ -108,17 +115,32 @@ let recovery = Promise.resolve()
 
 function enqueue(chapterId) {
   if (jobs.has(chapterId)) return
-  jobs.set(
-    chapterId,
-    runQueued(chapterId).finally(() => jobs.delete(chapterId)),
-  )
+  const job = { queued: true, progress: null }
+  jobs.set(chapterId, job)
+  runQueued(chapterId, job).finally(() => jobs.delete(chapterId))
 }
 
-async function runQueued(chapterId) {
+// Progress of the chapter's job: 0–99 (see audio.progress.js), and whether it still waits for a
+// free slot. progress is null when no job runs in this process (a stale PENDING row).
+function jobProgress(chapterId) {
+  const job = jobs.get(chapterId)
+  if (!job) return { progress: null, queued: false }
+  return {
+    progress: job.progress ? progressPercent(job.progress, Date.now()) : 0,
+    queued: job.queued,
+  }
+}
+
+function pendingView(chapterId) {
+  return { status: 'PENDING', ...jobProgress(chapterId) }
+}
+
+async function runQueued(chapterId, job) {
   if (running < MAX_RUNNING_JOBS) running++
   else await new Promise((resolve) => waiting.push(resolve)) // the finishing job hands its slot over
+  job.queued = false
   try {
-    await runJob(chapterId)
+    await runJob(chapterId, job)
   } finally {
     const next = waiting.shift()
     if (next) next()
@@ -126,7 +148,7 @@ async function runQueued(chapterId) {
   }
 }
 
-async function runJob(chapterId) {
+async function runJob(chapterId, job) {
   const started = Date.now()
   let uploaded
   try {
@@ -138,7 +160,13 @@ async function runJob(chapterId) {
     if (track?.status !== 'PENDING') return // chapter or claim deleted meanwhile
     // Use the text as it is now; if an admin edited the chapter since the claim, this is newer.
     const speech = buildSpeech(chapter)
-    const buffers = await synthesize(splitChunks(speech.text), track.voice, { chapterId })
+    const chunks = splitChunks(speech.text)
+    job.progress = createProgress(planSteps(chunks, track.voice), Date.now())
+    const buffers = await synthesize(chunks, track.voice, {
+      chapterId,
+      // A finished request is a real checkpoint, and teaches the estimate this voice's speed.
+      onChunk: (chars) => learnSpeed(track.voice, chars, finishStep(job.progress, Date.now())),
+    })
     let mp3
     let durationSec
     try {
@@ -231,7 +259,7 @@ export async function generate(chapterId, { voice = 'default', force = false } =
     const state = trackState(chapter.audio, speech)
     if (state === 'ready' && !force) return readyView(chapter, speech)
     // A PENDING row without a job in this process is stale (its job died): claim it again.
-    if (state === 'pending' && jobs.has(chapterId)) return { status: 'PENDING' }
+    if (state === 'pending' && jobs.has(chapterId)) return pendingView(chapterId)
     if ((await usedToday()) + speech.chars > config.TTS_MAX_CHARS_PER_DAY)
       throw fail(429, 'AUDIO_DAILY_LIMIT', 'The daily text-to-speech limit has been reached')
 
@@ -251,7 +279,7 @@ export async function generate(chapterId, { voice = 'default', force = false } =
     })
     failures.delete(chapterId)
     enqueue(chapterId)
-    return { status: 'PENDING' }
+    return pendingView(chapterId)
   })
 }
 
@@ -304,6 +332,7 @@ export async function listAdmin({ bookId, status, page, limit }) {
       voice: chapter.audio?.voice ?? null,
       durationSec: chapter.audio?.durationSec ?? null,
       createdAt: chapter.audio?.createdAt ?? null,
+      ...(state === 'pending' && jobProgress(chapter.id)),
       ...(failure && { errorCode: failure.code }),
     }
   })
