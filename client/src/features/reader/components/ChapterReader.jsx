@@ -6,6 +6,7 @@ import { useAuth } from '../../../shared/auth/useAuth.js'
 import { EmptyState, ErrorBox } from '../../../shared/ui/index.js'
 import { AiPanel } from '../../ai/components/AiPanel.jsx'
 import { AudioPlayer } from '../../audio/components/AudioPlayer.jsx'
+import { AddNoteButton } from '../../library/components/AddNoteButton.jsx'
 import { chapterQuery, progressQuery } from '../api.js'
 import { ReaderSkeleton } from './ReaderSkeleton.jsx'
 import { ReaderToolbar } from './ReaderToolbar.jsx'
@@ -100,6 +101,7 @@ function OpenChapter({ data, progress, userId, preferences }) {
         </div>
       </div>
       <div ref={tail} aria-hidden="true" />
+      <AddNoteButton chapterId={chapter.id} selectedText={selectedText} />
     </section>
   )
 }
