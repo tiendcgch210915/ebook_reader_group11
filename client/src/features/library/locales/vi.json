@@ -1,0 +1,60 @@
+{
+  "status": {
+    "WANT": "Muốn đọc",
+    "READING": "Đang đọc",
+    "DONE": "Đã đọc"
+  },
+  "actions": {
+    "browse": "Khám phá sách",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "saving": "Đang lưu…",
+    "edit": "Sửa",
+    "delete": "Xóa"
+  },
+  "confirm": {
+    "question": "Bạn có chắc chắn không?",
+    "ok": "Xác nhận"
+  },
+  "shelf": {
+    "title": "Tủ sách của tôi",
+    "status": "Trạng thái đọc",
+    "off": "Chưa có trong tủ sách",
+    "login": "Đăng nhập để dùng tủ sách",
+    "filters": "Lọc theo trạng thái đọc",
+    "all": "Tất cả",
+    "open": "Mở sách",
+    "remove": "Gỡ khỏi tủ sách",
+    "empty": "Tủ sách của bạn đang trống",
+    "emptyFilter": "Chưa có sách ở trạng thái này."
+  },
+  "notes": {
+    "title": "Ghi chú của tôi",
+    "add": "Thêm ghi chú",
+    "selectHint": "Chọn một đoạn trong chương để thêm ghi chú",
+    "inChapter": "Ghi chú trong chương này ({{n}})",
+    "quote": "Đoạn trích",
+    "content": "Ghi chú của bạn",
+    "filtered": "Đang hiển thị ghi chú của một chương",
+    "showAll": "Xem tất cả",
+    "empty": "Bạn chưa có ghi chú",
+    "emptyHint": "Chọn một đoạn khi đọc rồi nhấn Thêm ghi chú",
+    "emptyFilter": "Bạn chưa có ghi chú trong chương này.",
+    "edited": "Đã chỉnh sửa"
+  },
+  "toast": {
+    "shelfSaved": "Đã cập nhật tủ sách.",
+    "shelfRemoved": "Đã gỡ sách khỏi tủ.",
+    "noteCreated": "Đã lưu ghi chú.",
+    "noteEdited": "Đã cập nhật ghi chú.",
+    "noteDeleted": "Đã xóa ghi chú."
+  },
+  "validation": {
+    "bookId": "Vui lòng chọn sách hợp lệ.",
+    "chapterId": "Vui lòng chọn chương hợp lệ.",
+    "id": "Vui lòng chọn ghi chú hợp lệ.",
+    "status": "Vui lòng chọn trạng thái đọc.",
+    "quote": "Chọn một đoạn trích từ 1 đến 2.000 ký tự.",
+    "content": "Nhập ghi chú từ 1 đến 2.000 ký tự."
+  }
+}

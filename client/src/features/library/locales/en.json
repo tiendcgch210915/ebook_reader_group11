@@ -1,0 +1,60 @@
+{
+  "status": {
+    "WANT": "Want to read",
+    "READING": "Reading",
+    "DONE": "Read"
+  },
+  "actions": {
+    "browse": "Browse books",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "confirm": {
+    "question": "Are you sure?",
+    "ok": "Confirm"
+  },
+  "shelf": {
+    "title": "My shelf",
+    "status": "Shelf status",
+    "off": "Not on my shelf",
+    "login": "Log in to use your shelf",
+    "filters": "Filter by shelf status",
+    "all": "All",
+    "open": "Open book",
+    "remove": "Remove",
+    "empty": "Your shelf is empty",
+    "emptyFilter": "No books with this status."
+  },
+  "notes": {
+    "title": "My notes",
+    "add": "Add note",
+    "selectHint": "Select text in the chapter to add a note",
+    "inChapter": "Notes in this chapter ({{n}})",
+    "quote": "Selected passage",
+    "content": "Your note",
+    "filtered": "Showing notes for one chapter",
+    "showAll": "Show all",
+    "empty": "You have no notes yet",
+    "emptyHint": "Select text while reading and press Add note",
+    "emptyFilter": "You have no notes in this chapter.",
+    "edited": "Edited"
+  },
+  "toast": {
+    "shelfSaved": "Shelf updated.",
+    "shelfRemoved": "Book removed from your shelf.",
+    "noteCreated": "Note saved.",
+    "noteEdited": "Note updated.",
+    "noteDeleted": "Note deleted."
+  },
+  "validation": {
+    "bookId": "Choose a valid book.",
+    "chapterId": "Choose a valid chapter.",
+    "id": "Choose a valid note.",
+    "status": "Choose a shelf status.",
+    "quote": "Select a passage of 1–2,000 characters.",
+    "content": "Enter a note of 1–2,000 characters."
+  }
+}
