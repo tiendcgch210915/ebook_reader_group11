@@ -22,6 +22,8 @@ npm run -s token --prefix server -- admin    # admin (= admin1) | user (= user01
 
 Dán token vào trình duyệt (F12 → Console): `localStorage.setItem('token', '<token>')` rồi tải lại trang.
 
+**Gửi email OTP.** Trong `server/.env`, đặt `MAIL_DRIVER` thành `console`, `smtp` hoặc `brevo`. `console` in email khi phát triển. `smtp` cần `MAIL_FROM`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` và `SMTP_PASS`. `brevo` cần `MAIL_FROM` và `BREVO_API_KEY`. Render Free chặn các cổng SMTP 25, 465 và 587, nên dùng `brevo`.
+
 ## Audio (F5)
 
 Nghe sách trong trang đọc: lần bấm **Nghe** đầu tiên của một chương tạo MP3 bằng Google Cloud Text-to-Speech, lưu vào Google Cloud Storage, các lần sau dùng lại; thiếu cấu hình thì trình phát đọc bằng giọng của thiết bị. Admin quản lý ở `/admin/audio`. Biến môi trường trong `server/.env` (giá trị thật không commit):

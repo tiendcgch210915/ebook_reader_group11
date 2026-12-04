@@ -1,13 +1,19 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate } from 'react-router'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router'
+import { homePathFor, safeReturnTo } from '../../../shared/auth/paths.js'
+import { useAuth } from '../../../shared/auth/useAuth.js'
 import { Button, ErrorBox, Input } from '../../../shared/ui/index.js'
-import { registerAccount, useAccountMutation } from '../api.js'
+import { registerAccount } from '../api.js'
 import { registerSchema } from '../schemas.js'
 
 export function RegisterPage() {
   const { t } = useTranslation('auth')
+  const { user } = useAuth()
+  const { state } = useLocation()
+  const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -17,16 +23,25 @@ export function RegisterPage() {
     resolver: zodResolver(registerSchema),
     defaultValues: { name: '', email: '', password: '', confirmPassword: '' },
   })
-  const { mutation, state, redirectTo } = useAccountMutation(registerAccount, (error) => {
-    if (error.code === 'EMAIL_TAKEN') {
-      setError(
-        'email',
-        { type: 'server', message: 'auth:errors.EMAIL_TAKEN' },
-        { shouldFocus: true },
-      )
-    }
+  const mutation = useMutation({
+    mutationFn: registerAccount,
+    onSuccess: ({ pendingId, email, resendInSeconds }) => {
+      navigate('/verify-email', {
+        replace: true,
+        state: { pendingId, email, resendInSeconds, from: state?.from },
+      })
+    },
+    onError: (error) => {
+      if (error.code === 'EMAIL_TAKEN') {
+        setError(
+          'email',
+          { type: 'server', message: 'auth:errors.EMAIL_TAKEN' },
+          { shouldFocus: true },
+        )
+      }
+    },
   })
-  if (redirectTo) return <Navigate to={redirectTo} replace />
+  if (user) return <Navigate to={safeReturnTo(state?.from) ?? homePathFor(user.role)} replace />
 
   return (
     <section className="mx-auto max-w-md space-y-5 rounded-xl border border-slate-200 bg-white p-5 sm:p-7">

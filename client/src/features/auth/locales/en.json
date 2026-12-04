@@ -7,6 +7,19 @@
   "confirmPassword": "Confirm password",
   "needAccount": "New here?",
   "haveAccount": "Already have an account?",
+  "verify": {
+    "title": "Verify your email",
+    "sentTo": "We sent a 6-digit code to {{email}}.",
+    "spamHint": "Check your spam folder if you don't see the email.",
+    "codeLabel": "Verification code",
+    "digit": "Digit {{number}} of 6",
+    "verifying": "Verifying code…",
+    "resend": "Resend code",
+    "resendIn": "Resend in {{seconds}}s",
+    "resent": "A new verification code was sent.",
+    "wrongEmail": "Wrong email? Register again",
+    "registerAgain": "Register again"
+  },
   "validation": {
     "emailInvalid": "Enter a valid email address.",
     "emailTooLong": "Use an email address with 254 characters or fewer.",
@@ -16,10 +29,18 @@
     "passwordTooShort": "Use at least 8 characters for your password.",
     "passwordTooLong": "Use 72 characters or fewer for your password.",
     "confirmRequired": "Enter your password again.",
-    "passwordMismatch": "The passwords do not match."
+    "passwordMismatch": "The passwords do not match.",
+    "codeInvalid": "Enter the 6-digit verification code.",
+    "pendingIdInvalid": "This registration reference is invalid."
   },
   "errors": {
     "EMAIL_TAKEN": "An account with this email already exists.",
-    "INVALID_CREDENTIALS": "The email or password is incorrect."
+    "INVALID_CREDENTIALS": "The email or password is incorrect.",
+    "OTP_INVALID": "That code is incorrect. Try again.",
+    "OTP_EXPIRED": "This code has expired. Request a new one.",
+    "OTP_TOO_MANY_ATTEMPTS": "Too many incorrect codes. Request a new one.",
+    "OTP_COOLDOWN": "Please wait before requesting another code.",
+    "SIGNUP_EXPIRED": "This registration has expired. Register again to continue.",
+    "EMAIL_SEND_FAILED": "We couldn't send the verification email. Please try again."
   }
 }
