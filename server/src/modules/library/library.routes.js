@@ -1,9 +1,34 @@
 import { Router } from 'express'
+import { requireAuth } from '../../core/auth.js'
+import { validate } from '../../core/validate.js'
+import * as controller from './library.controller.js'
+import {
+  bookParams,
+  createNoteBody,
+  editNoteBody,
+  noteParams,
+  notesQuery,
+  shelfBody,
+  shelfQuery,
+} from './library.schemas.js'
 
 const router = Router()
+const book = validate(bookParams, 'params')
+const note = validate(noteParams, 'params')
 
-// Huy: khai báo route của module này ở đây (xem Phụ lục A, đường dẫn đầy đủ sau /api).
-// Cấu trúc: library.routes.js → library.controller.js → library.service.js (xem module health).
-// Gắn requireAuth / optionalAuth / requireRole / validate ngay trên từng route.
+router.get('/me/shelf', requireAuth, validate(shelfQuery, 'query'), controller.listShelf)
+router.put('/me/shelf/:bookId', requireAuth, book, validate(shelfBody, 'body'), controller.setShelf)
+router.delete('/me/shelf/:bookId', requireAuth, book, controller.removeShelf)
+
+router.get('/me/notes', requireAuth, validate(notesQuery, 'query'), controller.listNotes)
+router.post('/me/notes', requireAuth, validate(createNoteBody, 'body'), controller.createNote)
+router.patch(
+  '/me/notes/:id',
+  requireAuth,
+  note,
+  validate(editNoteBody, 'body'),
+  controller.editNote,
+)
+router.delete('/me/notes/:id', requireAuth, note, controller.deleteNote)
 
 export default router
