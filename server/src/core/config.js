@@ -10,6 +10,68 @@ const optionalText = z
   .optional()
   .transform((value) => value || undefined)
 
+function parseMailFrom(value = '') {
+  const namedAddress = /^(.*?)\s*<([^<>]+)>$/.exec(value)
+  return {
+    name: namedAddress?.[1].trim().replace(/^"(.*)"$/, '$1') || 'Ebook AI',
+    email: (namedAddress?.[2] ?? value).trim(),
+  }
+}
+
+const schema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+    PORT: z.coerce.number().int().positive().default(3000),
+    DATABASE_URL: z.string().min(1, 'thiếu DATABASE_URL'),
+    JWT_SECRET: z.string().min(16, 'JWT_SECRET phải dài ≥ 16 ký tự'),
+    JWT_EXPIRES_IN: z.string().default('7d'),
+    MAIL_DRIVER: z.enum(['smtp', 'brevo', 'console']).optional(),
+    MAIL_FROM: optionalText,
+    SMTP_HOST: optionalText,
+    SMTP_PORT: optionalText,
+    SMTP_USER: optionalText,
+    SMTP_PASS: z.string().optional(),
+    BREVO_API_KEY: optionalText,
+    // Phần của Tien — để trống thì tính năng tương ứng tự tắt
+    GOOGLE_APPLICATION_CREDENTIALS: optionalText,
+    GCS_BUCKET: optionalText,
+    TTS_VOICE: optionalText.transform((value) => value ?? 'vi-VN-Wavenet-A'),
+    TTS_VOICE_HD: optionalText,
+    TTS_MAX_CHARS_PER_DAY: z.coerce.number().int().positive().default(100000),
+    GEMINI_API_KEY: z.string().optional(),
+    AI_MAX_REQUESTS_PER_HOUR: z.coerce.number().int().positive().default(30),
+  })
+  .superRefine((env, ctx) => {
+    const issue = (key, message) => ctx.addIssue({ code: 'custom', path: [key], message })
+    if (env.MAIL_DRIVER === 'console' && env.NODE_ENV === 'production') {
+      issue('MAIL_DRIVER', 'The console mail driver is disabled in production.')
+    }
+    if (env.MAIL_DRIVER !== 'smtp' && env.MAIL_DRIVER !== 'brevo') return
+
+    if (
+      /[\r\n]/.test(env.MAIL_FROM ?? '') ||
+      !z.email().safeParse(parseMailFrom(env.MAIL_FROM).email).success
+    ) {
+      issue('MAIL_FROM', 'Set a sender email address for the selected mail driver.')
+    }
+    if (env.MAIL_DRIVER === 'brevo') {
+      if (!env.BREVO_API_KEY) issue('BREVO_API_KEY', 'Required for the Brevo mail driver.')
+      return
+    }
+
+    if (!env.SMTP_HOST || !/^[a-z\d.:-]+$/i.test(env.SMTP_HOST)) {
+      issue('SMTP_HOST', 'Set the hostname or IP address of the SMTP server.')
+    }
+    if (
+      !/^\d+$/.test(env.SMTP_PORT ?? '') ||
+      Number(env.SMTP_PORT) < 1 ||
+      Number(env.SMTP_PORT) > 65535
+    ) {
+      issue('SMTP_PORT', 'Set an SMTP port between 1 and 65535.')
+    }
+    if (!env.SMTP_USER) issue('SMTP_USER', 'Required for the SMTP mail driver.')
+    if (!env.SMTP_PASS?.trim()) issue('SMTP_PASS', 'Required for the SMTP mail driver.')
+  })
 // An empty value counts as unset, so it falls back to the default.
 const withDefault = (inner, fallback) =>
   optionalText.pipe(inner.optional()).transform((value) => value ?? fallback)
@@ -47,6 +109,9 @@ if (!parsed.success) {
 }
 
 export const config = parsed.data
+export const mailDriver =
+  config.MAIL_DRIVER ?? (config.NODE_ENV === 'production' ? 'disabled' : 'console')
+export const mailSender = parseMailFrom(config.MAIL_FROM)
 
 // Audio (F5). Google clients read GOOGLE_APPLICATION_CREDENTIALS themselves, so a relative
 // path is resolved against server/ and written back before any client is created.

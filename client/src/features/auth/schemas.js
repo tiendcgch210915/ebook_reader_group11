@@ -15,6 +15,10 @@ export const loginSchema = z.object({
   password: password.min(1, 'auth:validation.passwordRequired'),
 })
 
+export const verifyEmailSchema = z.object({
+  code: z.string().regex(/^\d{6}$/, 'auth:validation.codeInvalid'),
+})
+
 export const registerSchema = z
   .object({
     email,

@@ -7,6 +7,7 @@ import { AdminImportPage } from './features/admin-tools/pages/AdminImportPage.js
 import { AdminAudioPage } from './features/audio/pages/AdminAudioPage.jsx'
 import { LoginPage } from './features/auth/pages/LoginPage.jsx'
 import { RegisterPage } from './features/auth/pages/RegisterPage.jsx'
+import { VerifyEmailPage } from './features/auth/pages/VerifyEmailPage.jsx'
 import { BookDetailPage } from './features/catalog/pages/BookDetailPage.jsx'
 import { HomePage } from './features/catalog/pages/HomePage.jsx'
 import { NotesPage } from './features/library/pages/NotesPage.jsx'
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="settings" element={<SettingsPage />} />
         <Route path="login" element={<LoginPage />} /> {/* Huy */}
         <Route path="register" element={<RegisterPage />} /> {/* Huy */}
+        <Route path="verify-email" element={<VerifyEmailPage />} /> {/* Huy */}
         {/* Cần đăng nhập */}
         <Route element={<RequireAuth />}>
           <Route

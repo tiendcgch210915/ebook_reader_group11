@@ -7,6 +7,19 @@
   "confirmPassword": "Xác nhận mật khẩu",
   "needAccount": "Bạn chưa có tài khoản?",
   "haveAccount": "Bạn đã có tài khoản?",
+  "verify": {
+    "title": "Xác thực email",
+    "sentTo": "Chúng tôi đã gửi mã 6 chữ số đến {{email}}.",
+    "spamHint": "Nếu chưa thấy email, hãy kiểm tra thư mục thư rác.",
+    "codeLabel": "Mã xác thực",
+    "digit": "Chữ số thứ {{number}} trên 6",
+    "verifying": "Đang xác thực mã…",
+    "resend": "Gửi lại mã",
+    "resendIn": "Gửi lại sau {{seconds}} giây",
+    "resent": "Mã xác thực mới đã được gửi.",
+    "wrongEmail": "Sai email? Đăng ký lại",
+    "registerAgain": "Đăng ký lại"
+  },
   "validation": {
     "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
     "emailTooLong": "Địa chỉ email chỉ được dài tối đa 254 ký tự.",
@@ -16,10 +29,18 @@
     "passwordTooShort": "Mật khẩu cần có ít nhất 8 ký tự.",
     "passwordTooLong": "Mật khẩu chỉ được dài tối đa 72 ký tự.",
     "confirmRequired": "Vui lòng nhập lại mật khẩu.",
-    "passwordMismatch": "Mật khẩu xác nhận không khớp."
+    "passwordMismatch": "Mật khẩu xác nhận không khớp.",
+    "codeInvalid": "Vui lòng nhập mã xác thực gồm 6 chữ số.",
+    "pendingIdInvalid": "Thông tin đăng ký này không hợp lệ."
   },
   "errors": {
     "EMAIL_TAKEN": "Địa chỉ email này đã được đăng ký.",
-    "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng."
+    "INVALID_CREDENTIALS": "Email hoặc mật khẩu không đúng.",
+    "OTP_INVALID": "Mã xác thực không đúng. Vui lòng thử lại.",
+    "OTP_EXPIRED": "Mã xác thực đã hết hạn. Vui lòng yêu cầu mã mới.",
+    "OTP_TOO_MANY_ATTEMPTS": "Bạn đã nhập sai quá nhiều lần. Vui lòng yêu cầu mã mới.",
+    "OTP_COOLDOWN": "Vui lòng chờ trước khi yêu cầu mã mới.",
+    "SIGNUP_EXPIRED": "Phiên đăng ký đã hết hạn. Vui lòng đăng ký lại để tiếp tục.",
+    "EMAIL_SEND_FAILED": "Chưa gửi được email xác thực. Vui lòng thử lại."
   }
 }

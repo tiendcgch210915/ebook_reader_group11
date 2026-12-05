@@ -3,13 +3,23 @@ import { useLocation, useNavigate } from 'react-router'
 import { apiFetch } from '../../shared/api/apiFetch.js'
 import { homePathFor, safeReturnTo } from '../../shared/auth/paths.js'
 import { useAuth } from '../../shared/auth/useAuth.js'
+import i18n from '../../shared/i18n/index.js'
 
 export function loginAccount({ email, password }) {
   return apiFetch('/auth/login', { method: 'POST', body: { email, password } })
 }
 
 export function registerAccount({ email, password, name }) {
-  return apiFetch('/auth/register', { method: 'POST', body: { email, password, name } })
+  const language = i18n.resolvedLanguage === 'en' ? 'en' : 'vi'
+  return apiFetch('/auth/register', { method: 'POST', body: { email, password, name, language } })
+}
+
+export function verifyEmail({ pendingId, code }) {
+  return apiFetch('/auth/verify-email', { method: 'POST', body: { pendingId, code } })
+}
+
+export function resendOtp({ pendingId }) {
+  return apiFetch('/auth/resend-otp', { method: 'POST', body: { pendingId } })
 }
 
 export function useAccountMutation(action, onError) {
