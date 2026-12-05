@@ -35,6 +35,20 @@ Nghe sách trong trang đọc: lần bấm **Nghe** đầu tiên của một ch�
 
 Lệnh: `npm run test:audio --prefix server`, `npm run audio:prune --prefix server [-- --yes]`, `npm run audio:backup --prefix server`. Chi tiết: [docs/F5-audio.md](docs/F5-audio.md).
 
+## AI (F7)
+
+Trợ lý AI trong trang đọc (cần đăng nhập): giải thích, nêu ý chính hoặc dịch đoạn đã bôi đen; tóm tắt chương (tạo một lần, dùng chung cho mọi người); hỏi về cả cuốn sách, có trích dẫn bấm vào là nhảy tới đúng đoạn. OpenAI là nhà cung cấp chính, Claude là dự phòng tự động; không có khóa nào thì AI tắt và việc đọc vẫn bình thường. Biến môi trường trong `server/.env` (giá trị thật không commit):
+
+| Biến | Ý nghĩa |
+| --- | --- |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | Khóa và model OpenAI, nhà cung cấp chính (mặc định `gpt-6-luna`) |
+| `OPENAI_REASONING_EFFORT` | Mức suy luận: `none`, `low`, `medium`, `high`, `xhigh` hoặc `max` (mặc định `low`) |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Khóa và model Claude, dự phòng (mặc định `claude-sonnet-5-5`) |
+| `AI_FALLBACK_MAX_PER_DAY` | Số lời gọi Claude tối đa mỗi ngày, giờ Việt Nam (mặc định 50) |
+| `AI_MAX_REQUESTS_PER_HOUR` | Số yêu cầu AI của mỗi người trong 60 phút (mặc định 30) |
+
+Lệnh: `npm run test:ai --prefix server`. Chi tiết: [docs/F7-ai.md](docs/F7-ai.md).
+
 ## Quy ước làm việc
 
 - Mỗi người một vùng thư mục, bảng dữ liệu, API riêng — xem mục 4 của Tài liệu dự án.

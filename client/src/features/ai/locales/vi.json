@@ -1,0 +1,93 @@
+{
+  "chapterLabel": "Chương {{n}} — {{title}}",
+  "launcher": {
+    "text": "AI",
+    "label": "Mở trợ lý đọc AI"
+  },
+  "chip": {
+    "text": "Giải thích",
+    "label": "Nhờ AI giải thích đoạn đang chọn"
+  },
+  "drawer": {
+    "title": "Trợ lý AI",
+    "close": "Đóng trợ lý AI",
+    "left": "Còn {{left}}/{{limit}} lượt trong giờ này",
+    "notConfigured": "Máy chủ chưa cấu hình AI",
+    "disclaimer": "AI có thể sai. Đoạn sách bạn gửi được OpenAI xử lý, hoặc Anthropic khi cần dự phòng.",
+    "tabs": {
+      "label": "Công cụ AI",
+      "explain": "Giải thích",
+      "summary": "Tóm tắt",
+      "ask": "Hỏi đáp"
+    }
+  },
+  "loading": {
+    "working": "AI đang xử lý…",
+    "elapsed": "Đang suy nghĩ… {{seconds}} giây"
+  },
+  "rateLimited": "Đã hết lượt, thử lại sau {{minutes}} phút",
+  "explain": {
+    "hint": "Hãy chọn một đoạn chữ trong chương",
+    "hintMore": "Rồi bấm Giải thích ngay cạnh đoạn đã chọn.",
+    "selected": "Đoạn đã chọn",
+    "more": "Xem thêm",
+    "less": "Thu gọn",
+    "modes": {
+      "label": "Bạn muốn AI làm gì?",
+      "explain": "Giải thích",
+      "keyIdeas": "Ý chính",
+      "translate": "Dịch"
+    },
+    "result": "Câu trả lời của AI",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "copyFailed": "Không sao chép được",
+    "answeredBy": "Trả lời bởi {{model}}"
+  },
+  "summary": {
+    "none": "Chương này chưa có bản tóm tắt",
+    "noneHint": "Bản tóm tắt chỉ tạo một lần rồi dùng chung cho mọi người đọc.",
+    "summarize": "Tóm tắt chương này",
+    "costsOne": "Tốn 1 lượt",
+    "regenerate": "Tạo lại",
+    "overview": "Tổng quan",
+    "keyPoints": "Ý chính",
+    "meta": "Tóm tắt bởi AI · {{date}}"
+  },
+  "ask": {
+    "label": "Hỏi về cả cuốn sách",
+    "placeholder": "Nhập câu hỏi về cuốn sách này…",
+    "counter": "{{n}}/{{max}}",
+    "send": "Hỏi",
+    "keys": "Enter để gửi · Shift+Enter để xuống dòng",
+    "examples": "Thử hỏi",
+    "example1": "Nhân vật chính là ai?",
+    "example2": "Câu chuyện diễn ra ở đâu?",
+    "example3": "Các nhân vật phải giải quyết chuyện gì?",
+    "empty": "Câu trả lời sẽ hiện ở đây, kèm liên kết tới đúng đoạn văn trong sách.",
+    "question": "Câu hỏi",
+    "notFound": "Sách không nói đến điều này",
+    "sources": "Nguồn",
+    "citation": "Chương {{n}} ¶{{p}}",
+    "citationLabel": "Đến chương {{n}}, đoạn {{p}}"
+  },
+  "errors": {
+    "AI_NOT_CONFIGURED": "Máy chủ chưa cấu hình AI.",
+    "AI_RATE_LIMITED": "Bạn đã dùng hết lượt AI trong giờ này.",
+    "AI_KEY_INVALID": "Dịch vụ AI từ chối khóa truy cập. Hãy báo cho quản trị viên.",
+    "AI_MODEL_NOT_FOUND": "Không tìm thấy model AI. Hãy báo cho quản trị viên.",
+    "AI_QUOTA_EXCEEDED": "Dịch vụ AI đã hết hạn mức. Vui lòng thử lại sau.",
+    "AI_UNAVAILABLE": "Dịch vụ AI đang không khả dụng. Vui lòng thử lại sau ít phút.",
+    "AI_BLOCKED": "AI từ chối trả lời yêu cầu này.",
+    "AI_BAD_OUTPUT": "AI trả về câu trả lời không dùng được. Vui lòng thử lại.",
+    "AI_SUMMARY_NOT_FOUND": "Chương này chưa có bản tóm tắt."
+  },
+  "validation": {
+    "chapterId": "Không có chương này.",
+    "text": "Hãy chọn từ 1 đến 2.000 ký tự.",
+    "mode": "Thao tác không hợp lệ.",
+    "lang": "Ngôn ngữ không hợp lệ.",
+    "force": "Giá trị không hợp lệ.",
+    "question": "Câu hỏi dài từ 3 đến 500 ký tự."
+  }
+}

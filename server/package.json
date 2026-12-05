@@ -17,6 +17,7 @@
     "audio:prune": "node scripts/audio-tools.js prune",
     "audio:backup": "node scripts/audio-tools.js backup",
     "test:audio": "node --test \"src/modules/audio/test/*.test.js\"",
+    "test:ai": "node --test \"src/modules/ai/test/*.test.js\"",
     "lint": "eslint ."
   },
   "keywords": [],

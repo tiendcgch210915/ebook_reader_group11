@@ -1,0 +1,93 @@
+{
+  "chapterLabel": "Chapter {{n}} — {{title}}",
+  "launcher": {
+    "text": "AI",
+    "label": "Open the AI reading assistant"
+  },
+  "chip": {
+    "text": "Explain",
+    "label": "Explain the selected text with AI"
+  },
+  "drawer": {
+    "title": "AI assistant",
+    "close": "Close the AI assistant",
+    "left": "{{left}} of {{limit}} requests left this hour",
+    "notConfigured": "AI is not configured on this server",
+    "disclaimer": "AI can be wrong. Book text you send is processed by OpenAI or, as a fallback, Anthropic.",
+    "tabs": {
+      "label": "AI tools",
+      "explain": "Explain",
+      "summary": "Summary",
+      "ask": "Ask"
+    }
+  },
+  "loading": {
+    "working": "The AI is working on it…",
+    "elapsed": "Thinking… {{seconds}} s"
+  },
+  "rateLimited": "Limit reached, try again in {{minutes}} min",
+  "explain": {
+    "hint": "Select text in the chapter",
+    "hintMore": "Then press Explain next to the selection.",
+    "selected": "Selected text",
+    "more": "More",
+    "less": "Less",
+    "modes": {
+      "label": "What should the AI do?",
+      "explain": "Explain",
+      "keyIdeas": "Key ideas",
+      "translate": "Translate"
+    },
+    "result": "AI answer",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy the text",
+    "answeredBy": "Answered by {{model}}"
+  },
+  "summary": {
+    "none": "No summary for this chapter yet",
+    "noneHint": "A summary is made once and then shared with every reader.",
+    "summarize": "Summarize this chapter",
+    "costsOne": "Uses 1 request",
+    "regenerate": "Regenerate",
+    "overview": "Overview",
+    "keyPoints": "Key points",
+    "meta": "AI summary · {{date}}"
+  },
+  "ask": {
+    "label": "Ask about the whole book",
+    "placeholder": "Type a question about this book…",
+    "counter": "{{n}}/{{max}}",
+    "send": "Ask",
+    "keys": "Enter to send · Shift+Enter for a new line",
+    "examples": "Try",
+    "example1": "Who are the main characters?",
+    "example2": "Where does the story take place?",
+    "example3": "What do the characters have to solve?",
+    "empty": "Answers appear here, with links to the paragraphs they come from.",
+    "question": "Question",
+    "notFound": "The book doesn't say",
+    "sources": "Sources",
+    "citation": "Ch. {{n}} ¶{{p}}",
+    "citationLabel": "Go to chapter {{n}}, paragraph {{p}}"
+  },
+  "errors": {
+    "AI_NOT_CONFIGURED": "AI is not configured on this server.",
+    "AI_RATE_LIMITED": "You've used all your AI requests for this hour.",
+    "AI_KEY_INVALID": "The AI service rejected its key. Please tell an administrator.",
+    "AI_MODEL_NOT_FOUND": "The AI model wasn't found. Please tell an administrator.",
+    "AI_QUOTA_EXCEEDED": "The AI service has run out of quota. Please try again later.",
+    "AI_UNAVAILABLE": "The AI service is unavailable right now. Please try again in a moment.",
+    "AI_BLOCKED": "The AI declined to answer this request.",
+    "AI_BAD_OUTPUT": "The AI gave an answer that couldn't be used. Please try again.",
+    "AI_SUMMARY_NOT_FOUND": "No summary for this chapter yet."
+  },
+  "validation": {
+    "chapterId": "Unknown chapter.",
+    "text": "Select between 1 and 2,000 characters.",
+    "mode": "Unknown action.",
+    "lang": "Unknown language.",
+    "force": "Invalid value.",
+    "question": "A question is 3 to 500 characters long."
+  }
+}
