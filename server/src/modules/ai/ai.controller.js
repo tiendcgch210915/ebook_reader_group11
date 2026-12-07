@@ -34,3 +34,7 @@ export const postSummarize = withRetryAfter(async (req, res) => {
 export const postAsk = withRetryAfter(async (req, res) => {
   res.json(await service.ask({ userId: req.user.id, ...req.valid.body }))
 })
+
+export const postRecommend = withRetryAfter(async (req, res) => {
+  res.json(await service.recommend({ userId: req.user.id, ...req.valid.body }))
+})

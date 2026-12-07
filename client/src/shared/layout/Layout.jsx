@@ -1,6 +1,7 @@
 import { startTransition } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { RecommendLauncher } from '../../features/ai/recommend/RecommendLauncher.jsx'
 import { homePathFor } from '../auth/paths.js'
 import { useAuth } from '../auth/useAuth.js'
 import { useMe } from '../auth/useMe.js'
@@ -52,6 +53,7 @@ export function Layout() {
             {t('nav.settings')}
           </NavLink>
           <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center gap-2">
+            <RecommendLauncher />
             {user ? (
               <>
                 {me.isPending && <Spinner size="sm" />}

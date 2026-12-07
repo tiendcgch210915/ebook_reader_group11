@@ -16,7 +16,11 @@ export const chapterParams = z.object({
 
 export const explainBody = z.object({
   chapterId,
-  text: z.string({ error: key('text') }).trim().min(1, key('text')).max(2000, key('text')),
+  text: z
+    .string({ error: key('text') })
+    .trim()
+    .min(1, key('text'))
+    .max(2000, key('text')),
   mode: z.enum(['explain', 'keyIdeas', 'translate'], { error: key('mode') }).default('explain'),
   lang,
 })
@@ -34,4 +38,15 @@ export const askBody = z.object({
     .min(3, key('question'))
     .max(500, key('question')),
   lang,
+})
+
+export const recommendBody = z.object({
+  mood: z.int().min(1).max(5),
+  message: z.string().trim().max(500).default(''),
+  lang,
+  excludeBookIds: z
+    .array(z.int().positive())
+    .max(30)
+    .refine((ids) => new Set(ids).size === ids.length, 'ai:recommend.uniqueIds')
+    .default([]),
 })
