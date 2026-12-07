@@ -88,3 +88,12 @@ export function useAsk(bookId) {
     onSettled: () => client.invalidateQueries({ queryKey: aiKeys.status }),
   })
 }
+
+export function useRecommend() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationKey: ['ai', 'recommend'],
+    mutationFn: (request) => post('/ai/recommend', request),
+    onSettled: () => client.invalidateQueries({ queryKey: aiKeys.status }),
+  })
+}

@@ -89,5 +89,62 @@
     "lang": "Ngôn ngữ không hợp lệ.",
     "force": "Giá trị không hợp lệ.",
     "question": "Câu hỏi dài từ 3 đến 500 ký tự."
+  },
+  "recommend": {
+    "title": "AI gợi ý sách",
+    "question": "Hôm nay bạn thấy thế nào?",
+    "hint": "Chọn số sao để bắt đầu",
+    "moods": [
+      "Rất tệ",
+      "Không vui",
+      "Bình thường",
+      "Vui",
+      "Rất tuyệt"
+    ],
+    "rating_one": "{{count}} sao – {{label}}",
+    "rating_other": "{{count}} sao – {{label}}",
+    "selection": "{{n}} · {{label}}",
+    "placeholder": "Cho mình biết bạn đang cần gì lúc này?",
+    "quick": {
+      "low": [
+        "Hôm nay mình buồn, tìm sách giúp mình nhẹ lòng hơn",
+        "Mình đang căng thẳng, cần sách đọc để thư giãn",
+        "Mình thấy cô đơn, muốn đọc một câu chuyện ấm áp",
+        "Mình mệt rồi, gợi ý sách ngắn, dễ đọc"
+      ],
+      "middle": [
+        "Hôm nay hơi chán, tìm sách giúp mình vui hơn",
+        "Mình cần thêm động lực học tập",
+        "Gợi ý sách đọc xong trong một buổi tối",
+        "Mình muốn đọc truyện bí ẩn, hồi hộp"
+      ],
+      "high": [
+        "Mình đang có hứng, muốn học thêm điều mới",
+        "Gợi ý truyện phiêu lưu cho ngày vui",
+        "Tìm sách hay để đọc cùng con nhỏ",
+        "Mình muốn tìm hiểu thêm về văn hóa Việt"
+      ]
+    },
+    "three": "3 cuốn sách phù hợp nhất với bạn",
+    "two": "Có 2 cuốn sách phù hợp với bạn",
+    "one": "Hiện tại, có 1 cuốn sách phù hợp với bạn vì {{reason}}.",
+    "none": "Hiện kho sách chưa có cuốn nào phù hợp với bạn.",
+    "noneHint": "Thử mô tả nhu cầu khác hoặc đổi số sao nhé.",
+    "reason": "Phù hợp vì {{reason}}.",
+    "view": "Xem sách",
+    "read": "Đọc ngay",
+    "others": "Gợi ý khác",
+    "newChat": "Cuộc trò chuyện mới",
+    "noExtra": "Không có yêu cầu thêm",
+    "loading": "Đang tìm sách hợp với bạn…",
+    "seconds_one": "{{count}} giây",
+    "seconds_other": "{{count}} giây",
+    "found_one": "Đã tìm thấy {{count}} cuốn sách",
+    "found_other": "Đã tìm thấy {{count}} cuốn sách",
+    "support": "Có vẻ bạn đang trải qua điều rất khó khăn. Bạn không phải một mình: hãy nói chuyện ngay với người bạn tin tưởng, hoặc gọi 115 nếu bạn đang gặp nguy hiểm.",
+    "footer": "AI có thể sai. Số sao và yêu cầu bạn gõ được gửi tới OpenAI (hoặc Anthropic khi dự phòng) để chọn sách, không kèm thông tin tài khoản.",
+    "close": "Đóng",
+    "send": "Gửi",
+    "uniqueIds": "Danh sách loại trừ phải chứa các mã sách khác nhau."
   }
 }

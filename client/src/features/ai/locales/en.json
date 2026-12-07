@@ -89,5 +89,62 @@
     "lang": "Unknown language.",
     "force": "Invalid value.",
     "question": "A question is 3 to 500 characters long."
+  },
+  "recommend": {
+    "title": "AI book picks",
+    "question": "How are you feeling today?",
+    "hint": "Pick a star rating to start",
+    "moods": [
+      "Awful",
+      "Not great",
+      "Okay",
+      "Good",
+      "Great"
+    ],
+    "rating_one": "{{count}} star – {{label}}",
+    "rating_other": "{{count}} stars – {{label}}",
+    "selection": "{{n}} · {{label}}",
+    "placeholder": "Let me know what you need right now?",
+    "quick": {
+      "low": [
+        "I'm feeling down today, find books that comfort me",
+        "I'm stressed, I need something relaxing to read",
+        "I feel lonely, I'd like a heartwarming story",
+        "I'm tired, suggest something short and easy"
+      ],
+      "middle": [
+        "I'm a bit bored today, find books to cheer me up",
+        "I need more motivation to study",
+        "Suggest a book I can finish in one evening",
+        "I want a mystery that keeps me guessing"
+      ],
+      "high": [
+        "I'm in a great mood and want to learn something new",
+        "Suggest an adventure for a good day",
+        "Find a good book to read with my kids",
+        "I want to learn more about Vietnamese culture"
+      ]
+    },
+    "three": "The 3 books that suit you best",
+    "two": "2 books suit you right now",
+    "one": "Right now, 1 book suits you because {{reason}}.",
+    "none": "Our library doesn't have a book that suits you right now.",
+    "noneHint": "Try describing another need or changing your rating.",
+    "reason": "It fits because {{reason}}.",
+    "view": "View book",
+    "read": "Read now",
+    "others": "Suggest others",
+    "newChat": "New chat",
+    "noExtra": "No extra request",
+    "loading": "Finding books for you…",
+    "seconds_one": "{{count}} second",
+    "seconds_other": "{{count}} seconds",
+    "found_one": "Found {{count}} book",
+    "found_other": "Found {{count}} books",
+    "support": "It sounds like you're going through something really hard. You're not alone: talk to someone you trust right now, or call your local emergency number (115 in Vietnam) if you're in danger.",
+    "footer": "AI can be wrong. Your rating and request are sent to OpenAI (or Anthropic as a fallback) to pick books, without your account details.",
+    "close": "Close",
+    "send": "Send",
+    "uniqueIds": "Use each excluded book ID only once."
   }
 }
