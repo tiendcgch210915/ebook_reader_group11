@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useLanguage } from '../../shared/i18n/useLanguage.js'
 import { apiFetch } from '../../shared/api/apiFetch.js'
 import { addAnswer } from './lib/store.js'
 
@@ -90,10 +91,11 @@ export function useAsk(bookId) {
 }
 
 export function useRecommend() {
+  const { language } = useLanguage()
   const client = useQueryClient()
   return useMutation({
     mutationKey: ['ai', 'recommend'],
-    mutationFn: (request) => post('/ai/recommend', request),
+    mutationFn: ({ lang = language, ...request }) => post('/ai/recommend', { ...request, lang }),
     onSettled: () => client.invalidateQueries({ queryKey: aiKeys.status }),
   })
 }
