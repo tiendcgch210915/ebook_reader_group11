@@ -8,6 +8,9 @@ import {
   askPrompt,
   explainOutput,
   explainPrompt,
+  RECOMMEND_SCHEMA,
+  recommendOutput,
+  recommendSystem,
   summaryOutput,
   summaryPrompt,
 } from './ai.prompts.js'
@@ -19,6 +22,7 @@ import {
   textHash,
   validateCitations,
 } from './ai.text.js'
+import { buildCatalog, cleanText, selectPicks, userContent } from './ai.recommend.js'
 import { createLlm } from './llm.js'
 import { createOpenAi } from './openai.js'
 
@@ -31,7 +35,8 @@ const factories = {
       model: config.OPENAI_MODEL,
       effort: config.OPENAI_REASONING_EFFORT,
     }),
-  anthropic: () => createAnthropic({ apiKey: config.ANTHROPIC_API_KEY, model: config.ANTHROPIC_MODEL }),
+  anthropic: () =>
+    createAnthropic({ apiKey: config.ANTHROPIC_API_KEY, model: config.ANTHROPIC_MODEL }),
 }
 const llm = createLlm({
   providers: aiProviders.map(({ name }) => factories[name]()),
@@ -216,4 +221,83 @@ export async function ask({ userId, chapterId, question, lang }) {
     bookId: book.id,
     model: result.model,
   }
+}
+
+export async function recommend(
+  { userId, mood, message = '', lang, excludeBookIds = [] },
+  db = prisma,
+) {
+  const started = performance.now()
+  const books = await db.book.findMany({
+    select: {
+      ...bookSelect,
+      description: true,
+      coverUrl: true,
+      createdAt: true,
+      genres: {
+        orderBy: { genre: { name: 'asc' } },
+        select: { genre: { select: { id: true, name: true, slug: true } } },
+      },
+      _count: { select: { chapters: true } },
+      chapters: { orderBy: { chapterNo: 'asc' }, take: 1, select: { content: true } },
+    },
+  })
+  const catalog = buildCatalog(books, { message, excludeIds: excludeBookIds })
+  const meta = {
+    route: '/ai/recommend',
+    userId,
+    mood,
+    lang,
+    catalogSize: catalog.ids.size,
+    excludedCount: excludeBookIds.length,
+  }
+  if (!catalog.ids.size) {
+    console.log(
+      '[ai]',
+      JSON.stringify({
+        ...meta,
+        status: 'none',
+        pickCount: 0,
+        provider: null,
+        model: null,
+        ms: Math.round(performance.now() - started),
+        inputTokens: 0,
+        outputTokens: 0,
+        fallbackUsed: false,
+      }),
+    )
+    return { status: 'none', mood, message: '', items: [], model: null }
+  }
+  const result = await llm.generate({
+    system: recommendSystem(lang),
+    user: userContent({ mood, message, catalog: catalog.text }),
+    schema: RECOMMEND_SCHEMA,
+    schemaName: 'book_recommendations',
+    maxOutputTokens: 2048,
+    validate: recommendOutput.transform((data) => ({
+      ...selectPicks(data, catalog.ids),
+      message: data.crisis ? '' : cleanText(data.message, 240),
+    })),
+    beforeFirstCall: charge(userId),
+    meta,
+    fallbackOnBadOutput: false,
+    resultLogFields: ({ status, picks }) => ({ status, pickCount: picks.length }),
+  })
+  const { data, model } = result
+  const byId = new Map(books.map((book) => [book.id, book]))
+  const items = data.picks.map(({ bookId, reason }) => {
+    const { id, title, author, coverUrl, genres, _count } = byId.get(bookId)
+    return {
+      book: {
+        id,
+        title,
+        author,
+        coverUrl,
+        genres: genres.map(({ genre }) => genre),
+        chapterCount: _count.chapters,
+      },
+      reason,
+    }
+  })
+  return { status: data.status, mood, message: data.message, items, model }
 }

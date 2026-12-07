@@ -4,7 +4,7 @@ import { aiReady, logAiStatus } from '../../core/config.js'
 import { validate } from '../../core/validate.js'
 import * as controller from './ai.controller.js'
 import { aiError } from './ai.errors.js'
-import { askBody, chapterParams, explainBody, summarizeBody } from './ai.schemas.js'
+import { askBody, chapterParams, explainBody, recommendBody, summarizeBody } from './ai.schemas.js'
 
 // F7 — AI (Tien). Full paths after /api; guards on every route, never a path-less router.use,
 // because all module routers share /api. Flow: ai.routes.js → ai.controller.js → ai.service.js.
@@ -29,6 +29,14 @@ router.post(
   controller.postSummarize,
 )
 router.post('/ai/ask', requireAuth, requireAi, validate(askBody), controller.postAsk)
+
+router.post(
+  '/ai/recommend',
+  requireAuth,
+  requireAi,
+  validate(recommendBody),
+  controller.postRecommend,
+)
 
 // Logs "AI: enabled (primary …, fallback …)" or "AI: disabled (no API key)" once at startup.
 logAiStatus()

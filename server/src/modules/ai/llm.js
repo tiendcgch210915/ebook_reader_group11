@@ -63,6 +63,8 @@ export function createLlm({
     validate,
     meta = {},
     beforeFirstCall,
+    resultLogFields,
+    fallbackOnBadOutput = true,
   }) {
     if (!providers.length) throw aiError('AI_NOT_CONFIGURED')
     const started = performance.now()
@@ -70,7 +72,7 @@ export function createLlm({
     const usage = { input: 0, output: 0 }
     const calls = {}
     const failures = []
-    const base = { route: meta.route, userId: meta.userId }
+    const base = { ...meta }
     const request = {
       system,
       user,
@@ -93,7 +95,8 @@ export function createLlm({
         model: provider.model,
         failed: error.code,
         httpStatus: error.httpStatus,
-        detail: error.detail,
+        // A provider error may quote the submitted catalog or request.
+        ...(meta.route !== '/ai/recommend' && { detail: error.detail }),
       })
     }
 
@@ -151,6 +154,7 @@ export function createLlm({
           inputTokens: usage.input,
           outputTokens: usage.output,
           status: 200,
+          ...resultLogFields?.(result.data),
           fallbackUsed: index > 0,
           calls,
         })
@@ -158,6 +162,7 @@ export function createLlm({
       } catch (error) {
         if (!isAiError(error)) throw error
         fail(provider, error)
+        if (!fallbackOnBadOutput && error.code === 'AI_BAD_OUTPUT') break
       }
     }
 
