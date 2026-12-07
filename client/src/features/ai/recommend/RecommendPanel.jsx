@@ -7,6 +7,11 @@ import { MoodStars } from './MoodStars.jsx'
 import { RecommendTurn } from './RecommendTurn.jsx'
 import '../ai.css'
 
+function beginTurn(request, retryId) {
+  const started = Date.now()
+  return { id: retryId ?? started, started, request }
+}
+
 export function RecommendPanel({ open, onClose }) {
   const { t, i18n } = useTranslation('ai')
   const title = useId()
@@ -47,8 +52,8 @@ export function RecommendPanel({ open, onClose }) {
   async function send(request, retryId) {
     if (busy || sending.current) return
     sending.current = true
-    const id = retryId ?? Date.now()
-    const turn = { id, request }
+    const turn = beginTurn(request, retryId)
+    const { id } = turn
     setTurns((prev) =>
       retryId ? prev.map((item) => (item.id === id ? turn : item)) : [...prev, turn],
     )
@@ -125,7 +130,7 @@ export function RecommendPanel({ open, onClose }) {
           dest.focus()
         }
       }}
-      className="ai-ui fixed inset-x-0 top-auto bottom-0 m-0 h-[85dvh] max-h-none w-full max-w-none flex-col overflow-auto rounded-t-2xl border border-(--ai-rule) bg-(--ai-surface) text-sm shadow-2xl scheme-light-dark open:flex backdrop:bg-black/25 sm:inset-y-0 sm:right-0 sm:left-auto sm:h-dvh sm:w-[420px] sm:rounded-none"
+      className="ai-ui fixed inset-x-0 top-auto bottom-0 m-0 h-[85dvh] max-h-none w-full max-w-none flex-col overflow-auto rounded-t-2xl border border-(--ai-rule) bg-(--ai-surface) text-sm shadow-2xl scheme-light-dark [[style*=color-scheme]_&]:[color-scheme:inherit] open:flex backdrop:bg-black/25 sm:inset-y-0 sm:right-0 sm:left-auto sm:h-dvh sm:w-[420px] sm:rounded-none"
     >
       <header className="flex shrink-0 items-start justify-between gap-2 border-b border-(--ai-rule) p-4">
         <div>

@@ -110,7 +110,7 @@ export function RecommendTurn({ turn, other, busy, minutes, onOthers, onRetry, o
         ) : result ? (
           <Answer result={result} t={t} onFollow={onFollow} />
         ) : (
-          <Pending started={turn.id} t={t} />
+          <Pending started={turn.started} t={t} />
         )}
         {other && (
           <Button variant="secondary" disabled={busy} onClick={onOthers}>
