@@ -51,6 +51,10 @@ Trợ lý AI trong trang đọc (cần đăng nhập): giải thích, nêu ý ch
 
 Lệnh: `npm run test:ai --prefix server`. Chi tiết: [docs/F7-ai.md](docs/F7-ai.md).
 
+## AI gợi ý sách (F8)
+
+**F8 · AI gợi ý sách theo tâm trạng.** Người đọc chọn số sao và mô tả nhu cầu để nhận tối đa ba sách phù hợp từ thư viện. Mỗi sách có lý do bằng ngôn ngữ giao diện. [Hướng dẫn F8](docs/F8-ai-recommend.md).
+
 ## Quy ước làm việc
 
 - Mỗi người một vùng thư mục, bảng dữ liệu, API riêng — xem mục 4 của Tài liệu dự án.
