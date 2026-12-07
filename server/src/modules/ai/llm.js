@@ -72,7 +72,8 @@ export function createLlm({
     const usage = { input: 0, output: 0 }
     const calls = {}
     const failures = []
-    const base = { ...meta }
+    const { route, userId, mood, lang, catalogSize, excludedCount } = meta
+    const base = { route, userId, mood, lang, catalogSize, excludedCount }
     const request = {
       system,
       user,

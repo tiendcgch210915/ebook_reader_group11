@@ -8,11 +8,13 @@ const oneLine = (value) =>
     .replace(/\s+/gu, ' ')
     .trim()
 // Keep catalog labels and request delimiters under server control.
-const field = (value) =>
-  oneLine(value)
+const escapeField = (text) =>
+  text
     .replaceAll('<', '‹')
     .replaceAll('>', '›')
     .replace(/\[B(\d+)\]/gi, '［B$1］')
+
+const field = (value) => escapeField(oneLine(value))
 
 function clip(text, max) {
   if (text.length <= max) return text
@@ -22,7 +24,11 @@ function clip(text, max) {
 }
 
 export function catalogEntry(book) {
-  const first = book.chapters[0]
+  const first = book.chapters.reduce(
+    (earliest, chapter) =>
+      !earliest || chapter.chapterNo < earliest.chapterNo ? chapter : earliest,
+    null,
+  )
   return [
     `[B${book.id}] ${field(book.title)} — ${field(book.author)}`,
     `Genres: ${book.genres.map(({ genre }) => field(genre.name)).join(', ')} · Language: ${field(book.language)} · Chapters: ${book._count.chapters}`,
@@ -63,7 +69,10 @@ export function buildCatalog(books, { message = '', excludeIds = [] } = {}) {
       entry.score = [...query].filter((word) => words.has(word)).length
     }
     entries.sort(
-      (a, b) => b.score - a.score || b.book.createdAt - a.book.createdAt || a.book.id - b.book.id,
+      (a, b) =>
+        b.score - a.score ||
+        new Date(b.book.createdAt) - new Date(a.book.createdAt) ||
+        a.book.id - b.book.id,
     )
   } else {
     entries.sort((a, b) => a.book.id - b.book.id)
@@ -83,7 +92,7 @@ export function buildCatalog(books, { message = '', excludeIds = [] } = {}) {
 }
 
 export function userContent({ mood, message, catalog }) {
-  return `<mood>${mood} (${MOODS[mood]})</mood>\n<user_request>${field(message) || '(none)'}</user_request>\n${catalog}`
+  return `<mood>${mood} (${MOODS[mood]})</mood>\n<user_request>${escapeField(String(message ?? '').trim()) || '(none)'}</user_request>\n${catalog}`
 }
 
 export function cleanText(text, max) {
@@ -95,7 +104,10 @@ export function cleanText(text, max) {
 
 export function cleanReason(text) {
   return cleanText(text, 200)
-    .replace(/^(?:bởi vì|là vì|vì|because|since)(?=[\s,:]|$)[\s,:]*/iu, '')
+    .replace(
+      /^(?:phù hợp vì|it fits because|bởi vì|là vì|vì|because|since)(?=[\s,:]|$)[\s,:]*/iu,
+      '',
+    )
     .replace(/[.!…]+$/gu, '')
     .trim()
 }

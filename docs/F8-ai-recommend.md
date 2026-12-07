@@ -102,13 +102,7 @@ flowchart TD
 | `title` | AI gợi ý sách | AI book picks |
 | `question` | Hôm nay bạn thấy thế nào? | How are you feeling today? |
 | `hint` | Chọn số sao để bắt đầu | Pick a star rating to start |
-| `moods.0` | Rất tệ | Awful |
-| `moods.1` | Không vui | Not great |
-| `moods.2` | Bình thường | Okay |
-| `moods.3` | Vui | Good |
-| `moods.4` | Rất tuyệt | Great |
-| `rating_other` | {{count}} sao – {{label}} | {{count}} stars – {{label}} |
-| `selection` | {{n}} · {{label}} | {{n}} · {{label}} |
+| `moods` (1–5) | Rất tệ · Không vui · Bình thường · Vui · Rất tuyệt | Awful · Not great · Okay · Good · Great |
 | `placeholder` | Cho mình biết bạn đang cần gì lúc này? | Let me know what you need right now? |
 | `quick.low.0` | Hôm nay mình buồn, tìm sách giúp mình nhẹ lòng hơn | I'm feeling down today, find books that comfort me |
 | `quick.low.1` | Mình đang căng thẳng, cần sách đọc để thư giãn | I'm stressed, I need something relaxing to read |
@@ -134,13 +128,9 @@ flowchart TD
 | `newChat` | Cuộc trò chuyện mới | New chat |
 | `noExtra` | Không có yêu cầu thêm | No extra request |
 | `loading` | Đang tìm sách hợp với bạn… | Finding books for you… |
-| `seconds_other` | {{count}} giây | {{count}} seconds |
-| `found_other` | Đã tìm thấy {{count}} cuốn sách | Found {{count}} books |
+| `found_one` / `found_other` | Đã tìm thấy {{count}} cuốn sách | Found 1 book / Found {{count}} books |
 | `support` | Có vẻ bạn đang trải qua điều rất khó khăn. Bạn không phải một mình: hãy nói chuyện ngay với người bạn tin tưởng, hoặc gọi 115 nếu bạn đang gặp nguy hiểm. | It sounds like you're going through something really hard. You're not alone: talk to someone you trust right now, or call your local emergency number (115 in Vietnam) if you're in danger. |
 | `footer` | AI có thể sai. Số sao và yêu cầu bạn gõ được gửi tới OpenAI (hoặc Anthropic khi dự phòng) để chọn sách, không kèm thông tin tài khoản. | AI can be wrong. Your rating and request are sent to OpenAI (or Anthropic as a fallback) to pick books, without your account details. |
-| `close` | Đóng | Close |
-| `send` | Gửi | Send |
-| `uniqueIds` | Danh sách loại trừ phải chứa các mã sách khác nhau. | Use each excluded book ID only once. |
 
 Các nhãn dùng chung như số lượt còn lại, lỗi, thử lại và bộ đếm lấy từ F7 hoặc bộ giao diện chung. Tên sách, tác giả và tên thể loại lấy nguyên văn từ cơ sở dữ liệu. Tiêu đề cho một sách chứa lý do một lần. Khi có hai hoặc ba sách, lý do nằm trên từng thẻ.
 
@@ -158,6 +148,7 @@ The mood scale is 1 awful (very sad, stressed or exhausted), 2 not great (down, 
 For 1–2 favor gentle, comforting, hopeful reads and avoid dark or distressing themes unless specifically requested. For 4–5 welcome adventure, challenge and learning. For 3 follow the request.
 Recommend only books listed in <catalog>, by their number ([B12] means bookId 12). Never invent books or details.
 A pick must fit the mood and, when there is a request, the request. If it names a genre, topic, audience, length or feeling, the book must match it.
+Require explicit catalog evidence for a requested genre or audience. For children's books (thiếu nhi), require the children's genre or a description explicitly written for children. The age of a protagonist alone does not establish the intended audience.
 Return at most 3 picks, best first. Prefer fewer, even none, to a weak match. Never add a book just to reach a number, even when the user asks for 3 or more. If the user asks for 1 or 2 books, return at most that many.
 score: 0–100 for how well the book fits. Below 60 means it does not fit.
 reason, in ${language}: one clause of at most 25 words that completes “It fits because …” (“Phù hợp vì …” in Vietnamese). Name a concrete trait from the catalog entry (theme, tone, genre, length, audience) and tie it to the mood or request. No leading “because” or “vì”, no score.
@@ -168,8 +159,6 @@ Never ask questions back.`
 ```
 
 Máy chủ đánh dấu dữ liệu bằng ba cặp thẻ. Trường văn bản được vô hiệu hóa ký tự tạo thẻ và nhãn ID giả trước khi ghép vào prompt. Chỉ các ID có trong tập đã gửi mới được phép trở về. Máy chủ bỏ điểm dưới 60, lý do rỗng và ID lặp, sau đó sắp theo điểm giảm dần. Số thẻ phản ánh số ứng viên vượt kiểm tra. Việc đánh giá độ phù hợp về nghĩa vẫn phụ thuộc vào mô hình.
-
-## Những đoạn mã chính
 
 ### Lọc danh mục trước khi gửi
 
@@ -206,7 +195,10 @@ Tín hiệu cần hỗ trợ được xử lý trước mọi đề xuất. Tậ
 ```js
 export function cleanReason(text) {
   return cleanText(text, 200)
-    .replace(/^(?:bởi vì|là vì|vì|because|since)(?=[\s,:]|$)[\s,:]*/iu, '')
+    .replace(
+      /^(?:phù hợp vì|it fits because|bởi vì|là vì|vì|because|since)(?=[\s,:]|$)[\s,:]*/iu,
+      '',
+    )
     .replace(/[.!…]+$/gu, '')
     .trim()
 }
@@ -283,7 +275,7 @@ Panel gửi lại số sao và nội dung của câu trả lời đã chọn, k�
 | gpt-6-luna | 0,10 USD | 0,50 USD | 0,00028 USD |
 | claude-sonnet-5-5 | 2 USD | 10 USD | 0,0056 USD |
 
-Ví dụ trong bảng minh họa cách tính. Mỗi lượt thực tế có `inputTokens` và `outputTokens` trong log. Số token thay đổi theo ngôn ngữ, độ dài danh mục và nhà cung cấp. Yêu cầu bắt đầu với `maxOutputTokens: 2048`. F7 và F8 dùng cùng cửa sổ trượt 60 phút cho mỗi tài khoản. Giá trị mặc định của `AI_MAX_REQUESTS_PER_HOUR` là 30. Claude cũng chịu giới hạn cuộc gọi theo ngày của F7. Lần gọi dự phòng có chi phí nhà cung cấp riêng. Log chỉ ghi thông tin vận hành như ID nội bộ, số sao, ngôn ngữ, số sách, model, số token và thời gian.
+Với đủ tám sách mẫu, lần kiểm thử dùng 2.260–2.270 token vào và 42–187 token ra trên OpenAI (khoảng 0,00025–0,00032 USD/lượt). Lần dự phòng dùng 4.173 token vào và 204 token ra trên Claude (0,010386 USD). Mỗi lượt thực tế có `inputTokens` và `outputTokens` trong log. Số token thay đổi theo ngôn ngữ, độ dài danh mục và nhà cung cấp. Yêu cầu bắt đầu với `maxOutputTokens: 2048`. F7 và F8 dùng cùng cửa sổ trượt 60 phút cho mỗi tài khoản. Giá trị mặc định của `AI_MAX_REQUESTS_PER_HOUR` là 30. Claude cũng chịu giới hạn cuộc gọi theo ngày của F7. Lần gọi dự phòng có chi phí nhà cung cấp riêng. Log chỉ ghi thông tin vận hành như ID nội bộ, số sao, ngôn ngữ, số sách, model, số token và thời gian.
 
 ## Xử lý sự cố
 

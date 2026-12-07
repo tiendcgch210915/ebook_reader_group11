@@ -32,6 +32,17 @@ test('catalogEntry formats metadata, collapses whitespace, truncates whole words
     catalogEntry(book(1)),
     '[B1] Một đêm — An\nGenres: Thiếu nhi · Language: vi · Chapters: 4\nDescription: Đọc cùng bé.\nOpening: Trang đầu.',
   )
+  assert.match(
+    catalogEntry(
+      book(1, {
+        chapters: [
+          { chapterNo: 3, content: 'later' },
+          { chapterNo: 1, content: 'first' },
+        ],
+      }),
+    ),
+    /Opening: first$/,
+  )
   const text = catalogEntry(
     book(2, { description: 'word '.repeat(90), chapters: [{ content: 'other '.repeat(100) }] }),
   )
@@ -69,7 +80,15 @@ test('untrusted fields cannot close tags or add book labels', () => {
 })
 
 test('cleanReason removes Markdown, vì/Because prefixes, punctuation and caps at 200', () => {
-  for (const start of ['vì', 'Bởi vì:', 'Là vì', 'Because,', 'Since']) {
+  for (const start of [
+    'vì',
+    'Bởi vì:',
+    'Là vì',
+    'Because,',
+    'Since',
+    'Phù hợp vì',
+    'It fits because',
+  ]) {
     assert.equal(cleanReason('# **' + start + ' __ấm áp__!`**'), 'ấm áp')
   }
   assert.ok(cleanReason('warm '.repeat(60)).length <= 200)

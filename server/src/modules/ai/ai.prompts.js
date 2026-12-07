@@ -197,6 +197,7 @@ The mood scale is 1 awful (very sad, stressed or exhausted), 2 not great (down, 
 For 1–2 favor gentle, comforting, hopeful reads and avoid dark or distressing themes unless specifically requested. For 4–5 welcome adventure, challenge and learning. For 3 follow the request.
 Recommend only books listed in <catalog>, by their number ([B12] means bookId 12). Never invent books or details.
 A pick must fit the mood and, when there is a request, the request. If it names a genre, topic, audience, length or feeling, the book must match it.
+Require explicit catalog evidence for a requested genre or audience. For children's books (thiếu nhi), require the children's genre or a description explicitly written for children. The age of a protagonist alone does not establish the intended audience.
 Return at most 3 picks, best first. Prefer fewer, even none, to a weak match. Never add a book just to reach a number, even when the user asks for 3 or more. If the user asks for 1 or 2 books, return at most that many.
 score: 0–100 for how well the book fits. Below 60 means it does not fit.
 reason, in ${language}: one clause of at most 25 words that completes “It fits because …” (“Phù hợp vì …” in Vietnamese). Name a concrete trait from the catalog entry (theme, tone, genre, length, audience) and tie it to the mood or request. No leading “because” or “vì”, no score.
