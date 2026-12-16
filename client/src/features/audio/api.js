@@ -1,5 +1,6 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { apiFetch } from '../../shared/api/apiFetch.js'
+import { booksQuery } from '../catalog/api.js'
 
 const READY_FRESH_MS = 30 * 60_000
 const PENDING_POLL_MS = 1000
@@ -12,7 +13,7 @@ export const audioKeys = {
   chapter: (chapterId) => ['audio', 'chapter', String(chapterId)],
   admin: ['audio', 'admin'],
   adminList: (params) => ['audio', 'admin', 'list', params],
-  books: ['audio', 'books'],
+  books: (search) => ['audio', 'books', search],
 }
 
 const chapterPath = (chapterId) => `/chapters/${encodeURIComponent(chapterId)}/audio`
@@ -93,10 +94,13 @@ export function useAdminAudio(params) {
   return useQuery(adminAudioQuery(params))
 }
 
-export function useAudioBooks() {
-  return useQuery({
-    queryKey: audioKeys.books,
-    queryFn: ({ signal }) => apiFetch('/books?limit=50&sort=title_asc', { signal }),
+export function useAudioBooks(search) {
+  return useInfiniteQuery({
+    queryKey: audioKeys.books(search),
+    initialPageParam: 1,
+    queryFn: ({ pageParam, signal }) =>
+      booksQuery({ search, sort: 'title_asc', page: pageParam, limit: 20 }).queryFn({ signal }),
+    getNextPageParam: ({ page, limit, total }) => (page * limit < total ? page + 1 : undefined),
     staleTime: 60_000,
   })
 }

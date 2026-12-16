@@ -303,9 +303,14 @@ export async function removeAudio(chapterId) {
 
 // ---- Admin list -----------------------------------------------------------------------------
 
-export async function listAdmin({ bookId, status, page, limit }) {
+export async function listAdmin({ search, bookId, status, page, limit }) {
+  // Treat characters that PostgreSQL LIKE uses as wildcards as part of the title.
+  const title = { contains: search?.replace(/[\\%_]/g, '\\$&'), mode: 'insensitive' }
   const chapters = await prisma.chapter.findMany({
-    where: bookId === undefined ? {} : { bookId },
+    where: {
+      ...(bookId !== undefined && { bookId }),
+      ...(search && { OR: [{ title }, { book: { title } }] }),
+    },
     orderBy: [{ book: { title: 'asc' } }, { bookId: 'asc' }, { chapterNo: 'asc' }],
     select: {
       id: true,

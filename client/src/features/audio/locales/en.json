@@ -55,8 +55,13 @@
       "resets": "The count restarts at midnight, Vietnam time."
     },
     "filters": {
+      "search": "Search audio",
+      "searchPlaceholder": "Book or chapter title",
       "book": "Book",
       "allBooks": "All books",
+      "bookSearch": "Find a book",
+      "noMatchingBooks": "No books found",
+      "moreBooks": "Show more books",
       "status": "Status",
       "allStatuses": "All statuses",
       "voice": "Voice for new audio",
@@ -137,7 +142,7 @@
       "deleted": "Audio deleted."
     },
     "empty": {
-      "title": "No chapters match these filters",
+      "title": "No chapters match your search or filters",
       "noChapters": "No chapters yet",
       "noChaptersHint": "Chapters added in Manage books appear here."
     }
@@ -161,6 +166,7 @@
   },
   "validation": {
     "id": "Enter a positive chapter number.",
+    "search": "Enter up to 100 characters.",
     "bookId": "Enter a positive book number.",
     "status": "Choose none, pending, ready, failed or outdated.",
     "page": "Enter a positive page number.",

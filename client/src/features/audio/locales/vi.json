@@ -55,8 +55,13 @@
       "resets": "Số đếm bắt đầu lại lúc nửa đêm theo giờ Việt Nam."
     },
     "filters": {
+      "search": "Tìm âm thanh",
+      "searchPlaceholder": "Tên sách hoặc tên chương",
       "book": "Sách",
       "allBooks": "Tất cả sách",
+      "bookSearch": "Tìm sách",
+      "noMatchingBooks": "Không tìm thấy sách",
+      "moreBooks": "Xem thêm sách",
       "status": "Trạng thái",
       "allStatuses": "Mọi trạng thái",
       "voice": "Giọng cho âm thanh mới",
@@ -137,7 +142,7 @@
       "deleted": "Đã xóa âm thanh."
     },
     "empty": {
-      "title": "Không có chương nào khớp bộ lọc",
+      "title": "Không tìm thấy chương phù hợp",
       "noChapters": "Chưa có chương nào",
       "noChaptersHint": "Chương thêm ở Quản lý sách sẽ hiện ở đây."
     }
@@ -161,6 +166,7 @@
   },
   "validation": {
     "id": "Mã chương phải là số nguyên dương.",
+    "search": "Nhập tối đa 100 ký tự.",
     "bookId": "Mã sách phải là số nguyên dương.",
     "status": "Chọn none, pending, ready, failed hoặc outdated.",
     "page": "Số trang phải là số nguyên dương.",

@@ -1,11 +1,12 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { getErrorMessage } from '../../../shared/i18n/getErrorMessage.js'
-import { Button, EmptyState, ErrorBox, Spinner, useToast } from '../../../shared/ui/index.js'
+import { Button, EmptyState, ErrorBox, Input, Spinner, useToast } from '../../../shared/ui/index.js'
 import { Pagination } from '../../catalog/components/Pagination.jsx'
-import { useAdminAudio, useAdminDeleteAudio, useAdminGenerate, useAudioBooks } from '../api.js'
+import { useDebouncedValue } from '../../catalog/hooks/useDebouncedValue.js'
+import { useAdminAudio, useAdminDeleteAudio, useAdminGenerate } from '../api.js'
 import {
   AudioPreview,
   Dialog,
@@ -13,6 +14,7 @@ import {
   StatusBadge,
   UsageMeter,
 } from '../components/admin/AdminParts.jsx'
+import { AudioBookFilter } from '../components/admin/AudioBookFilter.jsx'
 import { formatRelative, useMediaQuery, useNow } from '../hooks/useAdminHelpers.js'
 import { formatTime } from '../lib/prefs.js'
 
@@ -20,6 +22,7 @@ const PAGE_SIZE = 20
 const STATUSES = ['none', 'pending', 'ready', 'failed', 'outdated']
 const idSchema = z.string().regex(/^\d+$/).transform(Number).pipe(z.int32().positive())
 const pageSchema = idSchema.catch(1)
+const searchSchema = z.string().trim().normalize('NFC').max(100)
 const controlClass =
   'h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus:outline-2 focus:outline-indigo-600'
 const linkClass = 'font-medium text-indigo-700 underline-offset-4 hover:underline'
@@ -84,6 +87,7 @@ export function AdminAudioPage() {
   const wide = useMediaQuery('(min-width: 768px)')
   const nowMs = useNow()
   const [params, setParams] = useSearchParams()
+  const search = searchSchema.catch('').parse(params.get('search') ?? '')
   const bookId = idSchema
     .optional()
     .catch(undefined)
@@ -94,12 +98,17 @@ export function AdminAudioPage() {
     .catch(undefined)
     .parse(params.get('status') ?? undefined)
   const page = pageSchema.parse(params.get('page') ?? '1')
-  const list = useAdminAudio({ bookId, status, page, limit: PAGE_SIZE })
-  const books = useAudioBooks()
+  const list = useAdminAudio({ search, bookId, status, page, limit: PAGE_SIZE })
   const generate = useAdminGenerate()
   const remove = useAdminDeleteAudio()
 
-  const listKey = `${bookId}|${status}|${page}`
+  const [draft, setDraft] = useState({ source: search, text: search, composing: false })
+  if (draft.source !== search) {
+    const text = searchSchema.safeParse(draft.text).data === search ? draft.text : search
+    setDraft({ source: search, text, composing: false })
+  }
+  const debounced = useDebouncedValue(draft)
+  const listKey = `${bookId}|${status}|${page}|${search}`
   const [selection, setSelection] = useState({ key: listKey, ids: new Set() })
   if (selection.key !== listKey) setSelection({ key: listKey, ids: new Set() })
   const [voice, setVoice] = useState('default')
@@ -110,8 +119,10 @@ export function AdminAudioPage() {
   const [bulk, setBulk] = useState(null) // { rows, skipped, progress }
 
   const meta = list.data?.meta
-  const items = list.data?.items ?? []
-  const pageCount = list.data ? Math.ceil(list.data.total / PAGE_SIZE) : 0
+  const loadingResults = list.isPending || list.isPlaceholderData
+  const items = loadingResults ? [] : (list.data?.items ?? [])
+  const pageCount = loadingResults ? 0 : Math.ceil((list.data?.total ?? 0) / PAGE_SIZE)
+  const hasFilters = Boolean(search || bookId || status)
   const hdVoice = meta?.voices.hd
   const chosenVoice = hdVoice ? voice : 'default'
   const selectable = (row) => !blockedReason(row, meta) && row.status !== 'pending'
@@ -121,12 +132,26 @@ export function AdminAudioPage() {
   const label = (row) =>
     t('chapterLabel', { n: number.format(row.chapterNo), title: row.chapterTitle })
 
-  function setFilter(name, value) {
-    const next = new URLSearchParams(params)
-    if (value) next.set(name, value)
-    else next.delete(name)
-    next.delete('page')
-    setParams(next)
+  const setFilter = useCallback(
+    (name, value) => {
+      const next = new URLSearchParams(params)
+      if (value) next.set(name, value)
+      else next.delete(name)
+      next.delete('page')
+      setParams(next)
+    },
+    [params, setParams],
+  )
+
+  useEffect(() => {
+    if (draft !== debounced || draft.composing || draft.source !== search) return
+    const parsed = searchSchema.safeParse(draft.text)
+    if (parsed.success && parsed.data !== search) setFilter('search', parsed.data)
+  }, [debounced, draft, search, setFilter])
+
+  function clearFilters() {
+    setDraft({ source: '', text: '', composing: false })
+    setParams(new URLSearchParams())
   }
 
   function changePage(n) {
@@ -206,22 +231,7 @@ export function AdminAudioPage() {
     </div>
   )
 
-  if (list.isPending)
-    return (
-      <section className="space-y-5">
-        {header}
-        <Spinner />
-      </section>
-    )
-  if (list.isError && !list.data)
-    return (
-      <section className="space-y-5">
-        {header}
-        <ErrorBox error={list.error} onRetry={list.refetch} />
-      </section>
-    )
-
-  const price = meta.priceUsdPerMillion[chosenVoice]
+  const price = meta?.priceUsdPerMillion[chosenVoice]
   const money = new Intl.NumberFormat(language, {
     style: 'currency',
     currency: 'USD',
@@ -271,52 +281,63 @@ export function AdminAudioPage() {
     <section className="min-w-0 space-y-5">
       {header}
 
-      <div className="grid gap-5 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-        <div className="min-w-0 space-y-3 text-sm">
-          <p className={meta.configured ? 'text-slate-800' : 'font-medium text-red-700'}>
-            {meta.configured
-              ? t('admin.service.configured')
-              : t('admin.service.notConfigured', {
-                  items: new Intl.ListFormat(language).format(
-                    meta.missing.map((item) => t(`admin.service.missing.${item}`)),
-                  ),
-                })}
-          </p>
-          <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
-            <dt className="text-slate-600">{t('admin.service.defaultVoice')}</dt>
-            <dd className="font-mono text-xs leading-5 break-all">{meta.voices.default}</dd>
-            <dt className="text-slate-600">{t('admin.service.hdVoice')}</dt>
-            <dd className="font-mono text-xs leading-5 break-all">
-              {meta.voices.hd ?? (
-                <span className="font-sans text-slate-500">{t('admin.service.notSet')}</span>
-              )}
-            </dd>
-          </dl>
+      {meta && (
+        <div className="grid gap-5 rounded-xl border border-slate-200 bg-white p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <div className="min-w-0 space-y-3 text-sm">
+            <p className={meta.configured ? 'text-slate-800' : 'font-medium text-red-700'}>
+              {meta.configured
+                ? t('admin.service.configured')
+                : t('admin.service.notConfigured', {
+                    items: new Intl.ListFormat(language).format(
+                      meta.missing.map((item) => t(`admin.service.missing.${item}`)),
+                    ),
+                  })}
+            </p>
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
+              <dt className="text-slate-600">{t('admin.service.defaultVoice')}</dt>
+              <dd className="font-mono text-xs leading-5 break-all">{meta.voices.default}</dd>
+              <dt className="text-slate-600">{t('admin.service.hdVoice')}</dt>
+              <dd className="font-mono text-xs leading-5 break-all">
+                {meta.voices.hd ?? (
+                  <span className="font-sans text-slate-500">{t('admin.service.notSet')}</span>
+                )}
+              </dd>
+            </dl>
+          </div>
+          <UsageMeter
+            used={meta.usedToday}
+            limit={meta.dailyLimit}
+            extra={sendChars}
+            language={language}
+          />
         </div>
-        <UsageMeter
-          used={meta.usedToday}
-          limit={meta.dailyLimit}
-          extra={sendChars}
-          language={language}
-        />
-      </div>
+      )}
 
       <div className="flex flex-wrap items-end gap-3">
-        <label className="min-w-48 flex-1 space-y-1 text-sm font-medium text-slate-700 sm:max-w-xs">
-          <span>{t('admin.filters.book')}</span>
-          <select
-            className={controlClass}
-            value={bookId ?? ''}
-            onChange={(event) => setFilter('book', event.target.value)}
-          >
-            <option value="">{t('admin.filters.allBooks')}</option>
-            {books.data?.items.map((book) => (
-              <option key={book.id} value={book.id}>
-                {book.title}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div role="search" className="w-full sm:min-w-64 sm:flex-1">
+          <Input
+            id="admin-audio-search"
+            type="search"
+            className="h-10 bg-white"
+            label={t('admin.filters.search')}
+            placeholder={t('admin.filters.searchPlaceholder')}
+            maxLength={100}
+            value={draft.text}
+            onCompositionStart={() => setDraft((previous) => ({ ...previous, composing: true }))}
+            onCompositionEnd={(event) =>
+              setDraft({ source: search, text: event.currentTarget.value, composing: false })
+            }
+            onChange={(event) => {
+              const text = event.target.value
+              setDraft((previous) => ({ ...previous, text }))
+            }}
+          />
+        </div>
+        <AudioBookFilter
+          bookId={bookId}
+          onChange={(value) => setFilter('book', value)}
+          controlClass={controlClass}
+        />
         <label className="min-w-40 space-y-1 text-sm font-medium text-slate-700">
           <span>{t('admin.filters.status')}</span>
           <select
@@ -347,14 +368,12 @@ export function AdminAudioPage() {
             </select>
           </label>
         )}
-        {(bookId || status) && (
-          <Button variant="ghost" onClick={() => setParams(new URLSearchParams())}>
+        {(hasFilters || draft.text) && (
+          <Button variant="ghost" onClick={clearFilters}>
             {t('admin.filters.clear')}
           </Button>
         )}
       </div>
-
-      {books.isError && <ErrorBox error={books.error} onRetry={books.refetch} />}
 
       {selectedRows.length > 0 && (
         <div className="sticky top-16 z-[5] flex flex-wrap items-center gap-3 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm">
@@ -383,13 +402,17 @@ export function AdminAudioPage() {
         </div>
       )}
 
-      {items.length === 0 ? (
+      {loadingResults ? (
+        <Spinner />
+      ) : list.isError && !list.data ? (
+        <ErrorBox error={list.error} onRetry={list.refetch} />
+      ) : items.length === 0 ? (
         <EmptyState
-          title={t(bookId || status ? 'admin.empty.title' : 'admin.empty.noChapters')}
-          description={bookId || status ? undefined : t('admin.empty.noChaptersHint')}
+          title={t(hasFilters ? 'admin.empty.title' : 'admin.empty.noChapters')}
+          description={hasFilters ? undefined : t('admin.empty.noChaptersHint')}
           action={
-            (bookId || status) && (
-              <Button variant="secondary" onClick={() => setParams(new URLSearchParams())}>
+            hasFilters && (
+              <Button variant="secondary" onClick={clearFilters}>
                 {t('admin.filters.clear')}
               </Button>
             )
@@ -527,7 +550,7 @@ export function AdminAudioPage() {
 
       <Pagination page={page} pageCount={pageCount} onPageChange={changePage} />
 
-      {bulk && (
+      {bulk && meta && (
         <Dialog
           title={t('admin.dialog.generateTitle', { count: bulk.rows.length })}
           onClose={() => bulk.progress === null && setBulk(null)}

@@ -13,6 +13,12 @@ const positiveInt = (field) =>
 export const chapterParams = z.object({ id: positiveInt('id') })
 
 export const adminListQuery = z.object({
+  search: z
+    .string({ error: key('search') })
+    .trim()
+    .normalize('NFC')
+    .max(100, key('search'))
+    .optional(),
   bookId: positiveInt('bookId').optional(),
   status: z
     .enum(['none', 'pending', 'ready', 'failed', 'outdated'], { error: key('status') })
