@@ -10,6 +10,10 @@ const optionalText = z
   .optional()
   .transform((value) => value || undefined)
 
+// An empty value counts as unset, so it falls back to the default.
+const withDefault = (inner, fallback) =>
+  optionalText.pipe(inner.optional()).transform((value) => value ?? fallback)
+
 function parseMailFrom(value = '') {
   const namedAddress = /^(.*?)\s*<([^<>]+)>$/.exec(value)
   return {
@@ -38,7 +42,16 @@ const schema = z
     TTS_VOICE: optionalText.transform((value) => value ?? 'vi-VN-Wavenet-A'),
     TTS_VOICE_HD: optionalText,
     TTS_MAX_CHARS_PER_DAY: z.coerce.number().int().positive().default(100000),
-    GEMINI_API_KEY: z.string().optional(),
+    // AI (F7): OpenAI is the primary provider and Claude the fallback; with no key the AI is off.
+    OPENAI_API_KEY: optionalText,
+    OPENAI_MODEL: withDefault(z.string(), 'gpt-6-luna'),
+    OPENAI_REASONING_EFFORT: withDefault(
+      z.enum(['none', 'low', 'medium', 'high', 'xhigh', 'max']),
+      'low',
+    ),
+    ANTHROPIC_API_KEY: optionalText,
+    ANTHROPIC_MODEL: withDefault(z.string(), 'claude-sonnet-5-5'),
+    AI_FALLBACK_MAX_PER_DAY: withDefault(z.coerce.number().int().nonnegative(), 50),
     AI_MAX_REQUESTS_PER_HOUR: z.coerce.number().int().positive().default(30),
   })
   .superRefine((env, ctx) => {
@@ -72,34 +85,6 @@ const schema = z
     if (!env.SMTP_USER) issue('SMTP_USER', 'Required for the SMTP mail driver.')
     if (!env.SMTP_PASS?.trim()) issue('SMTP_PASS', 'Required for the SMTP mail driver.')
   })
-// An empty value counts as unset, so it falls back to the default.
-const withDefault = (inner, fallback) =>
-  optionalText.pipe(inner.optional()).transform((value) => value ?? fallback)
-
-const schema = z.object({
-  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  PORT: z.coerce.number().int().positive().default(3000),
-  DATABASE_URL: z.string().min(1, 'thiếu DATABASE_URL'),
-  JWT_SECRET: z.string().min(16, 'JWT_SECRET phải dài ≥ 16 ký tự'),
-  JWT_EXPIRES_IN: z.string().default('7d'),
-  // Phần của Tien — để trống thì tính năng tương ứng tự tắt
-  GOOGLE_APPLICATION_CREDENTIALS: optionalText,
-  GCS_BUCKET: optionalText,
-  TTS_VOICE: optionalText.transform((value) => value ?? 'vi-VN-Wavenet-A'),
-  TTS_VOICE_HD: optionalText,
-  TTS_MAX_CHARS_PER_DAY: z.coerce.number().int().positive().default(100000),
-  // AI (F7): OpenAI is the primary provider and Claude the fallback; with no key the AI is off.
-  OPENAI_API_KEY: optionalText,
-  OPENAI_MODEL: withDefault(z.string(), 'gpt-6-luna'),
-  OPENAI_REASONING_EFFORT: withDefault(
-    z.enum(['none', 'low', 'medium', 'high', 'xhigh', 'max']),
-    'low',
-  ),
-  ANTHROPIC_API_KEY: optionalText,
-  ANTHROPIC_MODEL: withDefault(z.string(), 'claude-sonnet-5-5'),
-  AI_FALLBACK_MAX_PER_DAY: withDefault(z.coerce.number().int().nonnegative(), 50),
-  AI_MAX_REQUESTS_PER_HOUR: z.coerce.number().int().positive().default(30),
-})
 
 const parsed = schema.safeParse(process.env)
 if (!parsed.success) {

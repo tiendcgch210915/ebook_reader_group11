@@ -13,7 +13,6 @@ const adminMenu = [
   ['/admin/books', 'nav.books'],
   ['/admin/genres', 'nav.genres'],
   ['/admin/audio', 'nav.audio'],
-  ['/admin/import', 'nav.import'],
 ]
 const linkClass = ({ isActive }) =>
   `rounded-lg px-3 py-2 text-sm font-medium ${isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'}`

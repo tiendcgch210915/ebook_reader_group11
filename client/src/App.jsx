@@ -3,7 +3,6 @@ import { Route, Routes } from 'react-router'
 import { AdminBookFormPage } from './features/admin-books/pages/AdminBookFormPage.jsx'
 import { AdminBooksPage } from './features/admin-books/pages/AdminBooksPage.jsx'
 import { AdminGenresPage } from './features/admin-books/pages/AdminGenresPage.jsx'
-import { AdminImportPage } from './features/admin-tools/pages/AdminImportPage.jsx'
 import { AdminAudioPage } from './features/audio/pages/AdminAudioPage.jsx'
 import { LoginPage } from './features/auth/pages/LoginPage.jsx'
 import { RegisterPage } from './features/auth/pages/RegisterPage.jsx'
@@ -63,7 +62,6 @@ export default function App() {
           <Route path="admin/books/:id" element={<AdminBookFormPage />} /> {/* Dung */}
           <Route path="admin/genres" element={<AdminGenresPage />} /> {/* Dung */}
           <Route path="admin/audio" element={<AdminAudioPage />} /> {/* Tien */}
-          <Route path="admin/import" element={<AdminImportPage />} /> {/* Tien */}
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>

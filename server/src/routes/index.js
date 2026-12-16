@@ -6,7 +6,6 @@ import books from '../modules/books/books.routes.js'
 import chapters from '../modules/chapters/chapters.routes.js'
 import genres from '../modules/genres/genres.routes.js'
 import health from '../modules/health/health.routes.js'
-import importer from '../modules/import/import.routes.js'
 import library from '../modules/library/library.routes.js'
 import reader from '../modules/reader/reader.routes.js'
 
@@ -23,7 +22,6 @@ router.use(
   chapters, // Dung
   audio, // Tien
   ai, // Tien
-  importer, // Tien
 )
 
 export default router
