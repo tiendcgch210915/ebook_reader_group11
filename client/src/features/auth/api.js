@@ -22,6 +22,15 @@ export function resendOtp({ pendingId }) {
   return apiFetch('/auth/resend-otp', { method: 'POST', body: { pendingId } })
 }
 
+export function fetchSocialProviders() {
+  return apiFetch('/auth/providers')
+}
+
+// payload: { provider: 'google', credential } hoặc { provider: 'facebook', accessToken }
+export function socialLogin({ provider, ...payload }) {
+  return apiFetch(`/auth/${provider}`, { method: 'POST', body: payload })
+}
+
 export function useAccountMutation(action, onError) {
   const { user, login } = useAuth()
   const location = useLocation()

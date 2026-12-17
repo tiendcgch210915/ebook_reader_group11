@@ -7,6 +7,10 @@
   "confirmPassword": "Confirm password",
   "needAccount": "New here?",
   "haveAccount": "Already have an account?",
+  "social": {
+    "or": "or",
+    "facebook": "Continue with Facebook"
+  },
   "verify": {
     "title": "Verify your email",
     "sentTo": "We sent a 6-digit code to {{email}}.",
@@ -41,6 +45,10 @@
     "OTP_TOO_MANY_ATTEMPTS": "Too many incorrect codes. Request a new one.",
     "OTP_COOLDOWN": "Please wait before requesting another code.",
     "SIGNUP_EXPIRED": "This registration has expired. Register again to continue.",
-    "EMAIL_SEND_FAILED": "We couldn't send the verification email. Please try again."
+    "EMAIL_SEND_FAILED": "We couldn't send the verification email. Please try again.",
+    "SOCIAL_AUTH_FAILED": "We couldn't verify your account. Please try again.",
+    "SOCIAL_DISABLED": "This sign-in method isn't available right now.",
+    "FACEBOOK_NO_EMAIL": "Facebook didn't share an email address. Allow the email permission or register with email.",
+    "SOCIAL_CONFLICT": "This email is already linked to a different social account."
   }
 }

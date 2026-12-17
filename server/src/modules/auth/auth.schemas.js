@@ -36,3 +36,7 @@ export const loginSchema = z.object({
   email,
   password: z.string().min(1).max(72),
 })
+
+export const googleLoginSchema = z.object({ credential: z.string().min(20).max(4096) })
+
+export const facebookLoginSchema = z.object({ accessToken: z.string().min(10).max(2048) })

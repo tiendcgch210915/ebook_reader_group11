@@ -7,6 +7,7 @@ import { homePathFor, safeReturnTo } from '../../../shared/auth/paths.js'
 import { useAuth } from '../../../shared/auth/useAuth.js'
 import { Button, ErrorBox, Input } from '../../../shared/ui/index.js'
 import { registerAccount } from '../api.js'
+import { SocialLogin } from '../components/SocialLogin.jsx'
 import { registerSchema } from '../schemas.js'
 
 export function RegisterPage() {
@@ -85,6 +86,7 @@ export function RegisterPage() {
           {t('register')}
         </Button>
       </form>
+      <SocialLogin />
       <p className="text-sm text-slate-600">
         {t('haveAccount')}{' '}
         <Link to="/login" state={state} className="font-medium text-indigo-700 hover:underline">

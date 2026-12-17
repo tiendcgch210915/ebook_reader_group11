@@ -7,6 +7,10 @@
   "confirmPassword": "Xác nhận mật khẩu",
   "needAccount": "Bạn chưa có tài khoản?",
   "haveAccount": "Bạn đã có tài khoản?",
+  "social": {
+    "or": "hoặc",
+    "facebook": "Tiếp tục với Facebook"
+  },
   "verify": {
     "title": "Xác thực email",
     "sentTo": "Chúng tôi đã gửi mã 6 chữ số đến {{email}}.",
@@ -41,6 +45,10 @@
     "OTP_TOO_MANY_ATTEMPTS": "Bạn đã nhập sai quá nhiều lần. Vui lòng yêu cầu mã mới.",
     "OTP_COOLDOWN": "Vui lòng chờ trước khi yêu cầu mã mới.",
     "SIGNUP_EXPIRED": "Phiên đăng ký đã hết hạn. Vui lòng đăng ký lại để tiếp tục.",
-    "EMAIL_SEND_FAILED": "Chưa gửi được email xác thực. Vui lòng thử lại."
+    "EMAIL_SEND_FAILED": "Chưa gửi được email xác thực. Vui lòng thử lại.",
+    "SOCIAL_AUTH_FAILED": "Không xác minh được tài khoản. Vui lòng thử lại.",
+    "SOCIAL_DISABLED": "Cách đăng nhập này hiện chưa được bật.",
+    "FACEBOOK_NO_EMAIL": "Facebook không chia sẻ địa chỉ email. Hãy cho phép quyền email hoặc đăng ký bằng email.",
+    "SOCIAL_CONFLICT": "Email này đã liên kết với một tài khoản mạng xã hội khác."
   }
 }

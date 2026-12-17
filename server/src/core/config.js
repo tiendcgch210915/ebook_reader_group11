@@ -53,11 +53,18 @@ const schema = z
     ANTHROPIC_MODEL: withDefault(z.string(), 'claude-sonnet-5-5'),
     AI_FALLBACK_MAX_PER_DAY: withDefault(z.coerce.number().int().nonnegative(), 50),
     AI_MAX_REQUESTS_PER_HOUR: z.coerce.number().int().positive().default(30),
+    // Đăng nhập bằng Google / Facebook — để trống thì nút tương ứng tự ẩn
+    GOOGLE_CLIENT_ID: optionalText,
+    FACEBOOK_APP_ID: optionalText,
+    FACEBOOK_APP_SECRET: optionalText,
   })
   .superRefine((env, ctx) => {
     const issue = (key, message) => ctx.addIssue({ code: 'custom', path: [key], message })
     if (env.MAIL_DRIVER === 'console' && env.NODE_ENV === 'production') {
       issue('MAIL_DRIVER', 'The console mail driver is disabled in production.')
+    }
+    if (Boolean(env.FACEBOOK_APP_ID) !== Boolean(env.FACEBOOK_APP_SECRET)) {
+      issue('FACEBOOK_APP_SECRET', 'Set both FACEBOOK_APP_ID and FACEBOOK_APP_SECRET, or neither.')
     }
     if (env.MAIL_DRIVER !== 'smtp' && env.MAIL_DRIVER !== 'brevo') return
 
@@ -156,3 +163,9 @@ export function logAiStatus() {
   const [primary, fallback] = aiProviders.map(({ name, model }) => `${name}:${model}`)
   console.log(`AI: enabled (primary ${primary}, fallback ${fallback ?? 'none'})`)
 }
+
+// Đăng nhập mạng xã hội. Giá trị là ID công khai gửi cho client; null = tính năng tắt.
+export const socialProviders = Object.freeze({
+  google: config.GOOGLE_CLIENT_ID ?? null,
+  facebook: config.FACEBOOK_APP_ID && config.FACEBOOK_APP_SECRET ? config.FACEBOOK_APP_ID : null,
+})

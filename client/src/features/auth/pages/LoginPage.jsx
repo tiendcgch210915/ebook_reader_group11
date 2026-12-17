@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, Navigate } from 'react-router'
 import { Button, ErrorBox, Input } from '../../../shared/ui/index.js'
 import { loginAccount, useAccountMutation } from '../api.js'
+import { SocialLogin } from '../components/SocialLogin.jsx'
 import { loginSchema } from '../schemas.js'
 
 export function LoginPage() {
@@ -46,6 +47,7 @@ export function LoginPage() {
           {t('login')}
         </Button>
       </form>
+      <SocialLogin />
       <p className="text-sm text-slate-600">
         {t('needAccount')}{' '}
         <Link to="/register" state={state} className="font-medium text-indigo-700 hover:underline">

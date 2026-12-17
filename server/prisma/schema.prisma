@@ -33,7 +33,9 @@ enum AudioStatus {
 model User {
   id           Int               @id @default(autoincrement())
   email        String            @unique
-  passwordHash String            @map("password_hash")
+  passwordHash String?           @map("password_hash")
+  googleId     String?           @unique @map("google_id")
+  facebookId   String?           @unique @map("facebook_id")
   name         String
   role         Role              @default(USER)
   createdAt    DateTime          @default(now()) @map("created_at")
