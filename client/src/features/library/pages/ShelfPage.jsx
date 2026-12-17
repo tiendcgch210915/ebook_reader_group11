@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'react-router'
-import { EmptyState, ErrorBox } from '../../../shared/ui/index.js'
+import { Link, useSearchParams } from 'react-router'
+import { Button, EmptyState, ErrorBox } from '../../../shared/ui/index.js'
+import { ReadingAction } from '../../reader/components/ReadingAction.jsx'
 import { BookThumb } from '../components/BookThumb.jsx'
 import { ConfirmButton } from '../components/ConfirmButton.jsx'
 import { LibrarySkeleton } from '../components/LibrarySkeleton.jsx'
@@ -11,7 +11,8 @@ import { shelfStatus } from '../schemas.js'
 
 export function ShelfPage() {
   const { t, i18n } = useTranslation('library')
-  const [filter, setFilter] = useState('all')
+  const [params, setParams] = useSearchParams()
+  const filter = shelfStatus.safeParse(params.get('status')).data ?? 'all'
   const shelf = useShelf()
   const save = useSetShelfStatus()
   const remove = useRemoveFromShelf()
@@ -19,6 +20,9 @@ export function ShelfPage() {
   const items = shelf.data?.items ?? []
   const filtered = filter === 'all' ? items : items.filter((item) => item.status === filter)
   const number = new Intl.NumberFormat(i18n.language)
+  function setFilter(status) {
+    setParams(status === 'all' ? {} : { status }, { replace: true })
+  }
 
   return (
     <section className="space-y-5">
@@ -60,7 +64,14 @@ export function ShelfPage() {
               }
             />
           ) : !filtered.length ? (
-            <p className="text-sm text-slate-600">{t('shelf.emptyFilter')}</p>
+            <EmptyState
+              title={t('shelf.emptyFilter')}
+              action={
+                <Button variant="secondary" onClick={() => setFilter('all')}>
+                  {t('shelf.all')}
+                </Button>
+              }
+            />
           ) : (
             <ul className="grid gap-3 md:grid-cols-2">
               {filtered.map(({ bookId, book, status }) => (
@@ -72,24 +83,22 @@ export function ShelfPage() {
                   <div className="min-w-0 flex-1 space-y-3">
                     <div>
                       <h2 className="font-semibold wrap-anywhere text-slate-950">
-                        <Link to={`/books/${bookId}`} className="hover:underline">
+                        <Link
+                          to={`/books/${bookId}`}
+                          className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                        >
                           {book.title}
                         </Link>
                       </h2>
                       <p className="text-sm wrap-anywhere text-slate-600">{book.author}</p>
                     </div>
-                    <ShelfStatusSelect
-                      value={status}
-                      disabled={busy}
-                      onChange={(next) => save.mutate({ bookId, status: next })}
-                    />
-                    <div className="flex flex-wrap items-center gap-3">
-                      <Link
-                        to={`/read/${bookId}`}
-                        className="text-sm font-medium text-indigo-700 underline underline-offset-4"
-                      >
-                        {t('shelf.open')}
-                      </Link>
+                    <ReadingAction bookId={bookId} />
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-slate-100 pt-3">
+                      <ShelfStatusSelect
+                        value={status}
+                        disabled={busy}
+                        onChange={(next) => save.mutate({ bookId, status: next })}
+                      />
                       <ConfirmButton
                         label={t('shelf.remove')}
                         disabled={busy}

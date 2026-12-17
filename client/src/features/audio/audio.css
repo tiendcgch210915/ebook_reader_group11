@@ -24,20 +24,12 @@ article [data-p][data-audio-active='true'] {
   --audio-accent: light-dark(#4f46e5, #a5b4fc);
   --audio-on-accent: light-dark(#ffffff, #0f172a);
 
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 20;
   box-sizing: border-box;
-  width: min(var(--audio-column, 40rem), 100% - 2rem);
-  margin-inline: auto;
-  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--audio-rule);
-  border-bottom: 0;
-  border-radius: 0.875rem 0.875rem 0 0;
+  border-radius: 0.875rem;
   background: var(--audio-surface);
   color: var(--audio-ink);
-  box-shadow: 0 -8px 28px -18px rgb(15 23 42 / 0.55);
   font-size: 1rem;
   line-height: 1.4;
 }

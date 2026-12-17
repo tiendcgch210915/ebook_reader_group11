@@ -6,9 +6,12 @@
     "genres": "Genres",
     "all": "All",
     "sort": "Sort by",
+    "toggle": "Filters",
+    "active_one": "{{count}} active",
+    "active_other": "{{count}} active",
     "clear": "Clear",
     "clearSearch": "Clear search",
-    "clearAll": "Clear filters"
+    "clearAll": "Clear search and filters"
   },
   "sort": {
     "newest": "Newest",
@@ -19,7 +22,8 @@
   },
   "results": {
     "summary": "Showing {{first}}–{{last}} of {{total}}",
-    "updating": "Updating…"
+    "updating": "Updating…",
+    "loading": "Looking for books…"
   },
   "empty": {
     "noBooks": "No books yet",
@@ -36,6 +40,8 @@
   "detail": {
     "notFound": "Book not found",
     "language": "Language",
+    "backToCatalog": "Back to catalog",
+    "description": "Book description",
     "read": "Read",
     "chapters": "Chapters",
     "noChapters": "This book has no chapters yet."

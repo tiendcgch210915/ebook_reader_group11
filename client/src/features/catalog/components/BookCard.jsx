@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -30,44 +30,56 @@ export function BookCover({ coverUrl, title, loading, className = '' }) {
   )
 }
 
-export function BookCard({ book }) {
+export function BookCard({ book, compact = false, state, onClick }) {
   const { t, i18n } = useTranslation('catalog')
   const { id, coverUrl, title, author, genres, chapterCount } = book
+  const titleId = useId()
+  const Heading = compact ? 'h4' : 'h2'
 
   return (
     <Link
       to={`/books/${id}`}
-      className="group flex h-full min-w-0 flex-col gap-3 rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-indigo-600"
+      state={state}
+      onClick={onClick}
+      aria-labelledby={titleId}
+      className={`group flex h-full min-w-0 gap-3 rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-indigo-600 ${compact ? 'items-start' : 'scroll-mt-36 flex-col border border-slate-200 bg-white p-2.5'}`}
     >
       <BookCover
         coverUrl={coverUrl}
         title={title}
         loading="lazy"
-        className="rounded-lg shadow-sm ring-1 ring-slate-900/10 transition-shadow group-hover:shadow-md"
+        className={`rounded-md ring-1 ring-slate-900/10 transition-shadow group-hover:shadow-md ${compact ? 'w-14 shrink-0' : ''}`}
       />
-      <div className="flex flex-1 flex-col gap-1">
-        <h2 className="line-clamp-2 text-sm leading-snug font-semibold break-words text-slate-900 group-hover:text-indigo-700 sm:text-base">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <Heading
+          id={titleId}
+          className={`text-sm leading-snug font-semibold wrap-anywhere group-hover:underline ${compact ? '' : 'text-slate-950 sm:text-base'}`}
+        >
           {title}
-        </h2>
-        <p className="text-sm break-words text-slate-600">{author}</p>
+        </Heading>
+        <p className={`text-sm wrap-anywhere ${compact ? 'text-(--ai-muted)' : 'text-slate-600'}`}>
+          {author}
+        </p>
         {genres.length > 0 && (
           <ul className="mt-1 flex flex-wrap gap-1">
             {genres.map((genre) => (
               <li
                 key={genre.id}
-                className="max-w-full rounded-md bg-slate-200/75 px-2 py-0.5 text-xs break-words text-slate-700"
+                className={`max-w-full rounded-md px-2 py-0.5 text-xs wrap-anywhere ${compact ? 'border border-(--ai-rule)' : 'bg-slate-100 text-slate-700'}`}
               >
                 {genre.name}
               </li>
             ))}
           </ul>
         )}
-        <p className="mt-auto pt-1 text-xs text-slate-600">
-          {t('chapterCount', {
-            count: chapterCount,
-            n: new Intl.NumberFormat(i18n.language).format(chapterCount),
-          })}
-        </p>
+        {Number.isInteger(chapterCount) && (
+          <p className={`mt-auto pt-1 text-xs ${compact ? 'text-(--ai-muted)' : 'text-slate-600'}`}>
+            {t('chapterCount', {
+              count: chapterCount,
+              n: new Intl.NumberFormat(i18n.language).format(chapterCount),
+            })}
+          </p>
+        )}
       </div>
     </Link>
   )

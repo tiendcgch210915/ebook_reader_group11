@@ -4,7 +4,6 @@ import { getErrorMessage } from '../../../shared/i18n/getErrorMessage.js'
 import { ErrorBox } from '../../../shared/ui/index.js'
 import { PENDING_STALL_MS, pendingMovedAt, useChapterAudio, useGenerateAudio } from '../api.js'
 import '../audio.css'
-import { useDockedBar } from '../hooks/useDockedBar.js'
 import {
   clearAutoplay,
   clearParagraph,
@@ -35,14 +34,13 @@ function usePreparingStalled(active, chapterId) {
   return active && stalled
 }
 
-// Bottom bar of the reader. <AudioPlayer chapterId onEnded /> — onEnded opens the next chapter.
+// The reader keeps one player mounted for each chapter.
 export function AudioPlayer({ chapterId, onEnded }) {
   return <ChapterAudio key={chapterId} chapterId={chapterId} onEnded={onEnded} />
 }
 
 function ChapterAudio({ chapterId, onEnded }) {
   const { t } = useTranslation('audio')
-  const barRef = useRef(null)
   const query = useChapterAudio(chapterId)
   const generate = useGenerateAudio()
   // Set when the previous chapter ended less than 15 s ago: keep listening.
@@ -51,8 +49,6 @@ function ChapterAudio({ chapterId, onEnded }) {
   const [intent, setIntent] = useState(autoplay)
   const [broken, setBroken] = useState(false)
   const requested = useRef(false)
-
-  useDockedBar(barRef)
 
   useEffect(() => {
     if (autoplay) clearAutoplay()
@@ -122,7 +118,6 @@ function ChapterAudio({ chapterId, onEnded }) {
         chapterId={chapterId}
         data={view.data}
         autoStart={intent}
-        barRef={barRef}
         refetch={query.refetch}
         onFinish={finish}
         onBroken={() => setBroken(true)}
@@ -134,14 +129,13 @@ function ChapterAudio({ chapterId, onEnded }) {
         chapterId={chapterId}
         reason={view.error ? getErrorMessage(view.error) : t(`fallback.${view.reason}`)}
         autoStart={intent}
-        barRef={barRef}
         onFinish={finish}
       />
     )
   }
 
   return (
-    <div ref={barRef} className="audio-bar" role="region" aria-label={t('player.label')}>
+    <div className="audio-bar" role="region" aria-label={t('player.label')}>
       {content}
     </div>
   )

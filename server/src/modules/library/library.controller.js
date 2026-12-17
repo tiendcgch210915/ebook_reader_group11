@@ -14,7 +14,7 @@ export async function removeShelf(req, res) {
 }
 
 export async function listNotes(req, res) {
-  res.json({ items: await service.listNotes(req.user.id, req.valid.query.chapterId) })
+  res.json({ items: await service.listNotes(req.user.id, req.valid.query) })
 }
 
 export async function createNote(req, res) {

@@ -9,14 +9,14 @@ import * as api from './api.js'
 const shelfKey = ['library', 'shelf']
 const notesKey = ['library', 'notes']
 
-function usePrivateQuery(queryKey, queryFn) {
+function usePrivateQuery(queryKey, queryFn, enabled = true) {
   const { user } = useAuth()
   return useQuery({
     queryKey,
     queryFn,
     // The public query keys stay stable, but a new login gets its own cached results.
     queryKeyHashFn: (key) => JSON.stringify([user?.id, ...key]),
-    enabled: Boolean(user),
+    enabled: Boolean(user) && enabled,
   })
 }
 
@@ -26,7 +26,15 @@ export function useShelf() {
 
 export function useNotes(chapterId) {
   return usePrivateQuery([...notesKey, chapterId ?? 'all'], ({ signal }) =>
-    api.getNotes(chapterId, signal),
+    api.getNotes({ chapterId }, signal),
+  )
+}
+
+export function useBookNotes(bookId, enabled) {
+  return usePrivateQuery(
+    [...notesKey, 'book', bookId],
+    ({ signal }) => api.getNotes({ bookId }, signal),
+    enabled,
   )
 }
 

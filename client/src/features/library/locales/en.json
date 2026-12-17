@@ -31,14 +31,22 @@
   "notes": {
     "title": "My notes",
     "add": "Add note",
-    "selectHint": "Select text in the chapter to add a note",
-    "inChapter": "Notes in this chapter ({{n}})",
+    "action": "Note",
+    "panel": "Notes",
+    "book": "Book notes",
+    "hide": "Hide notes",
+    "loadingBook": "Loading book notes",
+    "emptyBook": "You have no notes for this book.",
+    "selectHint": "Select a passage and choose Note.",
+    "chapterUnknown": "Other notes",
+    "jump": "Go to passage",
+    "passageUnavailable": "This passage could not be found in the chapter.",
     "quote": "Selected passage",
     "content": "Your note",
     "filtered": "Showing notes for one chapter",
     "showAll": "Show all",
     "empty": "You have no notes yet",
-    "emptyHint": "Select text while reading and press Add note",
+    "emptyHint": "Select text while reading and choose Note.",
     "emptyFilter": "You have no notes in this chapter.",
     "edited": "Edited"
   },
@@ -55,6 +63,8 @@
     "id": "Choose a valid note.",
     "status": "Choose a shelf status.",
     "quote": "Select a passage of 1–2,000 characters.",
-    "content": "Enter a note of 1–2,000 characters."
+    "content": "Enter a note of 1-2,000 characters.",
+    "sourceOffset": "Select the passage again.",
+    "requestId": "Reopen the note editor and try again."
   }
 }

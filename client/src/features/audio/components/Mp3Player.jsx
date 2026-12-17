@@ -26,7 +26,7 @@ const SAVE_EVERY_MS = 5000
 const SKIP_SECONDS = 15
 const END_MARGIN_SECONDS = 5
 
-export function Mp3Player({ chapterId, data, autoStart, barRef, refetch, onFinish, onBroken }) {
+export function Mp3Player({ chapterId, data, autoStart, refetch, onFinish, onBroken }) {
   const { t, i18n } = useTranslation('audio')
   const audioRef = useRef(null)
   const savedAt = useRef(0)
@@ -41,7 +41,7 @@ export function Mp3Player({ chapterId, data, autoStart, barRef, refetch, onFinis
   const [reloads, setReloads] = useState(0)
 
   const active = playing || time > 0 ? paragraphAt(data.paragraphStarts, time) : -1
-  useParagraphHighlight({ active, follow, playing, barRef })
+  useParagraphHighlight({ active, follow, playing })
 
   function skip(seconds) {
     const audio = audioRef.current
@@ -191,7 +191,7 @@ export function Mp3Player({ chapterId, data, autoStart, barRef, refetch, onFinis
         </div>
         <span className="audio-muted w-10 shrink-0 text-right">{formatTime(duration)}</span>
       </div>
-      <div className="mt-1 flex items-center gap-1">
+      <div className="mt-1 flex flex-wrap items-center gap-1">
         <SkipButton
           direction="back"
           label={t('player.back15')}

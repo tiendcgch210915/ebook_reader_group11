@@ -1,7 +1,7 @@
 // The reader renders one chapter as <main> … <article lang> <p data-p={i}> … </article>.
 // The player reads that DOM instead of receiving the text again.
 
-export const findArticle = () => document.querySelector('main article')
+export const findArticle = () => document.querySelector('[data-reader-text]')
 
 export const articleParagraphs = () => [...(findArticle()?.querySelectorAll('[data-p]') ?? [])]
 

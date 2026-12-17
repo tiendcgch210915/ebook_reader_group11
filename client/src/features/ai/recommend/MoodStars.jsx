@@ -71,7 +71,6 @@ export function MoodStars({ mood, onChange, disabled }) {
           </span>
         )}
       </div>
-      {!mood && <p className="text-sm text-(--ai-muted)">{t('recommend.hint')}</p>}
     </div>
   )
 }

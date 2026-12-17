@@ -34,6 +34,7 @@ export function useReadingPosition({
   useLayoutEffect(() => {
     const header = document.querySelector('header')
     const bar = toolbar.current
+    const audio = bar.querySelector('.audio-bar')
     const text = article.current
     const spacer = tail.current
     const paragraphs = [...text.querySelectorAll('[data-p]')]
@@ -64,6 +65,7 @@ export function useReadingPosition({
     function restore() {
       const top = header?.offsetHeight ?? 0
       bar.style.setProperty('top', top + 'px')
+      bar.style.setProperty('--reader-controls-bottom', line() + 'px')
       layout = dimensions()
       // Reserve just enough space after a long chapter to align its final line.
       const naturalHeight = document.documentElement.scrollHeight - spacer.offsetHeight
@@ -78,7 +80,8 @@ export function useReadingPosition({
         ? Math.min(Math.floor(position), paragraphs.length - 1) + (position % 1)
         : 0
       const paragraph = paragraphs[Math.floor(position)]
-      let y = 0
+      // Position zero includes the chapter heading and the space before the first paragraph.
+      let y = restoredY ?? 0
       if (position > 0 && paragraph) {
         const rect = paragraph.getBoundingClientRect()
         y = window.scrollY + rect.top - line() + (position % 1) * rect.height
@@ -138,7 +141,7 @@ export function useReadingPosition({
       if (!resuming) flush()
     })
     const observer = new ResizeObserver(relayout)
-    for (const el of [header, bar, text]) if (el) observer.observe(el)
+    for (const el of [header, bar, audio, text]) if (el) observer.observe(el)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', relayout)
     window.addEventListener('pagehide', leave)

@@ -92,8 +92,9 @@
   },
   "recommend": {
     "title": "AI book picks",
-    "question": "How are you feeling today?",
-    "hint": "Pick a star rating to start",
+    "question": "How are you feeling today? (optional)",
+    "hint": "Describe your mood, what you like, or a specific book request.",
+    "requestLabel": "What would you like to read?",
     "moods": [
       "Awful",
       "Not great",
@@ -104,7 +105,8 @@
     "rating_one": "{{count}} star – {{label}}",
     "rating_other": "{{count}} stars – {{label}}",
     "selection": "{{n}} · {{label}}",
-    "placeholder": "Let me know what you need right now?",
+    "placeholder": "Try a short, uplifting mystery",
+    "readBook": "Read {{title}}",
     "quick": {
       "low": [
         "I'm feeling down today, find books that comfort me",

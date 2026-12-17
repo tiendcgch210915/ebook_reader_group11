@@ -6,9 +6,11 @@
     "genres": "Thể loại",
     "all": "Tất cả",
     "sort": "Sắp xếp",
+    "toggle": "Bộ lọc",
+    "active_other": "{{count}} đang áp dụng",
     "clear": "Xóa",
     "clearSearch": "Xóa từ khóa tìm kiếm",
-    "clearAll": "Xóa bộ lọc"
+    "clearAll": "Xóa từ khóa và bộ lọc"
   },
   "sort": {
     "newest": "Mới nhất",
@@ -19,7 +21,8 @@
   },
   "results": {
     "summary": "Hiển thị {{first}}–{{last}} trong số {{total}}",
-    "updating": "Đang cập nhật…"
+    "updating": "Đang cập nhật…",
+    "loading": "Đang tìm sách…"
   },
   "empty": {
     "noBooks": "Chưa có sách",
@@ -36,6 +39,8 @@
   "detail": {
     "notFound": "Không tìm thấy sách",
     "language": "Ngôn ngữ",
+    "backToCatalog": "Về danh mục",
+    "description": "Giới thiệu sách",
     "read": "Đọc sách",
     "chapters": "Danh sách chương",
     "noChapters": "Sách này chưa có chương nào."

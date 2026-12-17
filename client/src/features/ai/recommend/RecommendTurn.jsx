@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { Button, ErrorBox } from '../../../shared/ui/index.js'
-import { BookCover } from '../../catalog/components/BookCard.jsx'
+import { BookCard } from '../../catalog/components/BookCard.jsx'
 import { useElapsed } from '../hooks/useElapsed.js'
 import { plainText } from '../lib/text.js'
 
@@ -23,28 +23,17 @@ function Pending({ started, t }) {
 
 function Card({ book, reason, t, onFollow }) {
   return (
-    <li className="flex items-start gap-3 border-t border-(--ai-rule) pt-3">
-      <BookCover {...book} className="w-14 shrink-0 rounded" />
-      <div className="min-w-0 space-y-1">
-        <h4 className="line-clamp-2 font-semibold">{book.title}</h4>
-        <p className="text-(--ai-muted)">{book.author}</p>
-        <div className="flex flex-wrap gap-1">
-          {book.genres.slice(0, 2).map((g) => (
-            <span className="rounded border border-(--ai-rule) px-1.5 text-xs" key={g.id}>
-              {g.name}
-            </span>
-          ))}
-        </div>
-        {reason && <p>{t('recommend.reason', { reason: plainText(reason) })}</p>}
-        <div className="flex flex-wrap gap-3 font-semibold text-(--ai-accent) underline">
-          <Link onClick={onFollow} to={`/books/${book.id}`}>
-            {t('recommend.view')}
-          </Link>
-          <Link onClick={onFollow} to={`/read/${book.id}`}>
-            {t('recommend.read')}
-          </Link>
-        </div>
-      </div>
+    <li className="space-y-2 border-t border-(--ai-rule) pt-3">
+      <BookCard book={book} compact onClick={onFollow} />
+      {reason && <p className="wrap-anywhere">{t('recommend.reason', { reason })}</p>}
+      <Link
+        className="inline-flex rounded font-semibold text-(--ai-accent) underline focus-visible:outline-2 focus-visible:outline-offset-2"
+        aria-label={t('recommend.readBook', { title: book.title })}
+        onClick={onFollow}
+        to={`/read/${book.id}`}
+      >
+        {t('recommend.read')}
+      </Link>
     </li>
   )
 }
@@ -61,15 +50,17 @@ function Answer({ result, t, onFollow }) {
   const count = result.items.length
   return (
     <>
-      <h3 className="font-semibold">
-        {t(`recommend.${['one', 'two', 'three'][count - 1]}`, {
-          reason: plainText(result.items[0].reason),
-        })}
-      </h3>
+      <h3 className="font-semibold">{t('recommend.found', { count })}</h3>
       {result.message && <p>{plainText(result.message)}</p>}
-      <ul className="space-y-3">
+      <ul role="list" className="space-y-3">
         {result.items.map(({ book, reason }) => (
-          <Card key={book.id} book={book} reason={count > 1 && reason} t={t} onFollow={onFollow} />
+          <Card
+            key={book.id}
+            book={book}
+            reason={plainText(reason ?? '')}
+            t={t}
+            onFollow={onFollow}
+          />
         ))}
       </ul>
     </>
@@ -84,13 +75,15 @@ export function RecommendTurn({ turn, other, busy, minutes, onOthers, onRetry, o
   return (
     <article lang={request.lang} className="space-y-2 break-words">
       <div className="ml-7 rounded-xl bg-[light-dark(#eef2ff,#312e81)] px-3 py-2">
-        <p className="font-semibold">
-          <span aria-hidden="true">{'★'.repeat(request.mood)} </span>
-          {t('recommend.rating', {
-            count: request.mood,
-            label: t(`recommend.moods.${request.mood - 1}`),
-          })}
-        </p>
+        {request.mood && (
+          <p className="font-semibold">
+            <span aria-hidden="true">{'★'.repeat(request.mood)} </span>
+            {t('recommend.rating', {
+              count: request.mood,
+              label: t(`recommend.moods.${request.mood - 1}`),
+            })}
+          </p>
+        )}
         <p className="whitespace-pre-wrap">{request.message || t('recommend.noExtra')}</p>
       </div>
       <div className="space-y-2 rounded-xl border border-(--ai-rule) bg-(--ai-raised) p-3">

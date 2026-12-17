@@ -92,17 +92,20 @@ model ShelfItem {
 }
 
 model Note {
-  id        Int      @id @default(autoincrement())
-  userId    Int      @map("user_id")
-  chapterId Int      @map("chapter_id")
-  quote     String
-  content   String
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  id           Int      @id @default(autoincrement())
+  userId       Int      @map("user_id")
+  chapterId    Int      @map("chapter_id")
+  quote        String
+  content      String
+  sourceOffset Int?     @map("source_offset")
+  requestId    String?  @map("request_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chapter      Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
 
   @@index([userId, chapterId])
+  @@unique([userId, requestId])
   @@map("notes")
 }
 

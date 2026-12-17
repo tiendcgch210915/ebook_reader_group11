@@ -1,6 +1,7 @@
 {
   "chapterLabel": "Chương {{n}} — {{title}}",
   "continueReading": "Đọc tiếp",
+  "savedChapter": "Đang đọc: Chương {{n}}",
   "continue": "Đọc tiếp",
   "previous": "Chương trước",
   "next": "Chương sau",
@@ -12,6 +13,7 @@
   "noChapters": "Sách này chưa có chương",
   "emptyChapter": "Chương này chưa có nội dung",
   "toolbar": "Công cụ đọc",
+  "selectionActions": "Thao tác với đoạn đã chọn",
   "chooseChapter": "Chọn chương",
   "fontSize": "Cỡ chữ",
   "smaller": "Giảm cỡ chữ",

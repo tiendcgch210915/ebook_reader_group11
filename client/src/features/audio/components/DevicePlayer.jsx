@@ -6,7 +6,7 @@ import { readFollow, readRate, saveFollow, saveRate } from '../lib/prefs.js'
 import { FollowToggle, IconButton, ParagraphSegments, SpeedSelect } from './PlayerControls.jsx'
 
 // Reads the chapter with the device's own voice when generated audio is not available.
-export function DevicePlayer({ chapterId, reason, autoStart, barRef, onFinish }) {
+export function DevicePlayer({ chapterId, reason, autoStart, onFinish }) {
   const { t, i18n } = useTranslation('audio')
   const [rate, setRate] = useState(readRate)
   const [follow, setFollow] = useState(readFollow)
@@ -18,7 +18,6 @@ export function DevicePlayer({ chapterId, reason, autoStart, barRef, onFinish })
     active: voice.started ? voice.index : -1,
     follow,
     playing: voice.speaking,
-    barRef,
   })
 
   // Listen was pressed (or the previous chapter just ended): start as soon as a voice is ready.
@@ -65,7 +64,7 @@ export function DevicePlayer({ chapterId, reason, autoStart, barRef, onFinish })
     <>
       {notice}
       <ParagraphSegments index={voice.index} total={voice.total} started={voice.started} />
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         <IconButton
           icon="previous"
           label={t('player.previousParagraph')}

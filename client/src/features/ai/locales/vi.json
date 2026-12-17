@@ -92,8 +92,9 @@
   },
   "recommend": {
     "title": "AI gợi ý sách",
-    "question": "Hôm nay bạn thấy thế nào?",
-    "hint": "Chọn số sao để bắt đầu",
+    "question": "Hôm nay bạn thấy thế nào? (không bắt buộc)",
+    "hint": "Chia sẻ tâm trạng, sở thích hoặc yêu cầu cụ thể về sách.",
+    "requestLabel": "Bạn muốn đọc gì?",
     "moods": [
       "Rất tệ",
       "Không vui",
@@ -104,7 +105,8 @@
     "rating_one": "{{count}} sao – {{label}}",
     "rating_other": "{{count}} sao – {{label}}",
     "selection": "{{n}} · {{label}}",
-    "placeholder": "Cho mình biết bạn đang cần gì lúc này?",
+    "placeholder": "Ví dụ: một truyện trinh thám ngắn, nhẹ nhàng",
+    "readBook": "Đọc {{title}}",
     "quick": {
       "low": [
         "Hôm nay mình buồn, tìm sách giúp mình nhẹ lòng hơn",

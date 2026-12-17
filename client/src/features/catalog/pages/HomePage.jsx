@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigationType, useSearchParams } from 'react-router'
@@ -30,6 +30,7 @@ const viewSchema = z.object({
 })
 
 const gridClass = 'grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 lg:grid-cols-6'
+let lastOpenedBook
 
 function writeView(params, changes) {
   const next = new URLSearchParams(params)
@@ -46,12 +47,21 @@ function writeSearch(params, search, value) {
   return writeView(params, { search: result.data, page: 1 })
 }
 
-function SearchResults({ books, hasFilters, onClearFilters }) {
+function SearchResults({ books, waiting, hasFilters, onClearFilters, historyKey, restoring }) {
   const { t } = useTranslation('catalog')
+  const list = useRef(null)
 
-  if (books.isPending) {
+  useEffect(() => {
+    if (!restoring || !list.current || lastOpenedBook?.historyKey !== historyKey) return
+    const link = list.current.querySelector(`a[href="/books/${lastOpenedBook.id}"]`)
+    lastOpenedBook = undefined
+    link?.focus()
+  }, [books.data, books.isError, historyKey, restoring, waiting])
+
+  if (waiting || books.isPending) {
     return (
-      <div className={gridClass} role="status" aria-label={t('common:ui.loading')}>
+      <div className={gridClass} role="status">
+        <p className="col-span-full text-sm text-slate-600">{t('results.loading')}</p>
         {Array.from({ length: PAGE_SIZE }, (_, index) => (
           <div key={index} aria-hidden="true" className="space-y-2 motion-safe:animate-pulse">
             <div className="aspect-[2/3] rounded-lg bg-slate-200" />
@@ -71,15 +81,26 @@ function SearchResults({ books, hasFilters, onClearFilters }) {
         action={<Button onClick={onClearFilters}>{t('filters.clearAll')}</Button>}
       />
     ) : (
-      <EmptyState title={t('empty.noBooks')} description={t('empty.noBooksDescription')} />
+      <EmptyState
+        title={t('empty.noBooks')}
+        description={t('empty.noBooksDescription')}
+        action={<Button onClick={() => books.refetch()}>{t('common:ui.retry')}</Button>}
+      />
     )
   }
 
   return (
-    <ul className={gridClass}>
+    <ul ref={list} role="list" className={gridClass}>
       {books.data.items.map((book) => (
         <li key={book.id} className="min-w-0">
-          <BookCard book={book} />
+          <BookCard
+            book={book}
+            state={{ fromCatalog: true }}
+            onClick={(event) => {
+              const modified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+              if (!modified) lastOpenedBook = { historyKey, id: book.id }
+            }}
+          />
         </li>
       ))}
     </ul>
@@ -93,6 +114,7 @@ export function HomePage() {
   const navigationType = useNavigationType()
   const searchRef = useRef(null)
   const composingRef = useRef(false)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const view = viewSchema.parse({
     search: searchParams.get('search'),
     genre: searchParams.get('genre'),
@@ -119,6 +141,8 @@ export function HomePage() {
   }
   const { draft } = input
   const debouncedDraft = useDebouncedValue(draft)
+  const waiting = draft.composing || writeSearch(canonicalParams, search, draft.value) !== null
+  const activeFilters = Number(Boolean(genre)) + Number(sort !== DEFAULT_VIEW.sort)
 
   useEffect(() => {
     if (currentParams !== canonicalParams) setSearchParams(canonicalParams, { replace: true })
@@ -139,16 +163,16 @@ export function HomePage() {
       page,
       limit: PAGE_SIZE,
     }),
-    placeholderData: keepPreviousData,
     staleTime: 30 * 1000,
   })
-  const data = books.data
+  const data = waiting || books.isError ? undefined : books.data
   const formatter = new Intl.NumberFormat(i18n.language)
   const first = data?.items.length ? (data.page - 1) * data.limit + 1 : 0
   const last = first ? first + data.items.length - 1 : 0
 
   function updateView(changes) {
-    const next = writeView(canonicalParams, changes)
+    const pendingSearch = draft.composing ? null : writeSearch(canonicalParams, search, draft.value)
+    const next = writeView(pendingSearch ?? canonicalParams, changes)
     if (next !== currentParams) setSearchParams(next)
   }
 
@@ -174,63 +198,83 @@ export function HomePage() {
   function clearFilters() {
     setDraft('', false)
     updateView(DEFAULT_VIEW)
+    searchRef.current?.focus()
   }
 
   return (
     <div className="space-y-6">
-      <ContinueReading />
       <h1 className="text-3xl font-semibold tracking-tight text-slate-950">{t('title')}</h1>
 
       <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="flex items-end gap-2">
-            <div className="min-w-0 flex-1">
-              <Input
-                id="catalog-search"
-                ref={searchRef}
-                type="search"
-                label={t('filters.search')}
-                placeholder={t('filters.searchPlaceholder')}
-                value={draft.value}
-                maxLength={100}
-                className="min-h-10 [&::-webkit-search-cancel-button]:hidden"
-                onChange={(event) =>
-                  setDraft(
-                    event.target.value,
-                    composingRef.current || event.nativeEvent.isComposing,
-                  )
+        <div className="flex items-end gap-2" role="search" aria-label={t('filters.search')}>
+          <div className="min-w-0 flex-1">
+            <Input
+              id="catalog-search"
+              ref={searchRef}
+              type="search"
+              label={t('filters.search')}
+              placeholder={t('filters.searchPlaceholder')}
+              value={draft.value}
+              maxLength={100}
+              className="min-h-11 text-base [&::-webkit-search-cancel-button]:hidden"
+              onChange={(event) =>
+                setDraft(event.target.value, composingRef.current || event.nativeEvent.isComposing)
+              }
+              onCompositionStart={(event) => {
+                composingRef.current = true
+                setDraft(event.currentTarget.value, true)
+              }}
+              onCompositionEnd={(event) => {
+                composingRef.current = false
+                setDraft(event.currentTarget.value, false)
+              }}
+              onKeyDown={(event) => {
+                if (
+                  event.key === 'Enter' &&
+                  !composingRef.current &&
+                  !event.nativeEvent.isComposing &&
+                  event.nativeEvent.keyCode !== 229
+                ) {
+                  event.preventDefault()
+                  commitSearch(event.currentTarget.value)
                 }
-                onCompositionStart={(event) => {
-                  composingRef.current = true
-                  setDraft(event.currentTarget.value, true)
-                }}
-                onCompositionEnd={(event) => {
-                  composingRef.current = false
-                  setDraft(event.currentTarget.value, false)
-                }}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === 'Enter' &&
-                    !composingRef.current &&
-                    !event.nativeEvent.isComposing &&
-                    event.nativeEvent.keyCode !== 229
-                  ) {
-                    event.preventDefault()
-                    commitSearch(event.currentTarget.value)
-                  }
-                }}
-              />
-            </div>
-            <Button
-              variant="secondary"
-              className="min-h-10"
-              aria-label={t('filters.clearSearch')}
-              disabled={!draft.value}
-              onClick={clearSearch}
-            >
-              {t('filters.clear')}
-            </Button>
+              }}
+            />
           </div>
+          <Button
+            variant="secondary"
+            className="min-h-11 shrink-0 focus-visible:outline-2 focus-visible:outline-indigo-600"
+            aria-label={t('filters.clearSearch')}
+            disabled={!draft.value}
+            onClick={clearSearch}
+          >
+            {t('filters.clear')}
+          </Button>
+        </div>
+        <div className="sm:hidden">
+          <Button
+            variant="secondary"
+            aria-expanded={filtersOpen}
+            aria-controls="catalog-filters"
+            className="min-h-10 focus-visible:outline-2 focus-visible:outline-indigo-600"
+            onClick={() => setFiltersOpen(!filtersOpen)}
+          >
+            {t('filters.toggle')}
+            {activeFilters > 0 && (
+              <span className="rounded-full bg-indigo-100 px-2 text-xs text-indigo-800">
+                <span className="sr-only">{t('filters.active', { count: activeFilters })}</span>
+                <span aria-hidden="true">{formatter.format(activeFilters)}</span>
+              </span>
+            )}
+            <span aria-hidden="true" className={filtersOpen ? 'rotate-180' : ''}>
+              ⌄
+            </span>
+          </Button>
+        </div>
+        <div
+          id="catalog-filters"
+          className={`${filtersOpen ? 'grid' : 'hidden'} items-start gap-4 border-t border-slate-200 pt-4 sm:grid sm:grid-cols-[auto_minmax(0,1fr)]`}
+        >
           <div className="space-y-1">
             <label htmlFor="catalog-sort" className="block text-sm font-medium text-slate-700">
               {t('filters.sort')}
@@ -248,38 +292,39 @@ export function HomePage() {
               ))}
             </select>
           </div>
-        </div>
-
-        <fieldset className="min-w-0">
-          <legend className="mb-2 text-sm font-medium text-slate-700">{t('filters.genres')}</legend>
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant={genre ? 'secondary' : 'primary'}
-              className="rounded-full"
-              aria-pressed={!genre}
-              onClick={() => changeGenre('')}
-            >
-              {t('filters.all')}
-            </Button>
-            {genres.data?.map(({ id, name, slug }) => (
+          <fieldset className="min-w-0">
+            <legend className="mb-2 text-sm font-medium text-slate-700">
+              {t('filters.genres')}
+            </legend>
+            <div className="flex flex-wrap items-center gap-2">
               <Button
-                key={id}
-                variant={genre === slug ? 'primary' : 'secondary'}
-                className="max-w-full rounded-full text-left break-words"
-                aria-pressed={genre === slug}
-                onClick={() => changeGenre(slug)}
+                variant={genre ? 'secondary' : 'primary'}
+                className="rounded-full"
+                aria-pressed={!genre}
+                onClick={() => changeGenre('')}
               >
-                {name}
+                {t('filters.all')}
               </Button>
-            ))}
-            {genres.isPending && <Spinner size="sm" />}
-          </div>
-          {genres.isError && (
-            <div className="mt-3">
-              <ErrorBox error={genres.error} onRetry={() => genres.refetch()} />
+              {genres.data?.map(({ id, name, slug }) => (
+                <Button
+                  key={id}
+                  variant={genre === slug ? 'primary' : 'secondary'}
+                  className="max-w-full rounded-full text-left break-words"
+                  aria-pressed={genre === slug}
+                  onClick={() => changeGenre(slug)}
+                >
+                  {name}
+                </Button>
+              ))}
+              {genres.isPending && <Spinner size="sm" />}
             </div>
-          )}
-        </fieldset>
+            {genres.isError && (
+              <div className="mt-3">
+                <ErrorBox error={genres.error} onRetry={() => genres.refetch()} />
+              </div>
+            )}
+          </fieldset>
+        </div>
       </div>
 
       <div className="space-y-4">
@@ -292,7 +337,7 @@ export function HomePage() {
                 total: formatter.format(data.total),
               })}
           </p>
-          {books.isFetching && !books.isPending && (
+          {books.isFetching && data && (
             <span role="status" className="text-xs text-indigo-700">
               {t('results.updating')}
             </span>
@@ -300,8 +345,11 @@ export function HomePage() {
         </div>
         <SearchResults
           books={books}
-          hasFilters={Boolean(search || genre || page > 1)}
+          waiting={waiting}
+          hasFilters={Boolean(search || activeFilters || page > 1)}
           onClearFilters={clearFilters}
+          historyKey={locationKey}
+          restoring={navigationType === 'POP'}
         />
         {data && (
           <Pagination
@@ -311,6 +359,7 @@ export function HomePage() {
           />
         )}
       </div>
+      <ContinueReading />
     </div>
   )
 }

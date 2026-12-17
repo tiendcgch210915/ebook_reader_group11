@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Button, useToast } from '../../../shared/ui/index.js'
+import { Button, Spinner, useToast } from '../../../shared/ui/index.js'
 import { plainText } from '../lib/text.js'
 import { AiError } from './AiError.jsx'
 import { LoadingSkeleton } from './LoadingSkeleton.jsx'
@@ -69,20 +69,27 @@ export function ExplainTab({ snapshot, request, query, run, enabled, status }) {
     <div className="space-y-4">
       <Quote key={snapshot} text={snapshot} />
       <div role="group" aria-label={t('explain.modes.label')} className="flex flex-wrap gap-2">
-        {MODES.map((mode) => (
-          <Button
-            key={mode}
-            variant={current?.mode === mode ? 'primary' : 'secondary'}
-            className="ai-btn"
-            aria-pressed={current?.mode === mode}
-            data-ai-focus={mode === 'explain' ? 'explain' : undefined}
-            disabled={!enabled || busy}
-            loading={busy && current?.mode === mode}
-            onClick={() => run(mode)}
-          >
-            {t(`explain.modes.${mode}`)}
-          </Button>
-        ))}
+        {MODES.map((mode) => {
+          const selected = current?.mode === mode
+          const loading = busy && selected
+          return (
+            <Button
+              key={mode}
+              variant={selected ? 'primary' : 'secondary'}
+              className="ai-btn aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+              aria-pressed={selected}
+              aria-disabled={loading || undefined}
+              data-ai-focus={mode === 'explain' ? 'explain' : undefined}
+              disabled={!enabled || (busy && !loading)}
+              onClick={() => {
+                if (!busy) run(mode)
+              }}
+            >
+              {loading && <Spinner size="sm" />}
+              {t(`explain.modes.${mode}`)}
+            </Button>
+          )
+        })}
       </div>
       {current && (
         <section aria-busy={busy} className="space-y-2">

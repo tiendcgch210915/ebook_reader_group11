@@ -1,6 +1,7 @@
 {
   "chapterLabel": "Chapter {{n}} — {{title}}",
   "continueReading": "Continue reading",
+  "savedChapter": "Last read: Chapter {{n}}",
   "continue": "Continue",
   "previous": "Previous chapter",
   "next": "Next chapter",
@@ -12,6 +13,7 @@
   "noChapters": "This book has no chapters yet",
   "emptyChapter": "This chapter has no text yet",
   "toolbar": "Reader controls",
+  "selectionActions": "Selection actions",
   "chooseChapter": "Choose chapter",
   "fontSize": "Font size",
   "smaller": "Decrease font size",

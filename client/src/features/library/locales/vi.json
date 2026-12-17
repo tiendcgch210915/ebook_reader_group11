@@ -31,14 +31,22 @@
   "notes": {
     "title": "Ghi chú của tôi",
     "add": "Thêm ghi chú",
-    "selectHint": "Chọn một đoạn trong chương để thêm ghi chú",
-    "inChapter": "Ghi chú trong chương này ({{n}})",
+    "action": "Ghi chú",
+    "panel": "Ghi chú",
+    "book": "Ghi chú trong sách",
+    "hide": "Ẩn ghi chú",
+    "loadingBook": "Đang tải ghi chú trong sách",
+    "emptyBook": "Bạn chưa có ghi chú trong sách này.",
+    "selectHint": "Bôi chọn một đoạn văn rồi chọn Ghi chú.",
+    "chapterUnknown": "Ghi chú khác",
+    "jump": "Đến đoạn trích",
+    "passageUnavailable": "Không tìm thấy đoạn trích trong chương này.",
     "quote": "Đoạn trích",
     "content": "Ghi chú của bạn",
     "filtered": "Đang hiển thị ghi chú của một chương",
     "showAll": "Xem tất cả",
     "empty": "Bạn chưa có ghi chú",
-    "emptyHint": "Chọn một đoạn khi đọc rồi nhấn Thêm ghi chú",
+    "emptyHint": "Bôi chọn một đoạn khi đọc rồi chọn Ghi chú.",
     "emptyFilter": "Bạn chưa có ghi chú trong chương này.",
     "edited": "Đã chỉnh sửa"
   },
@@ -55,6 +63,8 @@
     "id": "Vui lòng chọn ghi chú hợp lệ.",
     "status": "Vui lòng chọn trạng thái đọc.",
     "quote": "Chọn một đoạn trích từ 1 đến 2.000 ký tự.",
-    "content": "Nhập ghi chú từ 1 đến 2.000 ký tự."
+    "content": "Nhập ghi chú từ 1 đến 2.000 ký tự.",
+    "sourceOffset": "Vui lòng chọn lại đoạn trích.",
+    "requestId": "Mở lại trình soạn ghi chú rồi thử lại."
   }
 }

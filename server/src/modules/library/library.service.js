@@ -40,6 +40,7 @@ const noteFields = {
   chapterId: true,
   quote: true,
   content: true,
+  sourceOffset: true,
   createdAt: true,
   updatedAt: true,
   chapter: {
@@ -51,24 +52,31 @@ function formatNote({ chapter: { book, ...chapter }, ...note }) {
   return { ...note, chapter, book }
 }
 
-export async function listNotes(userId, chapterId) {
+export async function listNotes(userId, { chapterId, bookId }) {
   const rows = await prisma.note.findMany({
-    where: { userId, chapterId },
+    where: { userId, chapterId, chapter: bookId == null ? undefined : { bookId } },
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-    take: 200,
+    take: bookId == null ? 200 : undefined,
     select: noteFields,
   })
   return rows.map(formatNote)
 }
 
-export async function createNote(userId, { chapterId, quote, content }) {
+export async function createNote(userId, body) {
   try {
     const row = await prisma.note.create({
-      data: { userId, chapterId, quote, content },
+      data: { userId, ...body },
       select: noteFields,
     })
     return formatNote(row)
   } catch (error) {
+    if (error.code === 'P2002' && body.requestId) {
+      const existing = await prisma.note.findUnique({
+        where: { userId_requestId: { userId, requestId: body.requestId } },
+        select: noteFields,
+      })
+      if (existing) return formatNote(existing)
+    }
     if (error.code === 'P2003') throw new AppError(404, 'Chapter not found')
     throw error
   }

@@ -1,3 +1,4 @@
+import { scrollToReadingArea } from '../../reader/lib/layout.js'
 import { findParagraph } from './reader.js'
 
 // Citation jumps. Same chapter: scroll the paragraph to the middle and flash it for 2 s.
@@ -23,7 +24,7 @@ export function flash(element) {
 export function scrollToParagraph(paragraph) {
   const element = findParagraph(paragraph)
   if (!element) return false
-  element.scrollIntoView({ block: 'center' })
+  scrollToReadingArea(element.getBoundingClientRect().top)
   flash(element)
   return true
 }
@@ -31,7 +32,12 @@ export function scrollToParagraph(paragraph) {
 export function saveJump({ bookId, chapterNo, paragraph }) {
   sessionStorage.setItem(
     JUMP_KEY,
-    JSON.stringify({ bookId: String(bookId), chapterNo: Number(chapterNo), p: paragraph, at: Date.now() }),
+    JSON.stringify({
+      bookId: String(bookId),
+      chapterNo: Number(chapterNo),
+      p: paragraph,
+      at: Date.now(),
+    }),
   )
 }
 

@@ -18,7 +18,10 @@ const noteText = (field) =>
 export const bookParams = z.object({ bookId: pathId('bookId') })
 export const noteParams = z.object({ id: pathId('id') })
 export const shelfQuery = z.object({})
-export const notesQuery = z.object({ chapterId: pathId('chapterId').optional() })
+export const notesQuery = z.object({
+  chapterId: pathId('chapterId').optional(),
+  bookId: pathId('bookId').optional(),
+})
 // Missing or non-object bodies report the required fields through validate().
 const body = (fields) =>
   z.preprocess(
@@ -34,4 +37,9 @@ export const createNoteBody = body({
   chapterId: positiveId('chapterId'),
   quote: noteText('quote'),
   content,
+  sourceOffset: z
+    .int32({ error: key('sourceOffset') })
+    .min(0, key('sourceOffset'))
+    .optional(),
+  requestId: z.uuid({ error: key('requestId') }).optional(),
 })

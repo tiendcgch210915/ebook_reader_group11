@@ -1,7 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-export const DRAWER_WIDTH = 400
 const TABS = ['explain', 'summary', 'ask']
 const ARROWS = { ArrowRight: 1, ArrowLeft: -1 }
 
@@ -22,30 +21,24 @@ function CloseIcon() {
   )
 }
 
-// A non-modal sheet: on the right (400 px) on desktop, at the bottom (85 vh) on mobile. Esc and the
-// close button close it; focus moves in when it opens (to the Explain button after the chip, else
-// to the selected tab). Tabs follow the ARIA tabs pattern (arrows, Home, End).
-export function AiDrawer({ tab, onTab, onClose, focus, status, style, children }) {
+export function AiDrawer({ tab, onTab, onClose, open, focus, headingId, status, children }) {
   const { t } = useTranslation('ai')
   const id = useId()
   const root = useRef(null)
+  const focused = useRef(null)
 
   useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape' && !event.isComposing && !event.defaultPrevented) onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
-
-  useEffect(() => {
+    if (!open || !focus || focus === focused.current) return
+    focused.current = focus
     const drawer = root.current
-    const action =
-      focus.target === 'explain' ? drawer.querySelector('[data-ai-focus="explain"]') : null
+    const action = drawer.querySelector('[data-ai-focus="explain"]')
     const target =
-      action && !action.disabled ? action : drawer.querySelector('[role="tab"][aria-selected="true"]')
+      action && !action.disabled
+        ? action
+        : drawer.querySelector('[role="tab"][aria-selected="true"]')
     target?.focus({ preventScroll: true })
-  }, [focus])
+    target?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [focus, open])
 
   const onTabKeyDown = (event) => {
     const index = TABS.indexOf(tab)
@@ -61,17 +54,16 @@ export function AiDrawer({ tab, onTab, onClose, focus, status, style, children }
 
   const left = status ? Math.max(0, status.limitPerHour - status.usedThisHour) : 0
   return (
-    <section
+    <div
       ref={root}
-      role="dialog"
-      aria-modal="false"
-      aria-labelledby={`${id}-title`}
       className="ai-ui ai-drawer"
-      style={style}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && !event.defaultPrevented) onClose()
+      }}
     >
       <div className="ai-drawer-head">
         <div className="min-w-0">
-          <h2 id={`${id}-title`} className="ai-title">
+          <h2 id={headingId} className="ai-title">
             {t('drawer.title')}
           </h2>
           {status?.enabled && (
@@ -126,6 +118,6 @@ export function AiDrawer({ tab, onTab, onClose, focus, status, style, children }
         {children}
       </div>
       <p className="ai-drawer-foot">{t('drawer.disclaimer')}</p>
-    </section>
+    </div>
   )
 }
